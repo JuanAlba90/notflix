@@ -55,7 +55,7 @@
     torrentActive = isLocalTorrent;
     lastView = returnView || activeView();
     if (lastView === "player") lastView = "home";
-    w.NotflixApp.showView("player");
+    w.NotflixApp.showView("player", true);
     video.pause();
     video.removeAttribute("src");
     video.load();
@@ -126,7 +126,7 @@
       video.removeAttribute("src");
       video.load();
       stopTorrent();
-      w.NotflixApp.showView(lastView);
+      w.NotflixApp.showView(lastView, true);
     });
     video.addEventListener("loadstart", function () { status("Conectando con la fuente…"); });
     video.addEventListener("loadedmetadata", function () {
