@@ -2,7 +2,7 @@
   "use strict";
   function RemoteNavigation(){this.items=[];this.index=0;}
   RemoteNavigation.prototype.refresh=function(){
-    var nodes=document.querySelectorAll(".view.active button,.view.active input,.view.active select,.view.active textarea,#main-nav button,#mobile-keyboard-open,.mobile-keyboard-panel.visible button");
+    var nodes=document.querySelectorAll(".view.active button,.view.active input,.view.active select,.view.active textarea,.topbar button,#mobile-keyboard-open,.mobile-keyboard-panel.visible button");
     var next=[],active=document.activeElement,i;
     for(i=0;i<nodes.length;i++){if(!nodes[i].disabled&&nodes[i].offsetParent!==null){next.push(nodes[i]);}}
     this.items=next;
