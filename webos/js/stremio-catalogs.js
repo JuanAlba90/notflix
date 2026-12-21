@@ -25,7 +25,7 @@
       currentExtra = {};
       lastMetas = [meta];
       currentBack = backCallback || renderCatalogList;
-      if (w.NotflixApp) { w.NotflixApp.showView("search"); w.NotflixApp.pushBack(currentBack); }
+      if (w.NotflixApp) { w.NotflixApp.showView("search", !!backCallback); w.NotflixApp.pushBack(currentBack); }
       showMeta(meta);
     });
     return button;
