@@ -1,12 +1,11 @@
 {
   "id": "com.juanalba.notflixwebos",
-  "version": "0.11.3",
+  "version": "0.12.0",
   "vendor": "JuanAlba90",
   "type": "web",
   "main": "index.html",
   "title": "Notflix",
   "icon": "icon.png",
-  "requiredACG": [
-    "activity.operation"
-  ]
+  "largeIcon": "largeIcon.png",
+  "requiredACG": ["activity.operation"]
 }
