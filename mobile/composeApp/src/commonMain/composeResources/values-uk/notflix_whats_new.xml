@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Notflix mobile translations. -->
+    <string name="notflix_tv_whats_new_title">Нове в Notflix</string>
+    <string name="notflix_tv_whats_new_version">Версія %1$s</string>
+    <string name="notflix_tv_whats_new_ack">Зрозуміло</string>
+    <string-array name="notflix_tv_whats_new_items">
+        <item>Розумні завантаження: коли ви дивитеся завантажену серію, наступна завантажується сама (лише через Wi-Fi).</item>
+        <item>Завантажуйте цілий сезон за раз і зберігайте завантаження на SD-карту.</item>
+        <item>Розумніший пошук: знаходить потрібне навіть з помилками, без діакритики та розділових знаків.</item>
+        <item>Субтитри під час перемотування назад (за бажанням), а примітки перекладача у фігурних дужках більше не показуються.</item>
+        <item>Необов’язкова плаваюча нижня панель і масштабування двома пальцями в плеєрі.</item>
+        <item>Виправлено вхід у Simkl, і тепер Notflix працює поруч із Nuvio.</item>
+    </string-array>
+</resources>

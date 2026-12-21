@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Notflix mobile translations. -->
+    <string name="notflix_tv_whats_new_title">Novosti v Notflix</string>
+    <string name="notflix_tv_whats_new_version">Različica %1$s</string>
+    <string name="notflix_tv_whats_new_ack">Razumem</string>
+    <string-array name="notflix_tv_whats_new_items">
+        <item>Pametni prenosi: ko gledate preneseno epizodo, se naslednja prenese sama (samo prek Wi-Fi).</item>
+        <item>Prenesite celo sezono naenkrat in shranjujte prenose na kartico SD.</item>
+        <item>Pametnejše iskanje: najde, kar iščete, tudi s tipkarskimi napakami, brez strešic ali ločil.</item>
+        <item>Podnapisi ob previjanju nazaj (izbirno), prevajalčeve opombe v zavitih oklepajih pa se ne prikazujejo več.</item>
+        <item>Izbirna plavajoča spodnja vrstica in povečava z dvema prstoma v predvajalniku.</item>
+        <item>Popravljena prijava v Simkl, Notflix pa zdaj deluje ob Nuviu.</item>
+    </string-array>
+</resources>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 10.10: «What&apos;s new», texts of the TV (the items the phone also has). -->
+    <string name="notflix_tv_whats_new_title">Τι νέο στο Notflix</string>
+    <string name="notflix_tv_whats_new_version">Έκδοση %1$s</string>
+    <string name="notflix_tv_whats_new_ack">Κατανοητό</string>
+    <string-array name="notflix_tv_whats_new_items">
+        <item>Έξυπνες λήψεις: όταν βλέπετε ένα επεισόδιο που έχετε κατεβάσει, το επόμενο κατεβαίνει μόνο του (μόνο με Wi-Fi).</item>
+        <item>Κατεβάστε ολόκληρη σεζόν με μία κίνηση και αποθηκεύστε τις λήψεις στην κάρτα SD.</item>
+        <item>Εξυπνότερη αναζήτηση: βρίσκει αυτό που ψάχνετε ακόμη και με τυπογραφικά λάθη, χωρίς τόνους ή σημεία στίξης.</item>
+        <item>Υπότιτλοι στην επιστροφή (προαιρετικό), και οι σημειώσεις του μεταφραστή σε άγκιστρα δεν εμφανίζονται πια.</item>
+        <item>Προαιρετική αιωρούμενη κάτω γραμμή και ζουμ με δύο δάχτυλα στην αναπαραγωγή.</item>
+        <item>Διορθώθηκε η σύνδεση στο Simkl, και το Notflix λειτουργεί πλέον δίπλα στο Nuvio.</item>
+    </string-array>
+</resources>

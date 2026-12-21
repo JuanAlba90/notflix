@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 10.10: «What&apos;s new», texts of the TV (the items the phone also has). -->
+    <string name="notflix_tv_whats_new_title">Notflixの新機能</string>
+    <string name="notflix_tv_whats_new_version">バージョン %1$s</string>
+    <string name="notflix_tv_whats_new_ack">了解</string>
+    <string-array name="notflix_tv_whats_new_items">
+        <item>スマートダウンロード：ダウンロードしたエピソードを観ると、次のエピソードが自動でダウンロードされます（Wi-Fi接続時のみ）。</item>
+        <item>シーズン全体をまとめてダウンロードし、SDカードに保存できます。</item>
+        <item>検索がより賢く：誤字やアクセント・記号の抜けがあっても目的の作品を見つけます。</item>
+        <item>巻き戻し時の字幕（任意）に対応し、波かっこ内の翻訳者メモが表示されなくなりました。</item>
+        <item>任意のフローティング下部バーと、プレーヤーでの2本指ズーム。</item>
+        <item>Simklへのログインを修正し、NotflixがNuvioと共存できるようになりました。</item>
+    </string-array>
+</resources>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 10.10: «What&apos;s new», texts of the TV (the items the phone also has). -->
+    <string name="notflix_tv_whats_new_title">Notflix&apos;te yenilikler</string>
+    <string name="notflix_tv_whats_new_version">Sürüm %1$s</string>
+    <string name="notflix_tv_whats_new_ack">Anladım</string>
+    <string-array name="notflix_tv_whats_new_items">
+        <item>Akıllı indirmeler: indirilen bir bölümü izlediğinizde sonraki kendiliğinden iner (yalnızca Wi-Fi’de).</item>
+        <item>Bütün bir sezonu tek seferde indirin ve indirmeleri SD karta kaydedin.</item>
+        <item>Daha akıllı arama: yazım hatası, eksik aksan veya noktalama olsa bile aradığınızı bulur.</item>
+        <item>Geri sarınca altyazı (isteğe bağlı) ve çevirmenin süslü parantez içindeki notları artık görünmüyor.</item>
+        <item>İsteğe bağlı yüzen alt çubuk ve oynatıcıda iki parmakla yakınlaştırma.</item>
+        <item>Simkl girişi düzeltildi ve Notflix artık Nuvio ile yan yana çalışıyor.</item>
+    </string-array>
+</resources>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 10.10: «What&apos;s new», texts of the TV (the items the phone also has). -->
+    <string name="notflix_tv_whats_new_title">Notflix میں نیا کیا ہے</string>
+    <string name="notflix_tv_whats_new_version">ورژن %1$s</string>
+    <string name="notflix_tv_whats_new_ack">سمجھ گیا</string>
+    <string-array name="notflix_tv_whats_new_items">
+        <item>اسمارٹ ڈاؤن لوڈ: ڈاؤن لوڈ کی گئی قسط دیکھنے پر اگلی خود بخود ڈاؤن لوڈ ہو جاتی ہے (صرف Wi-Fi پر)۔</item>
+        <item>پورا سیزن ایک ساتھ ڈاؤن لوڈ کریں اور ڈاؤن لوڈز SD کارڈ پر محفوظ کریں۔</item>
+        <item>زیادہ سمجھدار تلاش: املا کی غلطیوں، اعراب یا رموزِ اوقاف کے بغیر بھی وہی ڈھونڈتی ہے جو آپ چاہتے ہیں۔</item>
+        <item>پیچھے جانے پر سب ٹائٹل (اختیاری)، اور گھنگریالے بریکٹ میں مترجم کے نوٹس اب نظر نہیں آتے۔</item>
+        <item>اختیاری تیرتی نچلی بار، اور پلیئر میں دو انگلیوں سے زوم۔</item>
+        <item>Simkl سائن اِن ٹھیک کر دیا گیا، اور Notflix اب Nuvio کے ساتھ ساتھ چلتا ہے۔</item>
+    </string-array>
+</resources>

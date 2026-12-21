@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 10.10: «What&apos;s new», texts of the TV (the items the phone also has). -->
+    <string name="notflix_tv_whats_new_title">Novinky v Notflix</string>
+    <string name="notflix_tv_whats_new_version">Verzia %1$s</string>
+    <string name="notflix_tv_whats_new_ack">Rozumiem</string>
+    <string-array name="notflix_tv_whats_new_items">
+        <item>Inteligentné sťahovanie: keď pozeráte stiahnutú epizódu, ďalšia sa stiahne sama (len cez Wi-Fi).</item>
+        <item>Stiahnite celú sériu naraz a ukladajte stiahnuté súbory na SD kartu.</item>
+        <item>Múdrejšie vyhľadávanie: nájde, čo hľadáte, aj s preklepmi, bez diakritiky či interpunkcie.</item>
+        <item>Titulky pri pretáčaní späť (voliteľné) a poznámky prekladateľa v zložených zátvorkách sa už nezobrazujú.</item>
+        <item>Voliteľný plávajúci spodný panel a priblíženie dvoma prstami v prehrávači.</item>
+        <item>Opravené prihlásenie do Simkl a Notflix teraz funguje vedľa Nuvio.</item>
+    </string-array>
+</resources>

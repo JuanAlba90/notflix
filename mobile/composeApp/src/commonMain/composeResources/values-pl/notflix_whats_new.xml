@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 10.10: «What&apos;s new», texts of the TV (the items the phone also has). -->
+    <string name="notflix_tv_whats_new_title">Nowości w Notflix</string>
+    <string name="notflix_tv_whats_new_version">Wersja %1$s</string>
+    <string name="notflix_tv_whats_new_ack">Rozumiem</string>
+    <string-array name="notflix_tv_whats_new_items">
+        <item>Inteligentne pobieranie: gdy oglądasz pobrany odcinek, następny pobiera się sam (tylko przez Wi-Fi).</item>
+        <item>Pobierz cały sezon naraz i zapisuj pobrane pliki na karcie SD.</item>
+        <item>Mądrzejsze wyszukiwanie: znajduje to, o co chodzi, nawet z literówkami, bez polskich znaków i interpunkcji.</item>
+        <item>Napisy przy cofaniu (opcjonalnie), a notatki tłumacza w nawiasach klamrowych już się nie wyświetlają.</item>
+        <item>Opcjonalny pływający dolny pasek i powiększanie gestem szczypania w odtwarzaczu.</item>
+        <item>Naprawione logowanie do Simkl, a Notflix działa teraz obok Nuvio.</item>
+    </string-array>
+</resources>

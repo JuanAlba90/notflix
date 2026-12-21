@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 10.10: «What&apos;s new», texts of the TV (the items the phone also has). -->
+    <string name="notflix_tv_whats_new_title">Novidades do Notflix</string>
+    <string name="notflix_tv_whats_new_version">Versão %1$s</string>
+    <string name="notflix_tv_whats_new_ack">Entendi</string>
+    <string-array name="notflix_tv_whats_new_items">
+        <item>Transferências inteligentes: ao veres um episódio transferido, o seguinte é transferido sozinho (só com Wi-Fi).</item>
+        <item>Transfere uma temporada inteira de uma vez e guarda as transferências no cartão SD.</item>
+        <item>Pesquisa mais inteligente: encontra o que procuras mesmo com gralhas, sem acentos ou pontuação.</item>
+        <item>Legendas ao recuar (opcional), e as notas do tradutor entre chavetas já não aparecem.</item>
+        <item>Barra inferior flutuante opcional, e aperta com dois dedos para fazer zoom no leitor.</item>
+        <item>Início de sessão no Simkl corrigido, e o Notflix já convive com o Nuvio.</item>
+    </string-array>
+</resources>

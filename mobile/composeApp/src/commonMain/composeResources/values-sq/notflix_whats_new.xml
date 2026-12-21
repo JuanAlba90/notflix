@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Notflix mobile translations. -->
+    <string name="notflix_tv_whats_new_title">Të rejat në Notflix</string>
+    <string name="notflix_tv_whats_new_version">Versioni %1$s</string>
+    <string name="notflix_tv_whats_new_ack">Kuptova</string>
+    <string-array name="notflix_tv_whats_new_items">
+        <item>Shkarkime të zgjuara: kur shikoni një episod të shkarkuar, i radhës shkarkohet vetë (vetëm me Wi-Fi).</item>
+        <item>Shkarkoni një sezon të tërë njëherësh dhe ruani shkarkimet në kartën SD.</item>
+        <item>Kërkim më i zgjuar: gjen atë që kërkoni edhe me gabime shtypi, pa theksa apo shenja pikësimi.</item>
+        <item>Titra kur ktheheni pas (opsionale), dhe shënimet e përkthyesit në kllapa gjarpërushe nuk shfaqen më.</item>
+        <item>Shirit i poshtëm lundrues opsional, dhe zmadhim me dy gishta në luajtës.</item>
+        <item>Hyrja në Simkl u rregullua, dhe Notflix tani funksionon krah Nuvio-s.</item>
+    </string-array>
+</resources>

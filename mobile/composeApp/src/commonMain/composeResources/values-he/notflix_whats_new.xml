@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 10.10: «What&apos;s new», texts of the TV (the items the phone also has). -->
+    <string name="notflix_tv_whats_new_title">מה חדש ב-Notflix</string>
+    <string name="notflix_tv_whats_new_version">גרסה %1$s</string>
+    <string name="notflix_tv_whats_new_ack">הבנתי</string>
+    <string-array name="notflix_tv_whats_new_items">
+        <item>הורדות חכמות: כשצופים בפרק שהורד, הפרק הבא יורד מעצמו (רק ב-Wi-Fi).</item>
+        <item>הורידו עונה שלמה בבת אחת ושמרו הורדות בכרטיס ה-SD.</item>
+        <item>חיפוש חכם יותר: מוצא את מה שהתכוונת גם עם שגיאות הקלדה, בלי ניקוד או סימני פיסוק.</item>
+        <item>כתוביות בחזרה אחורה (אופציונלי), והערות המתרגם בסוגריים מסולסלים כבר לא מוצגות.</item>
+        <item>סרגל תחתון צף אופציונלי, וזום בשתי אצבעות בנגן.</item>
+        <item>ההתחברות ל-Simkl תוקנה, ו-Notflix עובד עכשיו לצד Nuvio.</item>
+    </string-array>
+</resources>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 10.10: «What&apos;s new», texts of the TV (the items the phone also has). -->
+    <string name="notflix_tv_whats_new_title">Novità di Notflix</string>
+    <string name="notflix_tv_whats_new_version">Versione %1$s</string>
+    <string name="notflix_tv_whats_new_ack">Ho capito</string>
+    <string-array name="notflix_tv_whats_new_items">
+        <item>Download intelligenti: quando guardi un episodio scaricato, il successivo si scarica da solo (solo con Wi-Fi).</item>
+        <item>Scarica un’intera stagione in una volta e salva i download sulla scheda SD.</item>
+        <item>Ricerca più intelligente: trova ciò che cerchi anche con errori di battitura, senza accenti o punteggiatura.</item>
+        <item>Sottotitoli al riavvolgimento (facoltativo), e le note del traduttore tra parentesi graffe non compaiono più.</item>
+        <item>Barra inferiore fluttuante opzionale, e pizzica per lo zoom nel lettore.</item>
+        <item>Accesso a Simkl corretto, e Notflix ora convive con Nuvio.</item>
+    </string-array>
+</resources>

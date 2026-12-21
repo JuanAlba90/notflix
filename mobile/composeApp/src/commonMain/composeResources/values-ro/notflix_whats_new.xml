@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 10.10: «What&apos;s new», texts of the TV (the items the phone also has). -->
+    <string name="notflix_tv_whats_new_title">Noutăți în Notflix</string>
+    <string name="notflix_tv_whats_new_version">Versiunea %1$s</string>
+    <string name="notflix_tv_whats_new_ack">Am înțeles</string>
+    <string-array name="notflix_tv_whats_new_items">
+        <item>Descărcări inteligente: când te uiți la un episod descărcat, următorul se descarcă singur (doar pe Wi-Fi).</item>
+        <item>Descarcă un sezon întreg dintr-odată și salvează descărcările pe cardul SD.</item>
+        <item>Căutare mai inteligentă: găsește ce cauți chiar și cu greșeli de tastare, fără diacritice sau punctuație.</item>
+        <item>Subtitrări la derularea înapoi (opțional), iar notele traducătorului între acolade nu mai apar.</item>
+        <item>Bară inferioară plutitoare opțională și zoom cu două degete în player.</item>
+        <item>Conectarea la Simkl reparată, iar Notflix funcționează acum alături de Nuvio.</item>
+    </string-array>
+</resources>
