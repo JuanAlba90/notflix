@@ -164,7 +164,7 @@
     if (meta.genres && meta.genres.length) card.appendChild(node("p", "catalog-meta", "Géneros: " + meta.genres.join(", ")));
     var sourceBox = node("div", "catalog-stream-results");
     var back = node("button", "catalog-select", "Volver al catálogo");
-    back.addEventListener("click", renderCatalogList);
+    back.addEventListener("click", function () { if (w.NotflixApp) w.NotflixApp.handleBack(); else renderCatalogList(); });
     var sources = node("button", "primary-button", "Buscar fuentes");
     sources.addEventListener("click", function () {
       sources.disabled = true;
