@@ -7,7 +7,7 @@ concurrency:
 on:
   push:
     branches:
-      - webos-port
+      - main
     paths:
       - "webos/**"
       - "webos-service/**"
@@ -15,7 +15,7 @@ on:
       - ".github/workflows/webos-ipk.yml"
   pull_request:
     branches:
-      - webos-port
+      - main
     paths:
       - "webos/**"
       - "webos-service/**"
@@ -140,8 +140,8 @@ jobs:
           node <<'NODE'
           const fs = require('fs');
           const app = JSON.parse(fs.readFileSync('webos/appinfo.json', 'utf8'));
-          const releaseBase = 'https://github.com/JuanAlba90/notflix/releases/download/webos-' + process.env.RUN_NUMBER;
-          const iconUri = 'https://raw.githubusercontent.com/JuanAlba90/notflix/webos-port/webos/icon.png';
+          const releaseBase = 'https://github.com/JuanAlba90/notflix-clean/releases/download/webos-' + process.env.RUN_NUMBER;
+          const iconUri = 'https://raw.githubusercontent.com/JuanAlba90/notflix-clean/main/webos/icon.png';
           const description = 'Port webOS de Notflix con catálogo TMDB, reproductor HTML5, motor QuickJS asm.js, servicio BitTorrent nativo ARMv7 y complementos Stremio.';
           const manifest = {
             id: app.id,
@@ -150,7 +150,7 @@ jobs:
             title: app.title,
             appDescription: description,
             iconUri,
-            sourceUrl: 'https://github.com/JuanAlba90/notflix',
+            sourceUrl: 'https://github.com/JuanAlba90/notflix-clean',
             rootRequired: false,
             ipkUrl: releaseBase + '/' + encodeURIComponent(process.env.IPK_NAME),
             ipkHash: { sha256: process.env.IPK_SHA256 },
@@ -169,7 +169,7 @@ jobs:
           fs.writeFileSync('webos/repository.json', JSON.stringify(repository, null, 2) + '\n');
           NODE
 
-      - name: Publish repository index to webos-port
+      - name: Publish repository index to main
         if: success() && ((github.event_name == 'push' && contains(github.event.head_commit.message, '[release-webos]')) || (github.event_name == 'workflow_dispatch' && inputs.publish == true))
         shell: bash
         run: |
@@ -180,7 +180,7 @@ jobs:
             echo "Repository index is already current"
           else
             git commit -m "[skip ci] Update Homebrew Channel repository index"
-            git push origin HEAD:webos-port
+            git push origin HEAD:main
           fi
 
       - name: Upload installable package artifact
