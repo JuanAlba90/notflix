@@ -35,29 +35,25 @@
     var node = byId("catalog-results"), i;
     node.innerHTML = "";
     node.className = "catalog-poster-grid";
+    lastResults = items.slice(0);
     if (!items.length) {
-      node.textContent = "No se han encontrado resultados.";
+      node.textContent = "No se han encontrado resultados. Comprueba el texto o los catálogos instalados.";
+      status("Sin resultados.");
       w.NotflixRemote.refresh();
       return;
     }
     for (i = 0; i < items.length; i += 1) {
       (function (item) {
-        var button = d.createElement("button");
-        var poster = d.createElement("img");
-        var date = item.release_date || item.first_air_date || "";
-        button.className = "catalog-poster";
-        button.type = "button";
-        button.setAttribute("aria-label", escapeText(item.title || item.name || "Abrir título"));
-        button.setAttribute("title", escapeText(item.title || item.name || ""));
-        if (item.poster_path) {
-          poster.src = "https://image.tmdb.org/t/p/w342" + item.poster_path;
-          poster.alt = "";
-        } else {
-          poster.className = "poster-missing";
-          poster.alt = "Sin cartel";
-        }
+        var button = d.createElement("button"), poster = d.createElement("img");
+        var title = item.title || item.name || "Abrir título";
+        var posterUrl = item.poster_path ? "https://image.tmdb.org/t/p/w342" + item.poster_path : item.poster || "";
+        button.className = "catalog-poster"; button.type = "button";
+        button.setAttribute("aria-label", title); button.setAttribute("title", title);
+        if (posterUrl) { poster.src = posterUrl; poster.alt = ""; }
+        else { poster.className = "poster-missing"; poster.alt = "Sin cartel"; }
         button.appendChild(poster);
         button.addEventListener("click", function () {
+          if (item._stremioEntry) { w.NotflixStremioCatalogs.openMeta(item._stremioEntry, item); return; }
           var detailType = type;
           var detailUrl = "https://api.themoviedb.org/3/" + detailType + "/" + item.id +
             "?api_key=" + encodeURIComponent(apiKey()) + "&language=es-ES";
@@ -188,20 +184,56 @@
     status("Ficha de TMDB.");
     w.NotflixRemote.refresh();
   }
+  function supportsSearch(entry) {
+    var extra = entry.catalog && entry.catalog.extra || [], i;
+    for (i = 0; i < extra.length; i += 1) { if (extra[i] && extra[i].name === "search") return true; }
+    return false;
+  }
   function search() {
-    var query = clean(byId("search-input").value);
-    var key = apiKey();
-    if (!key) { status("Configura primero tu API key de TMDB en Ajustes."); return; }
+    var query = clean(byId("search-input").value), key = apiKey();
+    var entries = w.NotflixStremio ? w.NotflixStremio.getCatalogs() : [];
+    var eligible = [], results = [], errors = [], pending, i;
+    var catalogType = type === "tv" ? "series" : "movie";
     if (!query) { status("Escribe un título para buscar."); return; }
-    if (request && request.abort) { request.abort(); }
+    if (request && request.abort) request.abort();
     byId("catalog-results").innerHTML = "";
-    status("Buscando en TMDB…");
-    var url = "https://api.themoviedb.org/3/search/" + type + "?api_key=" +
-      encodeURIComponent(key) + "&language=es-ES&include_adult=false&query=" + encodeURIComponent(query);
-    request = requestJson(url, function (error, data) {
-      if (error) { status(error.message); return; }
-      render(data.results || []);
+    for (i = 0; i < entries.length; i += 1) {
+      if (entries[i].catalog && entries[i].catalog.type === catalogType && supportsSearch(entries[i])) eligible.push(entries[i]);
+    }
+    pending = eligible.length + (key ? 1 : 0);
+    if (!pending) {
+      status("No hay API key TMDB ni complementos instalados que admitan búsquedas. Añade un complemento desde Ajustes.");
+      return;
+    }
+    status("Buscando «" + query + "» en tus catálogos…");
+    function finish() {
+      pending -= 1;
+      if (pending !== 0) return;
+      var unique = [], seen = {}, j, item, id;
+      for (j = 0; j < results.length; j += 1) {
+        item = results[j];
+        id = item._stremioEntry ? "s:" + item._stremioEntry.addon.id + ":" + item.id : "t:" + item.id;
+        if (!seen[id]) { seen[id] = true; unique.push(item); }
+      }
+      render(unique);
+      if (errors.length) status(unique.length + " resultado(s). Avisos: " + errors.slice(0, 3).join(" · "));
+    }
+    eligible.forEach(function (entry) {
+      w.NotflixStremio.getCatalog(entry, { search: query }, function (error, metas) {
+        if (error) errors.push((entry.addon.name || "Complemento") + ": " + error.message);
+        else (metas || []).forEach(function (meta) { meta._stremioEntry = entry; results.push(meta); });
+        finish();
+      });
     });
+    if (key) {
+      var url = "https://api.themoviedb.org/3/search/" + type + "?api_key=" +
+        encodeURIComponent(key) + "&language=es-ES&include_adult=false&query=" + encodeURIComponent(query);
+      request = requestJson(url, function (error, data) {
+        if (error) errors.push(error.message);
+        else results = results.concat(data.results || []);
+        finish();
+      });
+    }
   }
   function init() {
     byId("tmdb-key").value = apiKey();
