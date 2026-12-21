@@ -1,6 +1,6 @@
 (function (w, d) {
   "use strict";
-  var current = null, currentExtra = {}, lastMetas = [], selectedType = "movie";
+  var current = null, currentExtra = {}, lastMetas = [], selectedType = "movie", currentBack = null;
   function byId(id) { return d.getElementById(id); }
   function clean(v) { return String(v || "").replace(/^\s+|\s+$/g, ""); }
   function node(tag, cls, value) {
@@ -9,9 +9,9 @@
     if (typeof value !== "undefined") el.textContent = value;
     return el;
   }
-  function status(value) { byId("stremio-catalog-status").textContent = value; }
+  function status(value) { var target = byId("catalog-status"); if (target) target.textContent = value; }
   function mediaLabel(type) { return type === "series" ? "Series" : "Películas"; }
-  function posterButton(meta, entry) {
+  function posterButton(meta, entry, backCallback) {
     var button = node("button", "catalog-poster");
     var img = node("img");
     button.type = "button";
@@ -24,7 +24,8 @@
       current = entry;
       currentExtra = {};
       lastMetas = [meta];
-      if (w.NotflixApp) w.NotflixApp.showView("search");
+      currentBack = backCallback || renderCatalogList;
+      if (w.NotflixApp) { w.NotflixApp.showView("search", !!backCallback); w.NotflixApp.pushBack(currentBack); }
       showMeta(meta);
     });
     return button;
@@ -103,8 +104,29 @@
     });
   }
   function renderHome() {
-    renderHomeRail("home-trending", "movie");
-    renderHomeRail("home-series", "series");
+    var root = byId("home-addon-shelves"), all = w.NotflixStremio.getCatalogs();
+    if (!root) return;
+    root.innerHTML = "";
+    if (!all.length) {
+      root.appendChild(node("p", "home-rail-status", "No hay catálogos Stremio instalados. Añade un complemento desde Ajustes."));
+      return;
+    }
+    all.slice(0, 12).forEach(function (entry) {
+      var shelf = node("section", "catalog-shelf");
+      var heading = node("h2", "catalog-shelf-title", (entry.catalog.name || "Catálogo") + " · " + (entry.catalog.type === "series" ? "Series" : "Películas"));
+      var rail = node("div", "catalog-rail");
+      shelf.appendChild(heading); shelf.appendChild(rail); root.appendChild(shelf);
+      w.NotflixStremio.getCatalog(entry, {}, function (error, metas) {
+        var count = 0;
+        if (error) { rail.appendChild(node("p", "home-rail-status", error.message)); return; }
+        (metas || []).forEach(function (meta) {
+          if (!meta || !meta.poster || count >= 18) return;
+          rail.appendChild(posterButton(meta, entry, function () { if (w.NotflixApp) w.NotflixApp.showView("home", true); })); count += 1;
+        });
+        if (!count) rail.appendChild(node("p", "home-rail-status", "Este catálogo no tiene carteles disponibles."));
+        if (w.NotflixRemote) w.NotflixRemote.refresh();
+      });
+    });
   }
   function resolveImdb(meta, done) {
     var direct = meta.imdb_id || (/^tt\d+$/.test(meta.id || "") ? meta.id : "");
@@ -143,7 +165,7 @@
     if (meta.genres && meta.genres.length) card.appendChild(node("p", "catalog-meta", "Géneros: " + meta.genres.join(", ")));
     var sourceBox = node("div", "catalog-stream-results");
     var back = node("button", "catalog-select", "Volver al catálogo");
-    back.addEventListener("click", renderCatalogList);
+    back.addEventListener("click", function () { if (w.NotflixApp) w.NotflixApp.handleBack(); else if (currentBack) currentBack(); else renderCatalogList(); });
     var sources = node("button", "primary-button", "Buscar fuentes");
     sources.addEventListener("click", function () {
       sources.disabled = true;
@@ -189,5 +211,5 @@
     renderCatalogList();
     byId("stremio-catalog-refresh").addEventListener("click", renderCatalogList);
   }
-  w.NotflixStremioCatalogs = { init: init, refresh: renderCatalogList, renderHome: renderHome };
+  w.NotflixStremioCatalogs = { init: init, refresh: renderCatalogList, renderHome: renderHome, openMeta: function (entry, meta, backCallback) { current = entry; currentExtra = {}; lastMetas = [meta]; byId("stremio-catalog-list").style.display = "none"; currentBack = backCallback || renderCatalogList; if (w.NotflixApp) w.NotflixApp.pushBack(currentBack); showMeta(meta); } };
 }(window, document));
