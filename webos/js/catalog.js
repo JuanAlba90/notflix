@@ -88,7 +88,9 @@
     overview.className = "catalog-overview";
     back.className = "catalog-select";
     back.textContent = "Volver a resultados";
-    back.addEventListener("click", search);
+    function restoreResults() { render(lastResults); }
+    back.addEventListener("click", restoreResults);
+    if (w.NotflixApp) w.NotflixApp.pushBack(restoreResults);
     card.appendChild(title);
     card.appendChild(meta);
     card.appendChild(overview);
