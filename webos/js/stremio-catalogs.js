@@ -1,6 +1,6 @@
 (function (w, d) {
   "use strict";
-  var current = null, currentExtra = {}, lastMetas = [], selectedType = "movie";
+  var current = null, currentExtra = {}, lastMetas = [], selectedType = "movie", currentBack = null;
   function byId(id) { return d.getElementById(id); }
   function clean(v) { return String(v || "").replace(/^\s+|\s+$/g, ""); }
   function node(tag, cls, value) {
@@ -24,7 +24,8 @@
       current = entry;
       currentExtra = {};
       lastMetas = [meta];
-      if (w.NotflixApp) { w.NotflixApp.showView("search"); w.NotflixApp.pushBack(renderCatalogList); }
+      currentBack = renderCatalogList;
+      if (w.NotflixApp) { w.NotflixApp.showView("search"); w.NotflixApp.pushBack(currentBack); }
       showMeta(meta);
     });
     return button;
@@ -164,7 +165,7 @@
     if (meta.genres && meta.genres.length) card.appendChild(node("p", "catalog-meta", "Géneros: " + meta.genres.join(", ")));
     var sourceBox = node("div", "catalog-stream-results");
     var back = node("button", "catalog-select", "Volver al catálogo");
-    back.addEventListener("click", function () { if (w.NotflixApp) w.NotflixApp.handleBack(); else renderCatalogList(); });
+    back.addEventListener("click", function () { if (w.NotflixApp) w.NotflixApp.handleBack(); else if (currentBack) currentBack(); else renderCatalogList(); });
     var sources = node("button", "primary-button", "Buscar fuentes");
     sources.addEventListener("click", function () {
       sources.disabled = true;
@@ -210,5 +211,5 @@
     renderCatalogList();
     byId("stremio-catalog-refresh").addEventListener("click", renderCatalogList);
   }
-  w.NotflixStremioCatalogs = { init: init, refresh: renderCatalogList, renderHome: renderHome, openMeta: function (entry, meta) { current = entry; currentExtra = {}; lastMetas = [meta]; byId("stremio-catalog-list").style.display = "none"; if (w.NotflixApp) w.NotflixApp.pushBack(renderCatalogList); showMeta(meta); } };
+  w.NotflixStremioCatalogs = { init: init, refresh: renderCatalogList, renderHome: renderHome, openMeta: function (entry, meta, backCallback) { current = entry; currentExtra = {}; lastMetas = [meta]; byId("stremio-catalog-list").style.display = "none"; currentBack = backCallback || renderCatalogList; if (w.NotflixApp) w.NotflixApp.pushBack(currentBack); showMeta(meta); } };
 }(window, document));
