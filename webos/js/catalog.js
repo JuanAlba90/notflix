@@ -3,6 +3,7 @@
   var KEY = "notflix.webos.tmdb.apiKey";
   var type = "movie";
   var request = null;
+  var lastResults = [];
   function byId(id) { return d.getElementById(id); }
   function clean(value) { return String(value || "").replace(/^\s+|\s+$/g, ""); }
   function status(message) { byId("catalog-status").textContent = message; }
