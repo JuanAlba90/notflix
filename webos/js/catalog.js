@@ -201,7 +201,7 @@
     if (request && request.abort) request.abort();
     byId("catalog-results").innerHTML = "";
     for (i = 0; i < entries.length; i += 1) {
-      if (entries[i].catalog && entries[i].catalog.type === catalogType && supportsSearch(entries[i])) eligible.push(entries[i]);
+      if (entries[i].catalog && entries[i].catalog.type === catalogType) eligible.push(entries[i]);
     }
     pending = eligible.length + (key ? 1 : 0);
     if (!pending) {
@@ -222,9 +222,15 @@
       if (errors.length) status(unique.length + " resultado(s). Avisos: " + errors.slice(0, 3).join(" · "));
     }
     eligible.forEach(function (entry) {
-      w.NotflixStremio.getCatalog(entry, { search: query }, function (error, metas) {
+      w.NotflixStremio.getCatalog(entry, supportsSearch(entry) ? { search: query } : {}, function (error, metas) {
         if (error) errors.push((entry.addon.name || "Complemento") + ": " + error.message);
-        else (metas || []).forEach(function (meta) { meta._stremioEntry = entry; results.push(meta); });
+        else (metas || []).forEach(function (meta) {
+          var title = String(meta.name || meta.title || "").toLowerCase();
+          var description = String(meta.description || meta.plot || "").toLowerCase();
+          if (supportsSearch(entry) || title.indexOf(query.toLowerCase()) >= 0 || description.indexOf(query.toLowerCase()) >= 0) {
+            meta._stremioEntry = entry; results.push(meta);
+          }
+        });
         finish();
       });
     });
