@@ -11,7 +11,7 @@
   }
   function status(value) { var target = byId("catalog-status"); if (target) target.textContent = value; }
   function mediaLabel(type) { return type === "series" ? "Series" : "Películas"; }
-  function posterButton(meta, entry) {
+  function posterButton(meta, entry, backCallback) {
     var button = node("button", "catalog-poster");
     var img = node("img");
     button.type = "button";
@@ -24,7 +24,7 @@
       current = entry;
       currentExtra = {};
       lastMetas = [meta];
-      currentBack = renderCatalogList;
+      currentBack = backCallback || renderCatalogList;
       if (w.NotflixApp) { w.NotflixApp.showView("search"); w.NotflixApp.pushBack(currentBack); }
       showMeta(meta);
     });
@@ -121,7 +121,7 @@
         if (error) { rail.appendChild(node("p", "home-rail-status", error.message)); return; }
         (metas || []).forEach(function (meta) {
           if (!meta || !meta.poster || count >= 18) return;
-          rail.appendChild(posterButton(meta, entry)); count += 1;
+          rail.appendChild(posterButton(meta, entry, function () { if (w.NotflixApp) w.NotflixApp.showView("home", true); })); count += 1;
         });
         if (!count) rail.appendChild(node("p", "home-rail-status", "Este catálogo no tiene carteles disponibles."));
         if (w.NotflixRemote) w.NotflixRemote.refresh();
