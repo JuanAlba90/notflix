@@ -13,66 +13,63 @@
 <body>
 <div id="app">
 <header class="topbar">
-  <div class="brand">NOTFLIX<span>.</span></div>
+  <button class="brand" data-view="home" aria-label="Notflix, inicio">N<span>OTFLIX</span></button>
   <nav id="main-nav" aria-label="Navegación principal">
     <button class="nav-item focused" data-view="home">Inicio</button>
     <button class="nav-item" data-view="search">Explorar</button>
     <button class="nav-item" data-view="settings">Ajustes</button>
   </nav>
+  <button id="quick-search" class="quick-search" data-view="search" aria-label="Buscar">⌕ <span>Buscar</span></button>
   <button id="mobile-keyboard-open" class="mobile-keyboard-nav">Teclado móvil</button>
 </header>
 <main>
 <section id="view-home" class="view active">
-  <div class="hero">
+  <section class="hero">
     <div class="hero-copy">
-      <p class="eyebrow">TU CINE EN CASA</p>
-      <h1>Todo lo que<br>quieres ver.</h1>
-      <p class="intro">Películas, series y tus complementos en una sola pantalla.</p>
-      <button id="start-search" class="primary-button">Explorar catálogo</button>
-      <button id="open-player" class="secondary-button">Probar reproductor</button>
+      <p class="eyebrow" id="hero-eyebrow">NOTFLIX · CINE Y SERIES</p>
+      <h1 id="hero-title">Descubre qué ver hoy.</h1>
+      <p class="intro" id="hero-intro">Tus películas y series, reunidas en un solo lugar.</p>
+      <div class="hero-actions">
+        <button id="start-search" class="primary-button">Explorar ahora</button>
+        <button id="hero-search" class="secondary-button">Buscar título</button>
+      </div>
     </div>
-    <div class="hero-mark">N</div>
-  </div>
-  <section class="content-section home-content">
-    <div class="home-section-heading"><h2>Películas en tendencia</h2><p id="home-movies-status" class="home-status">Cargando recomendaciones…</p></div>
-    <div id="home-trending" class="home-rail"><p class="home-rail-status">Preparando carteles…</p></div>
+    <div class="hero-art" aria-hidden="true"><span>N</span></div>
   </section>
   <section class="content-section home-content">
-    <div class="home-section-heading"><h2>Series populares</h2><p id="home-series-status" class="home-status">Cargando recomendaciones…</p></div>
-    <div id="home-series" class="home-rail"><p class="home-rail-status">Preparando carteles…</p></div>
+    <div class="home-section-heading"><h2>Películas para descubrir</h2><button class="text-action" data-view="search">Ver catálogo ›</button></div>
+    <div id="home-trending" class="home-rail"><p class="home-rail-status">Cargando películas…</p></div>
   </section>
-  <section class="content-section home-discover-actions">
-    <div class="home-action-copy">
-      <h2>Explora tus catálogos</h2>
-      <p>Busca películas y series, recorre los catálogos Stremio instalados y consulta fuentes HTTP o BitTorrent compatibles.</p>
-    </div>
-    <div class="home-action-buttons">
-      <button class="primary-button" id="home-catalog-button">Explorar catálogo</button>
-      <button class="secondary-button" id="home-settings-button" style="display:none">Configurar TMDB</button>
-    </div>
+  <section class="content-section home-content">
+    <div class="home-section-heading"><h2>Series para descubrir</h2><button class="text-action" data-view="search">Ver catálogo ›</button></div>
+    <div id="home-series" class="home-rail"><p class="home-rail-status">Cargando series…</p></div>
+  </section>
+  <section class="home-empty-tools">
+    <p id="home-movies-status" class="home-status" role="status"></p>
+    <p id="home-series-status" class="home-status" role="status"></p>
+    <button id="home-settings-button" class="secondary-button" style="display:none">Configurar TMDB</button>
   </section>
 </section>
 <section id="view-search" class="view">
-  <p class="eyebrow">DESCUBRIR</p><h1>Explorar</h1>
+  <div class="browse-header">
+    <div><p class="eyebrow">TU CATÁLOGO</p><h1>Explorar</h1></div>
+    <button id="stremio-catalog-refresh" class="type-button">Actualizar</button>
+  </div>
+  <div class="search-bar">
+    <input id="search-input" placeholder="Buscar películas o series…" aria-label="Buscar películas o series">
+    <button id="search-button">Buscar</button>
+  </div>
+  <div class="catalog-tools catalog-type-tabs">
+    <button id="search-movies" class="type-button selected">Películas</button>
+    <button id="search-tv" class="type-button">Series</button>
+  </div>
+  <p id="catalog-status" class="muted" role="status">Busca por título o elige un catálogo.</p>
   <section class="stremio-catalog-panel">
-    <div class="catalog-browse-heading">
-      <div><p class="eyebrow">CATÁLOGOS</p><h2>Explorar películas y series</h2></div>
-      <button id="stremio-catalog-refresh" class="type-button">Actualizar</button>
-    </div>
-    <p id="stremio-catalog-status" class="muted" role="status">Cargando catálogos instalados…</p>
     <div id="stremio-catalog-list"></div>
     <div id="stremio-catalog-results"></div>
   </section>
-  <section class="content-section">
-    <h2>Buscar una película o serie</h2>
-    <label class="search-label" for="search-input">Título</label>
-    <input id="search-input" placeholder="Escribe un título…">
-    <div class="catalog-tools">
-      <button id="search-movies" class="type-button selected">Películas</button>
-      <button id="search-tv" class="type-button">Series</button>
-      <button id="search-button">Buscar</button>
-    </div>
-    <p id="catalog-status" class="muted" role="status">Configura tu API key de TMDB en Ajustes para buscar.</p>
+  <section class="content-section search-results-section">
+    <h2>Resultados de búsqueda</h2>
     <div id="catalog-results"></div>
   </section>
 </section>
@@ -85,8 +82,7 @@
     <p class="muted">Necesitas una API key propia de TMDB. Se guarda localmente en este televisor.</p>
   </div>
   <div class="settings-card">
-    <h2>Motor BitTorrent nativo</h2>
-    <p>Servicio local para reproducir fuentes torrent de complementos compatibles.</p>
+    <h2>Motor BitTorrent nativo</h2><p>Servicio local para reproducir fuentes torrent de complementos compatibles.</p>
     <button id="torrent-check" class="primary-button">Probar motor BitTorrent</button>
     <p id="torrent-status" class="setting-status" role="status">Pendiente de comprobación.</p>
   </div>
@@ -120,8 +116,7 @@
     <button id="runtime-check" class="primary-button">Analizar compatibilidad</button>
     <p id="runtime-summary" class="runtime-summary">Pulsa para iniciar el diagnóstico.</p>
     <div id="runtime-results" class="runtime-panel"></div>
-    <h3>Motor JavaScript aislado</h3>
-    <p>QuickJS asm.js permite probar el intérprete sin WebAssembly.</p>
+    <h3>Motor JavaScript aislado</h3><p>QuickJS asm.js permite probar el intérprete sin WebAssembly.</p>
     <button id="quickjs-check" class="primary-button">Probar motor QuickJS asm.js</button>
     <p id="quickjs-status" class="runtime-summary" role="status">Motor pendiente de prueba.</p>
   </div>
@@ -136,20 +131,19 @@
     <h2>Acerca de Notflix</h2>
     <p>Proyecto comunitario para webOS. Utiliza la API de TMDB, pero no está respaldado ni certificado por TMDB.</p>
     <p><a href="https://www.themoviedb.org/about/logos-attribution" target="_blank">Logos y atribución oficial de TMDB</a></p>
-    <p class="setting-status"><span class="status-dot"></span> Notflix webOS 0.11.2</p>
+    <p class="setting-status"><span class="status-dot"></span> Notflix webOS 0.12.0</p>
   </div>
 </section>
 <section id="view-player" class="view player-view">
-  <div class="player-top"><span>Reproductor</span><button id="close-player">Volver</button></div>
+  <button id="close-player" class="player-back" aria-label="Volver">‹ <span>Volver</span></button>
   <video id="video-player" controls preload="metadata"></video>
-  <p id="player-status" role="status">Esperando una fuente de vídeo.</p>
+  <div class="player-overlay"><p id="player-status" role="status">Esperando una fuente de vídeo.</p></div>
 </section>
 </main>
 <div id="mobile-keyboard-panel" class="mobile-keyboard-panel" aria-hidden="true">
   <div class="mobile-keyboard-card">
     <button id="mobile-keyboard-close" class="mobile-keyboard-close" aria-label="Cerrar">×</button>
-    <p class="eyebrow">ESCRIBIR DESDE EL MÓVIL</p>
-    <h2>Conecta tu teléfono</h2>
+    <p class="eyebrow">ESCRIBIR DESDE EL MÓVIL</p><h2>Conecta tu teléfono</h2>
     <p id="mobile-keyboard-status">Activa el teclado para generar una dirección y un PIN temporal.</p>
     <p class="mobile-keyboard-address" id="mobile-keyboard-address">—</p>
     <div class="mobile-keyboard-pin" id="mobile-keyboard-pin">—— ——</div>
