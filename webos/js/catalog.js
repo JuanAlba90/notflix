@@ -4,6 +4,7 @@
   var type = "movie";
   var request = null;
   var lastResults = [];
+  var searchSequence = 0;
   function byId(id) { return d.getElementById(id); }
   function clean(value) { return String(value || "").replace(/^\s+|\s+$/g, ""); }
   function status(message) { byId("catalog-status").textContent = message; }
@@ -193,7 +194,7 @@
     return false;
   }
   function search() {
-    var query = clean(byId("search-input").value), key = apiKey();
+    var query = clean(byId("search-input").value), key = apiKey(), sequence = ++searchSequence;
     var entries = w.NotflixStremio ? w.NotflixStremio.getCatalogs() : [];
     var eligible = [], results = [], errors = [], pending, i;
     var catalogType = type === "tv" ? "series" : "movie";
@@ -210,6 +211,7 @@
     }
     status("Buscando «" + query + "» en tus catálogos…");
     function finish() {
+      if (sequence !== searchSequence) return;
       pending -= 1;
       if (pending !== 0) return;
       var unique = [], seen = {}, j, item, id;
