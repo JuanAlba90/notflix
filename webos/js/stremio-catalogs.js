@@ -76,6 +76,35 @@
     status(entries.length + " catálogos disponibles · mostrando los primeros " + Math.min(entries.length, 10) + ".");
     w.NotflixRemote.refresh();
   }
+  function renderHomeRail(id, type) {
+    var root = byId(id), all = w.NotflixStremio.getCatalogs(), entry = null, i;
+    if (!root) return;
+    root.innerHTML = "";
+    for (i = 0; i < all.length; i += 1) {
+      if (all[i].catalog && all[i].catalog.type === type) { entry = all[i]; break; }
+    }
+    if (!entry) {
+      root.appendChild(node("p", "home-rail-status", "No hay catálogos de " + (type === "series" ? "series" : "películas") + ". Añade un complemento desde Ajustes."));
+      return;
+    }
+    w.NotflixStremio.getCatalog(entry, {}, function (error, metas) {
+      if (error) { root.appendChild(node("p", "home-rail-status", "No se pudo cargar el catálogo: " + error.message)); return; }
+      var count = 0;
+      (metas || []).forEach(function (meta) {
+        if (!meta || !meta.poster || count >= 12) return;
+        var button = posterButton(meta, entry);
+        button.className = "home-poster";
+        root.appendChild(button);
+        count += 1;
+      });
+      if (!count) root.appendChild(node("p", "home-rail-status", "Este catálogo no tiene carteles disponibles."));
+      if (w.NotflixRemote) w.NotflixRemote.refresh();
+    });
+  }
+  function renderHome() {
+    renderHomeRail("home-trending", "movie");
+    renderHomeRail("home-series", "series");
+  }
   function resolveImdb(meta, done) {
     var direct = meta.imdb_id || (/^tt\d+$/.test(meta.id || "") ? meta.id : "");
     if (direct) { done(null, direct); return; }
@@ -159,5 +188,5 @@
     renderCatalogList();
     byId("stremio-catalog-refresh").addEventListener("click", renderCatalogList);
   }
-  w.NotflixStremioCatalogs = { init: init, refresh: renderCatalogList };
+  w.NotflixStremioCatalogs = { init: init, refresh: renderCatalogList, renderHome: renderHome };
 }(window, document));
