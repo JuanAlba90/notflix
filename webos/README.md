@@ -1,4 +1,4 @@
-# Notflix para webOS TV — 0.12.0
+# Notflix para webOS TV — 0.13.0
 
 Rediseño de interfaz para televisores LG webOS 4.x / Chromium 53.
 
@@ -22,3 +22,12 @@ Notflix no preinstala complementos de terceros. Los manifiestos se añaden desde
 ## Publicación 0.12.0
 
 Rediseño de portada, exploración, búsqueda, reproducción e iconografía para webOS 4.x.
+
+
+## Mejoras de usabilidad 0.13.0
+
+- Portada ampliada con carruseles de tendencias, películas populares, estrenos, mejor valoradas, series y géneros.
+- Los catálogos Stremio instalados se muestran en la portada como estanterías independientes.
+- El buscador consulta TMDB cuando hay una API key y los catálogos Stremio compatibles; también filtra localmente los catálogos que no implementan búsqueda nativa.
+- La tecla Atrás del mando se intercepta en captura y navega entre fichas, resultados, reproductor y vistas de Notflix.
+- Se conserva el historial de resultados al volver desde una ficha.
