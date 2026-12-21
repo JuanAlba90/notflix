@@ -93,3 +93,18 @@
 .home-section-heading h2{margin-bottom:13px}
 .home-status{color:#777;font-size:14px}
 .home-rail-status{color:#aaa;padding:18px}
+
+/* UI refresh: clean TV-first poster shelves and readable search results. */
+.stremio-catalog-panel{margin:18px 0 28px;padding:0;background:transparent;border:0}
+#stremio-catalog-list{display:block;width:100%}
+.catalog-type-tabs{margin:12px 0 22px}
+.catalog-shelf{margin:0 0 26px}
+.catalog-shelf-title{font-size:22px;margin:0 0 12px;color:#f1f1f3}
+.catalog-rail{padding:5px 5px 16px}
+.catalog-poster{flex:0 0 155px;-webkit-flex:0 0 155px;width:155px;height:232px;margin:0 16px 0 0;border-radius:5px;background:#20232b;box-shadow:0 5px 15px rgba(0,0,0,.32)}
+.catalog-poster:focus{outline:3px solid #fff;outline-offset:2px;transform:scale(1.055)}
+#catalog-results.catalog-poster-grid{display:flex;display:-webkit-box;display:-webkit-flex;flex-wrap:wrap;-webkit-flex-wrap:wrap;overflow:visible;padding:0;white-space:normal}
+#catalog-results.catalog-poster-grid .catalog-poster{margin:0 16px 20px 0}
+.catalog-detail{background:#15171d;border:1px solid #30333b;border-radius:8px;padding:24px}
+.catalog-stream{background:#1b1e25;border:1px solid #30333b;border-radius:7px;padding:16px;margin:12px 0}
+.search-results-section{padding-top:10px}
