@@ -9,7 +9,7 @@
     {
       "id": "com.juanalba.notflixwebos",
       "title": "Notflix",
-      "iconUri": "https://raw.githubusercontent.com/JuanAlba90/notflix-clean/main/webos/icon.png",
+      "iconUri": "https://raw.githubusercontent.com/JuanAlba90/notflix/main/webos/icon.png",
       "shortDescription": "Port webOS de Notflix con catálogo TMDB, reproductor HTML5, motor QuickJS asm.js, servicio BitTorrent nativo ARMv7 y complementos Stremio.",
       "manifest": {
         "id": "com.juanalba.notflixwebos",
@@ -17,10 +17,10 @@
         "type": "web",
         "title": "Notflix",
         "appDescription": "Port webOS de Notflix con catálogo TMDB, reproductor HTML5, motor QuickJS asm.js, servicio BitTorrent nativo ARMv7 y complementos Stremio.",
-        "iconUri": "https://raw.githubusercontent.com/JuanAlba90/notflix-clean/main/webos/icon.png",
-        "sourceUrl": "https://github.com/JuanAlba90/notflix-clean",
+        "iconUri": "https://raw.githubusercontent.com/JuanAlba90/notflix/main/webos/icon.png",
+        "sourceUrl": "https://github.com/JuanAlba90/notflix",
         "rootRequired": false,
-        "ipkUrl": "https://github.com/JuanAlba90/notflix-clean/releases/download/webos-4/com.juanalba.notflixwebos_0.11.3_all.ipk",
+        "ipkUrl": "https://github.com/JuanAlba90/notflix/releases/download/webos-4/com.juanalba.notflixwebos_0.11.3_all.ipk",
         "ipkHash": {
           "sha256": "5a80977d8c4e834145546679bf6be7762d7a20190df66b67d7e4fd5b5226464f"
         },
