@@ -89,7 +89,7 @@
     back.className = "catalog-select";
     back.textContent = "Volver a resultados";
     function restoreResults() { render(lastResults); }
-    back.addEventListener("click", restoreResults);
+    back.addEventListener("click", function () { if (w.NotflixApp) w.NotflixApp.handleBack(); else restoreResults(); });
     if (w.NotflixApp) w.NotflixApp.pushBack(restoreResults);
     card.appendChild(title);
     card.appendChild(meta);
