@@ -53,7 +53,7 @@
         else { poster.className = "poster-missing"; poster.alt = "Sin cartel"; }
         button.appendChild(poster);
         button.addEventListener("click", function () {
-          if (item._stremioEntry) { w.NotflixStremioCatalogs.openMeta(item._stremioEntry, item); return; }
+          if (item._stremioEntry) { w.NotflixStremioCatalogs.openMeta(item._stremioEntry, item, function () { render(lastResults); }); return; }
           var detailType = type;
           var detailUrl = "https://api.themoviedb.org/3/" + detailType + "/" + item.id +
             "?api_key=" + encodeURIComponent(apiKey()) + "&language=es-ES";
