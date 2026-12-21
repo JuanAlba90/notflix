@@ -24,6 +24,7 @@
       current = entry;
       currentExtra = {};
       lastMetas = [meta];
+      if (w.NotflixApp) w.NotflixApp.showView("search");
       showMeta(meta);
     });
     return button;
