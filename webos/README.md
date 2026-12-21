@@ -18,3 +18,7 @@ Se conserva el servicio BitTorrent nativo ARMv7, QuickJS asm.js, los complemento
 
 ## Complementos y atribución
 Notflix no preinstala complementos de terceros. Los manifiestos se añaden desde Ajustes. TMDB no respalda ni certifica este proyecto.
+
+## Publicación 0.12.0
+
+Rediseño de portada, exploración, búsqueda, reproducción e iconografía para webOS 4.x.
