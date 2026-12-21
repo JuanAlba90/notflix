@@ -96,7 +96,7 @@ jobs:
       - name: Validate app metadata and entry files
         shell: bash
         run: |
-          node -e 'const fs=require("fs"); const a=JSON.parse(fs.readFileSync("webos/appinfo.json","utf8")); for (const p of [a.main,a.icon]) { if (!p || !fs.existsSync("webos/"+p)) throw new Error("Missing app resource: "+p); } if (a.type !== "web") throw new Error("Expected a web app"); console.log(a.id, a.version);'
+          node -e 'const fs=require("fs"); const a=JSON.parse(fs.readFileSync("webos/appinfo.json","utf8")); for (const p of [a.main,a.icon,a.largeIcon]) { if (!p || !fs.existsSync("webos/"+p)) throw new Error("Missing app resource: "+p); } if (a.type !== "web") throw new Error("Expected a web app"); console.log(a.id, a.version);'
           for file in webos/js/*.js webos-service/*.js scripts/fix-ipk-modes.js scripts/verify-webos-ipk.js; do node --check "$file"; done
           bash -n webos/native/toolchain.sh
           bash -n webos/native/build-engine.sh
@@ -140,8 +140,8 @@ jobs:
           node <<'NODE'
           const fs = require('fs');
           const app = JSON.parse(fs.readFileSync('webos/appinfo.json', 'utf8'));
-          const releaseBase = 'https://github.com/JuanAlba90/notflix-clean/releases/download/webos-' + process.env.RUN_NUMBER;
-          const iconUri = 'https://raw.githubusercontent.com/JuanAlba90/notflix-clean/main/webos/icon.png';
+          const releaseBase = 'https://github.com/JuanAlba90/notflix/releases/download/webos-' + process.env.RUN_NUMBER;
+          const iconUri = 'https://raw.githubusercontent.com/JuanAlba90/notflix/main/webos/icon.png';
           const description = 'Port webOS de Notflix con catálogo TMDB, reproductor HTML5, motor QuickJS asm.js, servicio BitTorrent nativo ARMv7 y complementos Stremio.';
           const manifest = {
             id: app.id,
@@ -150,7 +150,7 @@ jobs:
             title: app.title,
             appDescription: description,
             iconUri,
-            sourceUrl: 'https://github.com/JuanAlba90/notflix-clean',
+            sourceUrl: 'https://github.com/JuanAlba90/notflix',
             rootRequired: false,
             ipkUrl: releaseBase + '/' + encodeURIComponent(process.env.IPK_NAME),
             ipkHash: { sha256: process.env.IPK_SHA256 },

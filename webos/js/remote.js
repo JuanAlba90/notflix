@@ -1,9 +1,8 @@
 (function (window, document) {
   "use strict";
-  // Spatial focus movement for the four-way LG Magic Remote / IR navigation keys.
   function RemoteNavigation(){this.items=[];this.index=0;}
   RemoteNavigation.prototype.refresh=function(){
-    var nodes=document.querySelectorAll(".view.active button,.view.active input,.view.active select,.view.active textarea,#main-nav button,#mobile-keyboard-open,.mobile-keyboard-panel.visible button");
+    var nodes=document.querySelectorAll(".view.active button,.view.active input,.view.active select,.view.active textarea,.topbar button,#mobile-keyboard-open,.mobile-keyboard-panel.visible button");
     var next=[],active=document.activeElement,i;
     for(i=0;i<nodes.length;i++){if(!nodes[i].disabled&&nodes[i].offsetParent!==null){next.push(nodes[i]);}}
     this.items=next;
@@ -12,7 +11,7 @@
   };
   RemoteNavigation.prototype.focusCurrent=function(){
     var el=this.items[this.index];
-    if(el){el.focus();el.scrollIntoView(false);}
+    if(el){el.focus();var rect=el.getBoundingClientRect(),view=el.closest?el.closest(".view.active"):null;if(view&&rect.bottom>view.getBoundingClientRect().bottom-20){view.scrollTop+=rect.bottom-view.getBoundingClientRect().bottom+45;}else if(view&&rect.top<view.getBoundingClientRect().top+12){view.scrollTop-=view.getBoundingClientRect().top+12-rect.top;}}
   };
   RemoteNavigation.prototype.move=function(direction){
     this.refresh();if(!this.items.length){return;}
@@ -38,16 +37,10 @@
     var key=event.keyCode||event.which,target=event.target||document.activeElement;
     var edit=target&&(target.tagName==="INPUT"||target.tagName==="TEXTAREA"||target.isContentEditable);
     if(edit&&(key===37||key===39)){return false;}
-    if(key===37||key===38||key===39||key===40){
-      this.move(key===37?"left":key===38?"up":key===39?"right":"down");event.preventDefault();return true;
-    }
-    if(key===13&&document.activeElement&&document.activeElement.tagName==="BUTTON"){
-      document.activeElement.click();event.preventDefault();return true;
-    }
+    if(key===37||key===38||key===39||key===40){this.move(key===37?"left":key===38?"up":key===39?"right":"down");event.preventDefault();return true;}
+    if(key===13&&document.activeElement&&document.activeElement.tagName==="BUTTON"){document.activeElement.click();event.preventDefault();return true;}
     return false;
   };
   window.NotflixRemote=new RemoteNavigation();
-  document.addEventListener("focusin",function(event){
-    var i;for(i=0;i<window.NotflixRemote.items.length;i++){if(window.NotflixRemote.items[i]===event.target){window.NotflixRemote.index=i;return;}}
-  });
+  document.addEventListener("focusin",function(event){var i;for(i=0;i<window.NotflixRemote.items.length;i++){if(window.NotflixRemote.items[i]===event.target){window.NotflixRemote.index=i;return;}}});
 }(window,document));
