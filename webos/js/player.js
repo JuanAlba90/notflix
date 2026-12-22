@@ -2,7 +2,7 @@
   "use strict";
   var video, label, lastView = "home", torrentActive = false;
   var statsTimer = null, waitingTimer = null, preparingTorrent = false;
-  var progress, timeLabel, playButton, muteButton, volume, audioSelect, audioHint, speedSelect;
+  var progress, timeLabel, playButton, muteButton, volume, audioSelect, audioHint;
   var audioList = null, audioRefreshTimer = null, fitMode = 0;
   var AUDIO_PREF = "notflix.webos.preferredAudioLanguage";
   function byId(id) { return d.getElementById(id); }
