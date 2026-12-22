@@ -54,6 +54,8 @@
         if (posterUrl) { poster.src = posterUrl; poster.alt = ""; }
         else { poster.className = "poster-missing"; poster.alt = "Sin cartel"; }
         button.appendChild(poster);
+        var caption = d.createElement("span"); caption.className = "catalog-poster-caption"; caption.textContent = title;
+        button.appendChild(caption);
         button.addEventListener("click", function () {
           if (item._stremioEntry) { w.NotflixStremioCatalogs.openMeta(item._stremioEntry, item, function () { var list = byId("stremio-catalog-list"), panel = byId("stremio-catalog-results"); if (list) list.style.display = "block"; if (panel) panel.innerHTML = ""; render(lastResults); }); return; }
           var detailType = type;
