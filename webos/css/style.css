@@ -20,7 +20,7 @@ main{flex:1;min-height:0;overflow:hidden}
 .view::-webkit-scrollbar{display:none}
 .view.active{display:block}
 .hero{min-height:340px;position:relative;overflow:hidden;display:flex;align-items:center;padding:38px 5%;margin:0 0 25px;border-radius:9px;background:linear-gradient(90deg,#181014 0%,rgba(24,12,16,.96) 38%,rgba(24,12,16,.62) 72%,rgba(8,9,12,.25) 100%),radial-gradient(ellipse at 82% 45%,#77202a 0%,#32131a 35%,#110d11 75%)}
-.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#08090c 0%,transparent 45%);pointer-events:none}
+.hero:after{content:"";position:absolute;top:0;right:0;bottom:0;left:0;background:linear-gradient(0deg,#08090c 0%,transparent 45%);pointer-events:none}
 .hero-copy{position:relative;z-index:2;max-width:660px}
 .hero .eyebrow,.eyebrow{color:#f04450;font-size:13px;font-weight:800;letter-spacing:2.5px;margin:0 0 15px}
 h1{font-size:52px;line-height:1.04;margin:0 0 15px;letter-spacing:-1.2px}
@@ -128,3 +128,18 @@ button:disabled{opacity:.5}
 #view-search .search-bar{max-width:1180px}
 #view-search .search-results-section h2{font-size:25px}
 @media (min-width:1500px){#view-home .home-poster{width:180px;height:270px;flex-basis:180px;-webkit-flex-basis:180px;margin-right:20px}}
+
+/* 0.16.2 — foco TV refinado y portada cinematográfica. */
+#view-home .hero{display:block!important;position:relative;min-height:320px;height:38vh;max-height:390px;margin:10px 0 24px;padding:38px 5%;border-radius:12px;overflow:hidden;background-color:#17191f;background-position:center 35%;background-size:cover}
+#view-home .hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,6,9,.96) 0%,rgba(5,6,9,.76) 48%,rgba(5,6,9,.12) 100%),linear-gradient(0deg,#08090c 0%,transparent 42%);pointer-events:none}
+#view-home .hero-copy{position:relative;z-index:1;max-width:760px}
+#view-home .hero h1{font-size:56px;line-height:1.04;max-width:720px}
+#view-home .hero .intro{max-width:650px;font-size:19px;line-height:1.45}
+#view-home .hero .eyebrow{color:#ff3340;font-weight:800;letter-spacing:2px}
+#view-home .hero-actions{margin-top:22px}
+#view-home .home-content{padding-top:8px}
+#view-home .home-poster:focus,#view-search .catalog-poster:focus{outline:none!important;outline-offset:0!important;z-index:4;transform:scale(1.065);box-shadow:0 0 0 2px #e50914,0 12px 30px rgba(0,0,0,.9)!important}
+#view-home .home-poster:focus img,#view-search .catalog-poster:focus img{transform:scale(1.015)}
+#view-home .home-poster,#view-search .catalog-poster{transition:transform .16s ease,box-shadow .16s ease}
+#view-home .home-rail,#view-search .catalog-rail{padding:14px 12px 24px}
+@media(max-height:800px){#view-home .hero{min-height:270px;height:34vh;max-height:320px;padding-top:28px;padding-bottom:24px}#view-home .hero h1{font-size:46px}}

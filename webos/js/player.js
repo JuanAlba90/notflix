@@ -39,10 +39,24 @@
     if (d.activeElement !== progress) progress.value = String(Math.floor(current));
     if (timeLabel) timeLabel.textContent = formatTime(current) + " / " + (duration ? formatTime(duration) : "--:--");
   }
+  var PLAYER_ICONS = {
+    play: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor" stroke="none"/></svg>',
+    pause: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM14 5h4v14h-4z" fill="currentColor" stroke="none"/></svg>',
+    rewind: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 3 12l8 7v-4.2c4.2-.5 7 1.1 9 4.2-.4-6.2-3.1-9.2-9-9.7V5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><text x="12" y="14.8" font-size="5.5" text-anchor="middle" fill="currentColor">10</text></svg>',
+    forward: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m13 5 8 7-8 7v-4.2c-4.2-.5-7 1.1-9 4.2.4-6.2 3.1-9.2 9-9.7V5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><text x="12" y="14.8" font-size="5.5" text-anchor="middle" fill="currentColor">30</text></svg>',
+    expand: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4H4v4M16 4h4v4M4 16v4h4M20 16v4h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    back: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 4-8 8 8 8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+  };
+  function setPlayerIcon(button, icon, labelText) {
+    if (!button) return;
+    button.innerHTML = PLAYER_ICONS[icon] || "";
+    button.setAttribute("aria-label", labelText);
+    button.setAttribute("title", labelText);
+  }
   function updatePlayButton() {
     if (playButton) {
-      playButton.textContent = video && !video.paused && !video.ended ? "Pausar" : "Reproducir";
-      playButton.setAttribute("aria-label", video && !video.paused ? "Pausar" : "Reproducir");
+      setPlayerIcon(playButton, video && !video.paused && !video.ended ? "pause" : "play",
+        video && !video.paused && !video.ended ? "Pausar" : "Reproducir");
     }
   }
   function togglePlay() {
@@ -292,10 +306,14 @@
     });
     progress.addEventListener("change", function () { video.currentTime = Number(progress.value); updateClock(); });
     audioSelect.addEventListener("change", function () { selectAudioTrack(Number(audioSelect.value), true); });
+    setPlayerIcon(byId("player-rewind"), "rewind", "Retroceder 10 segundos");
+    setPlayerIcon(byId("player-forward"), "forward", "Avanzar 30 segundos");
+    setPlayerIcon(byId("player-fit"), "expand", "Ajustar a pantalla");
+    setPlayerIcon(byId("close-player"), "back", "Volver al catálogo");
     byId("player-fit").addEventListener("click", function () {
       fitMode = (fitMode + 1) % 3;
       video.style.objectFit = fitMode === 0 ? "contain" : fitMode === 1 ? "cover" : "fill";
-      byId("player-fit").textContent = fitMode === 0 ? "Ajustar" : fitMode === 1 ? "Ampliar" : "Estirar";
+      setPlayerIcon(byId("player-fit"), "expand", fitMode === 0 ? "Ajustar a pantalla" : fitMode === 1 ? "Ampliar imagen" : "Estirar imagen");
     });
     byId("close-player").addEventListener("click", close);
     d.addEventListener("keydown", handlePlayerKey, true);

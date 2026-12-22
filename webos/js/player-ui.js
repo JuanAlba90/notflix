@@ -53,13 +53,12 @@
     for (var i = 0; i < names.length; i++) {
       var button = byId(names[i][0]);
       if (button) {
-        button.textContent = names[i][1];
         button.setAttribute("aria-label", names[i][2]);
         button.setAttribute("title", names[i][2]);
       }
     }
     var close = byId("close-player");
-    if (close) { close.textContent = "×"; close.setAttribute("aria-label", "Volver al catálogo"); }
+    if (close) { close.setAttribute("aria-label", "Volver al catálogo"); close.setAttribute("title", "Volver al catálogo"); }
     d.addEventListener("keydown", onRemoteActivity, true);
     d.addEventListener("keyup", onRemoteActivity, true);
     d.addEventListener("keypress", onRemoteActivity, true);
@@ -71,17 +70,17 @@
     if (video) {
       video.addEventListener("playing", function () {
         var play = byId("player-play");
-        if (play) play.textContent = "Ⅱ";
+        if (play) play.setAttribute("aria-label", "Pausar");
         reveal();
       });
       video.addEventListener("pause", function () {
         var play = byId("player-play");
-        if (play) play.textContent = "▶";
+        if (play) play.setAttribute("aria-label", "Reproducir");
         reveal();
       });
       video.addEventListener("ended", function () {
         var play = byId("player-play");
-        if (play) play.textContent = "▶";
+        if (play) play.setAttribute("aria-label", "Reproducir");
         reveal();
       });
     }

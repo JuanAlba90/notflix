@@ -111,3 +111,8 @@
 
 .catalog-poster-caption{position:absolute;left:0;right:0;bottom:0;padding:32px 10px 11px;color:#fff;text-align:left;white-space:normal;font-size:15px;line-height:1.2;font-weight:800;text-shadow:0 2px 5px #000;background:linear-gradient(0deg,rgba(0,0,0,.94),rgba(0,0,0,0))}
 .catalog-poster:focus .catalog-poster-caption{background:linear-gradient(0deg,rgba(0,0,0,.98),rgba(0,0,0,.1))}
+
+/* 0.16.2 — selección de póster sin marco blanco. */
+#view-search .catalog-poster:focus{outline:none!important;outline-offset:0!important;z-index:4;transform:scale(1.065);box-shadow:0 0 0 2px #e50914,0 12px 30px rgba(0,0,0,.9)!important}
+#view-search .catalog-poster{transition:transform .16s ease,box-shadow .16s ease}
+#view-search .catalog-rail{padding:14px 12px 24px}

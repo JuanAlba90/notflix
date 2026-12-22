@@ -31,3 +31,12 @@ body.player-open .view{padding:0!important}
 #view-player .player-controls,#view-player .player-topbar{visibility:hidden;opacity:0;pointer-events:none;}
 #view-player.controls-visible .player-controls,#view-player.controls-visible .player-topbar{visibility:visible!important;opacity:1!important;pointer-events:auto!important;transform:translateY(0)!important;}
 #view-player.controls-visible .player-controls button,#view-player.controls-visible .player-topbar button,#view-player.controls-visible .player-controls input,#view-player.controls-visible .player-controls select{pointer-events:auto!important;}
+
+/* SVG player controls — vector icons render consistently on webOS 4.x. */
+.player-control{font-size:0!important;line-height:0;flex-shrink:0}
+.player-control svg{display:block;width:27px;height:27px;overflow:visible}
+.player-play svg{width:32px;height:32px}
+.player-back svg{width:25px;height:25px}
+.player-back{font-size:0!important}
+.player-control:focus{outline:2px solid rgba(229,9,20,.95);outline-offset:3px;box-shadow:0 0 0 5px rgba(229,9,20,.2)}
+.player-extra-controls #player-fit{margin-left:10px}
