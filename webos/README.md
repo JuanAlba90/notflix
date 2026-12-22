@@ -1,4 +1,4 @@
-# Notflix para webOS TV — 0.13.0
+# Notflix para webOS TV — 0.14.0
 
 Rediseño de interfaz para televisores LG webOS 4.x / Chromium 53.
 
@@ -31,3 +31,15 @@ Rediseño de portada, exploración, búsqueda, reproducción e iconografía para
 - El buscador consulta TMDB cuando hay una API key y los catálogos Stremio compatibles; también filtra localmente los catálogos que no implementan búsqueda nativa.
 - La tecla Atrás del mando se intercepta en captura y navega entre fichas, resultados, reproductor y vistas de Notflix.
 - Se conserva el historial de resultados al volver desde una ficha.
+
+
+## Mejoras de reproductor y portada 0.14.0
+
+- Controles de reproducción grandes, diseñados para navegación con las flechas y OK del mando LG.
+- Acciones directas de reproducir/pausar, retroceder 10 segundos, avanzar 30 segundos y ajuste de imagen. El volumen se controla con las teclas físicas del mando, porque webOS 4.x no implementa `HTMLMediaElement.volume` ni `muted`.
+- Barra de progreso ampliada y reloj de reproducción.
+- Selector de pista de audio basado en `HTMLMediaElement.audioTracks`; intenta priorizar español si el motor expone metadatos de idioma. En webOS 4.x los nombres e idiomas de pista no están expuestos por la API documentada, así que las opciones pueden aparecer como «Pista de audio 1», «Pista de audio 2», etc. La selección manual se recuerda.
+- Si webOS no expone las pistas de una fuente, el selector lo indica en lugar de simular un cambio de idioma.
+- Portada simplificada a estanterías más seleccionadas, carteles con título y scroll sin barras visibles.
+
+Nota: la disponibilidad real de idiomas depende de que la fuente contenga varias pistas y de que el motor multimedia las exponga. La documentación de LG para webOS TV v4.0 confirma soporte de `AudioTrackList.length` y `AudioTrack.enabled`, pero no de `AudioTrack.language` ni `AudioTrack.label`. La plataforma no admite cambios de velocidad de reproducción distintos de 1×, por lo que no se ofrece ese control.

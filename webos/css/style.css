@@ -83,3 +83,24 @@ button:disabled{opacity:.5}
 .mobile-keyboard-pin{font-size:42px;font-weight:900;letter-spacing:8px;color:#fff;background:#252832;border-radius:8px;text-align:center;padding:16px;margin:15px 0}
 .mobile-keyboard-close{position:absolute;right:12px;top:10px;background:#333;border:0;border-radius:7px;color:#fff;font-size:27px;width:46px;height:46px}
 .mobile-keyboard-card button{min-width:145px}
+
+/* 0.14.0 TV-first home polish: hide every scrollbar without disabling scrolling. */
+*{scrollbar-width:none}
+*::-webkit-scrollbar{display:none!important;width:0!important;height:0!important}
+.view,.home-rail,.catalog-rail,#catalog-results,#stremio-catalog-results{scrollbar-width:none}
+.view::-webkit-scrollbar,.home-rail::-webkit-scrollbar,.catalog-rail::-webkit-scrollbar,#catalog-results::-webkit-scrollbar,#stremio-catalog-results::-webkit-scrollbar{display:none!important}
+.home-secondary-section{display:none!important}
+.hero{min-height:360px;margin:0 0 34px;padding:42px 5%;border-radius:12px;background-position:center;background-size:cover}
+.hero:after{background:linear-gradient(90deg,rgba(5,6,9,.96) 0%,rgba(5,6,9,.78) 44%,rgba(5,6,9,.12) 100%),linear-gradient(0deg,#08090c 0%,transparent 42%)}
+.hero-copy{max-width:760px}
+.hero h1{max-width:720px;font-size:58px;line-height:1.04;text-shadow:0 3px 18px rgba(0,0,0,.8)}
+.hero .intro{max-width:650px;font-size:20px;text-shadow:0 2px 8px rgba(0,0,0,.9)}
+.hero-art{display:none}
+.home-content{padding:10px 5px 24px}
+.home-section-heading h2{font-size:27px;letter-spacing:-.3px}
+.home-rail{padding:8px 8px 18px}
+.home-poster{flex:0 0 178px;-webkit-flex:0 0 178px;width:178px;height:267px;margin-right:18px;border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.42)}
+.home-poster img{transition:transform .2s}
+.home-poster:focus{transform:scale(1.045);outline:4px solid #fff;outline-offset:3px}
+.home-poster-caption{position:absolute;left:0;right:0;bottom:0;padding:30px 11px 12px;color:#fff;text-align:left;white-space:normal;font-size:16px;line-height:1.2;font-weight:800;text-shadow:0 2px 5px #000;background:linear-gradient(0deg,rgba(0,0,0,.94),rgba(0,0,0,0))}
+@media(max-height:800px){.hero{min-height:300px}.hero h1{font-size:48px}.home-poster{flex-basis:160px;-webkit-flex-basis:160px;width:160px;height:240px}}
