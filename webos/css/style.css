@@ -104,3 +104,27 @@ button:disabled{opacity:.5}
 .home-poster:focus{transform:scale(1.045);outline:4px solid #fff;outline-offset:3px}
 .home-poster-caption{position:absolute;left:0;right:0;bottom:0;padding:30px 11px 12px;color:#fff;text-align:left;white-space:normal;font-size:16px;line-height:1.2;font-weight:800;text-shadow:0 2px 5px #000;background:linear-gradient(0deg,rgba(0,0,0,.94),rgba(0,0,0,0))}
 @media(max-height:800px){.hero{min-height:300px}.hero h1{font-size:48px}.home-poster{flex-basis:160px;-webkit-flex-basis:160px;width:160px;height:240px}}
+
+
+/* 0.15.0 — TV-first shelves inspired by Watched's category-led home. */
+#app{padding:12px 4.2vw 8px}
+.topbar{height:74px}
+.brand{margin-right:42px}
+.nav-item{padding:13px 22px;margin-right:10px;font-size:19px}
+.nav-item.focused,.nav-item:focus{background:rgba(255,255,255,.13);color:#fff}
+#view-home{padding-top:10px}
+#view-home .hero{display:none}
+#view-home .content-section{padding:7px 5px 18px}
+#view-home .home-section-heading h2{font-size:25px;letter-spacing:.1px;margin-bottom:12px}
+#view-home .home-rail{padding:5px 8px 18px;scrollbar-width:none}
+#view-home .home-rail::-webkit-scrollbar{display:none}
+#view-home .home-poster{width:172px;height:258px;flex:0 0 172px;-webkit-flex:0 0 172px;margin-right:18px;border-radius:7px;box-shadow:0 5px 18px rgba(0,0,0,.38)}
+.home-poster-caption,.catalog-poster-caption{position:absolute;left:0;right:0;bottom:0;padding:34px 10px 24px;color:#fff;text-align:left;white-space:normal;font-size:15px;line-height:1.2;font-weight:800;text-shadow:0 2px 5px #000;background:linear-gradient(0deg,rgba(0,0,0,.96),rgba(0,0,0,0))}
+.home-poster-meta,.catalog-poster-meta{position:absolute;left:10px;right:8px;bottom:8px;color:#ddd;font-size:12px;line-height:1;text-align:left;text-shadow:0 1px 4px #000}
+.home-poster:focus,.catalog-poster:focus{outline:4px solid #fff;outline-offset:2px;transform:scale(1.045)}
+#view-search{padding-top:20px}
+#view-search .browse-header h1{font-size:42px}
+#view-search .catalog-type-tabs{margin-top:16px}
+#view-search .search-bar{max-width:1180px}
+#view-search .search-results-section h2{font-size:25px}
+@media (min-width:1500px){#view-home .home-poster{width:180px;height:270px;flex-basis:180px;-webkit-flex-basis:180px;margin-right:20px}}
