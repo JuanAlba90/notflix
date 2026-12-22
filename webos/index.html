@@ -25,7 +25,7 @@
 </header>
 <main>
 <section id="view-home" class="view active">
-  <section class="hero" aria-hidden="true">
+  <section class="hero" aria-hidden="false">
     <div class="hero-copy">
       <p class="eyebrow" id="hero-eyebrow">NOTFLIX · CINE Y SERIES</p>
       <h1 id="hero-title">Descubre qué ver hoy.</h1>
@@ -137,13 +137,13 @@
     <h2>Acerca de Notflix</h2>
     <p>Proyecto comunitario para webOS. Utiliza la API de TMDB, pero no está respaldado ni certificado por TMDB.</p>
     <p><a href="https://www.themoviedb.org/about/logos-attribution" target="_blank">Logos y atribución oficial de TMDB</a></p>
-    <p class="setting-status"><span class="status-dot"></span> Notflix webOS 0.15.0</p>
+    <p class="setting-status"><span class="status-dot"></span> Notflix webOS 0.16.2</p>
   </div>
 </section>
 <section id="view-player" class="view player-view">
   <video id="video-player" playsinline preload="metadata"></video>
   <div class="player-topbar">
-    <button id="close-player" class="player-control player-back" aria-label="Volver">‹  Volver</button>
+    <button id="close-player" class="player-control player-back" type="button" aria-label="Volver al catálogo" title="Volver al catálogo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 4-8 8 8 8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     <p id="player-status" role="status">Esperando una fuente de vídeo.</p>
   </div>
   <div class="player-controls">
@@ -152,14 +152,14 @@
       <span id="player-time">0:00 / --:--</span>
     </div>
     <div class="player-main-controls">
-      <button id="player-rewind" class="player-control" type="button">Retroceder 10 s</button>
-      <button id="player-play" class="player-control player-play" type="button">Reproducir</button>
-      <button id="player-forward" class="player-control" type="button">Avanzar 30 s</button>
+      <button id="player-rewind" class="player-control" type="button" aria-label="Retroceder 10 segundos" title="Retroceder 10 segundos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 3 12l8 7v-4.2c4.2-.5 7 1.1 9 4.2-.4-6.2-3.1-9.2-9-9.7V5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><text x="12" y="14.8" font-size="5.5" text-anchor="middle" fill="currentColor">10</text></svg></button>
+      <button id="player-play" class="player-control player-play" type="button" aria-label="Reproducir" title="Reproducir"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor" stroke="none"/></svg></button>
+      <button id="player-forward" class="player-control" type="button" aria-label="Avanzar 30 segundos" title="Avanzar 30 segundos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m13 5 8 7-8 7v-4.2c-4.2-.5-7 1.1-9 4.2.4-6.2 3.1-9.2 9-9.7V5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><text x="12" y="14.8" font-size="5.5" text-anchor="middle" fill="currentColor">30</text></svg></button>
     </div>
     <div class="player-extra-controls">
       <label for="player-audio">Idioma de audio</label>
       <select id="player-audio" disabled><option>Detectando pistas…</option></select>
-      <button id="player-fit" class="player-control" type="button">Ajustar</button>
+      <button id="player-fit" class="player-control" type="button" aria-label="Ajustar a pantalla" title="Ajustar a pantalla"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4H4v4M16 4h4v4M4 16v4h4M20 16v4h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     </div>
     <p id="player-audio-hint" class="player-audio-hint">Buscando pistas de audio disponibles…</p>
     <p class="player-volume-hint">El volumen se controla con los botones de volumen del mando LG.</p>
