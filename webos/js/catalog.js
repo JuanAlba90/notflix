@@ -133,6 +133,7 @@
           return;
         }
         streamsOutput.textContent = "Consultando complementos para " + external.imdb_id + "…";
+        var watchMedia = { provider:"tmdb", type:detailType, id:String(item.id), tmdbId:String(item.id), imdbId:external.imdb_id, title:item.title || item.name || "Sin título", poster:item.poster_path ? "https://image.tmdb.org/t/p/w342" + item.poster_path : "" };
         w.NotflixStremio.getStreams(resourceType, external.imdb_id, 1, 1, function (streamError, streams, warnings) {
           streamsOutput.innerHTML = "";
           if (streamError) {
@@ -159,13 +160,13 @@
                 var play = d.createElement("button");
                 play.className = "catalog-select";
                 play.textContent = "Reproducir";
-                play.addEventListener("click", function () { w.NotflixPlayer.play(stream.url); });
+                play.addEventListener("click", function () { w.NotflixPlayer.play(stream.url, undefined, watchMedia); });
                 row.appendChild(play);
               } else if (stream.infoHash || stream.info_hash || stream.infohash || (stream.url && /^magnet:/i.test(stream.url))) {
                 var torrentPlay = d.createElement("button");
                 torrentPlay.className = "catalog-select";
                 torrentPlay.textContent = "Reproducir torrent";
-                torrentPlay.addEventListener("click", function () { w.NotflixPlayer.playTorrent(stream); });
+                torrentPlay.addEventListener("click", function () { w.NotflixPlayer.playTorrent(stream, watchMedia); });
                 row.appendChild(torrentPlay);
               } else {
                 var unsupported = d.createElement("p");
@@ -261,6 +262,17 @@
     byId("search-input").placeholder = type === "movie" ? "Buscar películas…" : "Buscar series…";
     status(type === "movie" ? "Busca películas por título o elige un catálogo." : "Busca series por título o elige un catálogo.");
   }
+  function openResume(media) {
+    var id = media && (media.tmdbId || media.id), mediaType = media && media.type === "tv" ? "tv" : "movie";
+    if (!id || !apiKey()) { status("No se puede recuperar este título: falta la API key de TMDB o su identificador."); return; }
+    if (w.NotflixApp) w.NotflixApp.showView("search");
+    setType(mediaType);
+    status("Recuperando " + (media.title || "título") + "…");
+    requestJson("https://api.themoviedb.org/3/" + mediaType + "/" + encodeURIComponent(id) + "?api_key=" + encodeURIComponent(apiKey()) + "&language=es-ES", function (error, detail) {
+      if (error) { status("No se pudo recuperar el título: " + error.message); return; }
+      showDetail(detail, mediaType);
+    });
+  }
   function init() {
     byId("tmdb-key").value = apiKey();
     byId("tmdb-save").addEventListener("click", function () {
@@ -286,5 +298,5 @@
       if (clean(byId("search-input").value)) { search(); }
     });
   }
-  w.NotflixCatalog = { init: init, search: search, setType: setType, getType: function () { return type; } };
+  w.NotflixCatalog = { init: init, search: search, setType: setType, getType: function () { return type; }, openResume: openResume };
 }(window, document));
