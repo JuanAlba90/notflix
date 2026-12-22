@@ -176,6 +176,7 @@
         if (idError) { sourceBox.textContent = idError.message; sources.disabled = false; return; }
         sourceBox.textContent = "Consultando complementos para " + imdb + "…";
         var type = current.catalog.type === "series" ? "tv" : "movie";
+        var watchMedia = { provider:"stremio", type:type, id:String(meta.id || imdb), imdbId:imdb, title:meta.name || "Sin título", poster:meta.poster || "", addonId:current.addon.id, catalogId:current.catalog.id, catalogType:current.catalog.type, meta:meta };
         w.NotflixStremio.getStreams(type, imdb, 1, 1, function (error, streams, warnings) {
           sourceBox.innerHTML = "";
           if (error) sourceBox.textContent = error.message;
@@ -189,11 +190,11 @@
               if (details) row.appendChild(node("p", "catalog-overview", details));
               if (stream.url && /^https?:\/\//i.test(stream.url)) {
                 var play = node("button", "catalog-select", "Reproducir");
-                play.addEventListener("click", function () { w.NotflixPlayer.play(stream.url); });
+                play.addEventListener("click", function () { w.NotflixPlayer.play(stream.url, undefined, watchMedia); });
                 row.appendChild(play);
               } else if (isTorrent(stream)) {
                 var torrentPlay = node("button", "catalog-select", "Reproducir torrent");
-                torrentPlay.addEventListener("click", function () { w.NotflixPlayer.playTorrent(stream); });
+                torrentPlay.addEventListener("click", function () { w.NotflixPlayer.playTorrent(stream, watchMedia); });
                 row.appendChild(torrentPlay);
               } else row.appendChild(node("p", "catalog-overview", "Esta fuente no contiene una URL reproducible."));
               sourceBox.appendChild(row);
@@ -209,9 +210,23 @@
     status("Ficha del catálogo.");
     w.NotflixRemote.refresh();
   }
+  function openResume(media) {
+    var entries = w.NotflixStremio && w.NotflixStremio.getCatalogs ? w.NotflixStremio.getCatalogs() : [], i, entry;
+    for (i = 0; i < entries.length; i++) {
+      entry = entries[i];
+      if (entry.addon && entry.catalog && entry.addon.id === media.addonId && entry.catalog.id === media.catalogId && entry.catalog.type === media.catalogType) {
+        openMeta(entry, media.meta || { id:media.id, name:media.title, poster:media.poster }, function () { if (w.NotflixApp) w.NotflixApp.showView("home", true); });
+        if (w.NotflixApp) w.NotflixApp.showView("search");
+        return;
+      }
+    }
+    if (w.NotflixApp) w.NotflixApp.showView("home");
+    status("El complemento que proporcionó este título ya no está instalado. Vuelve a instalarlo para continuar.");
+  }
+  function openMeta(entry, meta, backCallback) { current = entry; currentExtra = {}; lastMetas = [meta]; byId("stremio-catalog-list").style.display = "none"; currentBack = backCallback || renderCatalogList; if (w.NotflixApp) w.NotflixApp.pushBack(currentBack); showMeta(meta); }
   function init() {
     renderCatalogList();
     byId("stremio-catalog-refresh").addEventListener("click", renderCatalogList);
   }
-  w.NotflixStremioCatalogs = { init: init, refresh: renderCatalogList, renderHome: renderHome, openMeta: function (entry, meta, backCallback) { current = entry; currentExtra = {}; lastMetas = [meta]; byId("stremio-catalog-list").style.display = "none"; currentBack = backCallback || renderCatalogList; if (w.NotflixApp) w.NotflixApp.pushBack(currentBack); showMeta(meta); } };
+  w.NotflixStremioCatalogs = { init: init, refresh: renderCatalogList, renderHome: renderHome, openMeta: openMeta, openResume: openResume };
 }(window, document));
