@@ -20,6 +20,8 @@
     if (meta.poster) { img.src = meta.poster; img.alt = ""; }
     else { img.className = "poster-missing"; img.alt = "Sin cartel"; }
     button.appendChild(img);
+    var caption = node("span", "catalog-poster-caption", meta.name || "Ver título");
+    button.appendChild(caption);
     button.addEventListener("click", function () {
       current = entry;
       currentExtra = {};
