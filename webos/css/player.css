@@ -13,7 +13,6 @@
 .player-control{min-height:58px;padding:12px 22px;margin:0 12px 8px 0;border:2px solid rgba(255,255,255,.25);border-radius:8px;background:rgba(38,40,46,.94);color:#fff;font-size:20px;font-weight:700}
 .player-control:focus,.player-extra-controls select:focus,.player-range:focus{outline:4px solid #fff;outline-offset:3px;box-shadow:0 0 0 7px rgba(229,9,20,.55)}
 .player-play{min-width:220px;background:#e50914;border-color:#e50914;font-size:23px}
-.player-volume{width:150px;margin:0 18px 8px 0}
 .player-extra-controls{padding-top:2px}
 .player-extra-controls label{font-size:17px;font-weight:700;color:#ddd;margin:0 10px 8px 0}
 .player-extra-controls select{min-width:190px;max-width:340px;min-height:54px;padding:10px 38px 10px 14px;margin:0 24px 8px 0;border:2px solid #555;border-radius:7px;background:#20232b;color:#fff;font-size:18px}
@@ -26,3 +25,4 @@
   .player-play{min-width:190px}
   .player-extra-controls select{min-width:160px;margin-right:12px}
 }
+.player-volume-hint{margin:4px 0 0;color:#aaa;font-size:13px}
