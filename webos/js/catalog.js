@@ -56,6 +56,10 @@
         button.appendChild(poster);
         var caption = d.createElement("span"); caption.className = "catalog-poster-caption"; caption.textContent = title;
         button.appendChild(caption);
+        var release = item.release_date || item.first_air_date || "", posterMeta = [];
+        if (release) { posterMeta.push(release.substring(0, 4)); }
+        if (item.vote_average && Number(item.vote_average) > 0) { posterMeta.push("★ " + Number(item.vote_average).toFixed(1)); }
+        if (posterMeta.length) { var metaLabel = d.createElement("span"); metaLabel.className = "catalog-poster-meta"; metaLabel.textContent = posterMeta.join("  ·  "); button.appendChild(metaLabel); }
         button.addEventListener("click", function () {
           if (item._stremioEntry) { w.NotflixStremioCatalogs.openMeta(item._stremioEntry, item, function () { var list = byId("stremio-catalog-list"), panel = byId("stremio-catalog-results"); if (list) list.style.display = "block"; if (panel) panel.innerHTML = ""; render(lastResults); }); return; }
           var detailType = type;
@@ -248,6 +252,15 @@
       });
     }
   }
+  function setType(nextType) {
+    if (nextType !== "movie" && nextType !== "tv") { return; }
+    type = nextType;
+    byId("search-movies").className = type === "movie" ? "type-button selected" : "type-button";
+    byId("search-tv").className = type === "tv" ? "type-button selected" : "type-button";
+    byId("browse-title").textContent = type === "movie" ? "Películas" : "Series";
+    byId("search-input").placeholder = type === "movie" ? "Buscar películas…" : "Buscar series…";
+    status(type === "movie" ? "Busca películas por título o elige un catálogo." : "Busca series por título o elige un catálogo.");
+  }
   function init() {
     byId("tmdb-key").value = apiKey();
     byId("tmdb-save").addEventListener("click", function () {
@@ -273,5 +286,5 @@
       if (clean(byId("search-input").value)) { search(); }
     });
   }
-  w.NotflixCatalog = { init: init, search: search };
+  w.NotflixCatalog = { init: init, search: search, setType: setType, getType: function () { return type; } };
 }(window, document));
