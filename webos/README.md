@@ -52,3 +52,11 @@ Nota: la disponibilidad real de idiomas depende de que la fuente contenga varias
 - Carteles con año y valoración cuando TMDB proporciona esos datos.
 - Se elimina el hero de bienvenida de la portada para mostrar contenido desde el primer vistazo.
 - Se mantiene el diseño con Flexbox y APIs compatibles con Chromium 53; no se añade una sección de TV en directo porque Notflix aún no dispone de reproducción de canales.
+
+
+## Mejoras de interfaz 0.16.2
+
+- Controles del reproductor con iconos SVG vectoriales en lugar de etiquetas de texto, compatibles con Chromium 53.
+- Se preservan los iconos al mostrar y ocultar la superposición de controles.
+- Portada con contenido destacado, imagen de fondo y degradados cinematográficos.
+- Foco de carátulas refinado: ampliación suave y realce rojo discreto, sin el marco blanco anterior.
