@@ -96,7 +96,13 @@
     }
     audioSelect.disabled = false;
     for (i = 0; i < count; i++) if (tracks[i].enabled) { selected = i; break; }
-    if (selected < 0) {
+    var preferred = preferredLanguage(), preferredIndex = -1;
+    for (i = 0; i < count; i++) {
+      var language = trackLanguage(tracks[i]);
+      if (language === preferred || language.indexOf(preferred + "-") === 0 || (preferred === "es" && isSpanish(tracks[i]))) { preferredIndex = i; break; }
+    }
+    if (preferredIndex >= 0 && (selected < 0 || selected !== preferredIndex)) { selected = preferredIndex; selectAudioTrack(selected, false); }
+    else if (selected < 0) {
       for (i = 0; i < count; i++) if (isSpanish(tracks[i])) { selected = i; break; }
       if (selected >= 0) selectAudioTrack(selected, false);
     }
