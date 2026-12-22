@@ -143,3 +143,12 @@ button:disabled{opacity:.5}
 #view-home .home-poster,#view-search .catalog-poster{transition:transform .16s ease,box-shadow .16s ease}
 #view-home .home-rail,#view-search .catalog-rail{padding:14px 12px 24px}
 @media(max-height:800px){#view-home .hero{min-height:270px;height:34vh;max-height:320px;padding-top:28px;padding-bottom:24px}#view-home .hero h1{font-size:46px}}
+
+/* 0.17.0 — Continue Watching shelf and playback progress indicator. */
+#home-continue-section{padding-top:10px;padding-bottom:18px}
+.resume-poster{position:relative}
+.resume-poster .resume-time{position:absolute;left:10px;right:8px;bottom:31px;color:#e5e5e5;text-align:left;font-size:12px;line-height:1.15;text-shadow:0 1px 4px #000;white-space:normal}
+.resume-progress{position:absolute;left:0;right:0;bottom:0;height:4px;background:rgba(255,255,255,.35);display:block}
+.resume-progress-fill{display:block;height:100%;background:#e50914}
+.resume-poster:focus .resume-progress{height:5px}
+.resume-poster:focus .resume-time{color:#fff}
