@@ -179,6 +179,7 @@
     lastView = returnView || activeView();
     if (lastView === "player") lastView = "home";
     w.NotflixApp.showView("player", true);
+    if (w.NotflixPlayerUI) w.NotflixPlayerUI.reveal();
     video.pause();
     video.removeAttribute("src");
     video.load();
@@ -208,6 +209,7 @@
     clearTimers();
     stopTorrent();
     w.NotflixApp.showView("player");
+    if (w.NotflixPlayerUI) w.NotflixPlayerUI.reveal();
     video.pause();
     video.removeAttribute("src");
     video.load();
@@ -245,6 +247,7 @@
   }
   function handlePlayerKey(event) {
     if (activeView() !== "player") return;
+    if (w.NotflixPlayerUI) w.NotflixPlayerUI.reveal();
     var key = event.keyCode || event.which, target = event.target || d.activeElement;
     if (key === 415 || key === 10252 || key === 179 || key === 32) {
       togglePlay(); event.preventDefault(); event.stopPropagation(); return;
