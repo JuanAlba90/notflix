@@ -147,9 +147,34 @@
   </div>
 </section>
 <section id="view-player" class="view player-view">
-  <button id="close-player" class="player-back" aria-label="Volver">‹ <span>Volver</span></button>
-  <video id="video-player" controls preload="metadata"></video>
-  <div class="player-overlay"><p id="player-status" role="status">Esperando una fuente de vídeo.</p></div>
+  <video id="video-player" playsinline preload="metadata"></video>
+  <div class="player-topbar">
+    <button id="close-player" class="player-control player-back" aria-label="Volver">‹  Volver</button>
+    <p id="player-status" role="status">Esperando una fuente de vídeo.</p>
+  </div>
+  <div class="player-controls">
+    <div class="player-progress-row">
+      <input id="player-progress" class="player-range player-progress" type="range" min="0" max="0" value="0" step="1" aria-label="Posición de reproducción">
+      <span id="player-time">0:00 / --:--</span>
+    </div>
+    <div class="player-main-controls">
+      <button id="player-rewind" class="player-control" type="button">↶  10 s</button>
+      <button id="player-play" class="player-control player-play" type="button">▶  Reproducir</button>
+      <button id="player-forward" class="player-control" type="button">30 s  ↷</button>
+      <button id="player-mute" class="player-control" type="button">🔊  Sonido</button>
+      <input id="player-volume" class="player-range player-volume" type="range" min="0" max="1" value="1" step="0.05" aria-label="Volumen">
+    </div>
+    <div class="player-extra-controls">
+      <label for="player-audio">Idioma de audio</label>
+      <select id="player-audio" disabled><option>Detectando pistas…</option></select>
+      <label for="player-speed">Velocidad</label>
+      <select id="player-speed">
+        <option value="0.75">0,75×</option><option value="1" selected>1×</option><option value="1.25">1,25×</option><option value="1.5">1,5×</option><option value="2">2×</option>
+      </select>
+      <button id="player-fit" class="player-control" type="button">Ajustar</button>
+    </div>
+    <p id="player-audio-hint" class="player-audio-hint">Buscando pistas de audio disponibles…</p>
+  </div>
 </section>
 </main>
 <div id="mobile-keyboard-panel" class="mobile-keyboard-panel" aria-hidden="true">
