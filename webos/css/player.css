@@ -26,3 +26,8 @@ body.player-open .topbar,body.player-open footer{display:none!important}
 body.player-open main{overflow:visible!important;min-height:0}
 body.player-open .view{padding:0!important}
 @media(max-width:1100px){.player-controls{padding:58px 4vw 26px}.player-control{width:52px;height:52px;min-height:52px;margin:0 12px;font-size:24px}.player-play{width:66px;height:66px;min-width:66px;min-height:66px}.player-extra-controls select{min-width:150px;max-width:240px}}
+
+/* 0.16.1: explicit visibility state for webOS Chromium remote interaction. */
+#view-player .player-controls,#view-player .player-topbar{visibility:hidden;opacity:0;pointer-events:none;}
+#view-player.controls-visible .player-controls,#view-player.controls-visible .player-topbar{visibility:visible!important;opacity:1!important;pointer-events:auto!important;transform:translateY(0)!important;}
+#view-player.controls-visible .player-controls button,#view-player.controls-visible .player-topbar button,#view-player.controls-visible .player-controls input,#view-player.controls-visible .player-controls select{pointer-events:auto!important;}
