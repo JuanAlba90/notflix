@@ -2,9 +2,10 @@
   "use strict";
   var video, label, lastView = "home", torrentActive = false;
   var statsTimer = null, waitingTimer = null, preparingTorrent = false;
-  var progress, timeLabel, playButton, muteButton, volume, audioSelect, audioHint;
+  var progress, timeLabel, playButton, audioSelect, audioHint;
   var audioList = null, audioRefreshTimer = null, fitMode = 0;
   var AUDIO_PREF = "notflix.webos.preferredAudioLanguage";
+  var AUDIO_INDEX_PREF = "notflix.webos.preferredAudioTrackIndex";
   function byId(id) { return d.getElementById(id); }
   function status(value) { if (label) label.textContent = value; }
   function activeView() {
@@ -109,6 +110,12 @@
       var language = trackLanguage(tracks[i]);
       if (language === preferred || language.indexOf(preferred + "-") === 0 || (preferred === "es" && isSpanish(tracks[i]))) { preferredIndex = i; break; }
     }
+    if (preferredIndex < 0) {
+      try {
+        var savedIndex = parseInt(w.localStorage.getItem(AUDIO_INDEX_PREF), 10);
+        if (!isNaN(savedIndex) && savedIndex >= 0 && savedIndex < count) preferredIndex = savedIndex;
+      } catch (ignore3) {}
+    }
     if (preferredIndex >= 0 && (selected < 0 || selected !== preferredIndex)) { selected = preferredIndex; selectAudioTrack(selected, false); }
     else if (selected < 0) {
       for (i = 0; i < count; i++) if (isSpanish(tracks[i])) { selected = i; break; }
@@ -128,9 +135,10 @@
     }
     if (remember) {
       var language = trackLanguage(tracks[index]);
-      if (language) {
-        try { w.localStorage.setItem(AUDIO_PREF, language); } catch (ignore2) {}
-      }
+      try {
+        w.localStorage.setItem(AUDIO_INDEX_PREF, String(index));
+        if (language) w.localStorage.setItem(AUDIO_PREF, language);
+      } catch (ignore2) {}
     }
     audioSelect.value = String(index);
     status("Pista de audio: " + (tracks[index].label || tracks[index].language || ("Pista " + (index + 1))) + ".");
@@ -244,10 +252,6 @@
       updateClock(); event.preventDefault(); event.stopPropagation(); return;
     }
     if (target === progress && key === 13) { video.currentTime = Number(progress.value); updateClock(); event.preventDefault(); event.stopPropagation(); return; }
-    if (target === volume && (key === 37 || key === 39)) {
-      volume.value = String(Math.max(0, Math.min(1, Number(volume.value) + (key === 37 ? -0.1 : 0.1))));
-      video.volume = Number(volume.value); event.preventDefault(); event.stopPropagation(); return;
-    }
   }
   function init() {
     video = byId("video-player");
@@ -255,19 +259,11 @@
     progress = byId("player-progress");
     timeLabel = byId("player-time");
     playButton = byId("player-play");
-    muteButton = byId("player-mute");
-    volume = byId("player-volume");
     audioSelect = byId("player-audio");
     audioHint = byId("player-audio-hint");
     byId("player-play").addEventListener("click", togglePlay);
     byId("player-rewind").addEventListener("click", function () { video.currentTime = Math.max(0, video.currentTime - 10); updateClock(); });
     byId("player-forward").addEventListener("click", function () { video.currentTime = Math.min(video.duration || video.currentTime + 30, video.currentTime + 30); updateClock(); });
-    byId("player-mute").addEventListener("click", function () {
-      video.muted = !video.muted;
-      muteButton.textContent = video.muted ? "Activar sonido" : "Silenciar";
-      if (!video.muted && video.volume === 0) { video.volume = 0.5; volume.value = "0.5"; }
-    });
-    volume.addEventListener("input", function () { video.volume = Number(volume.value); video.muted = video.volume === 0; muteButton.textContent = video.muted ? "Activar sonido" : "Silenciar"; });
     progress.addEventListener("input", function () {
       if (timeLabel) timeLabel.textContent = formatTime(progress.value) + " / " + (isFinite(video.duration) ? formatTime(video.duration) : "--:--");
     });
