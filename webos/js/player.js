@@ -282,6 +282,7 @@
     video.load();
     stopTorrent();
     w.NotflixApp.showView(lastView, true);
+    if (w.NotflixWatchProgress) w.NotflixWatchProgress.renderHome();
   }
   function handlePlayerKey(event) {
     if (activeView() !== "player") return;
