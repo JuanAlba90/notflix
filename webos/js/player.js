@@ -248,7 +248,6 @@
     volume = byId("player-volume");
     audioSelect = byId("player-audio");
     audioHint = byId("player-audio-hint");
-    speedSelect = byId("player-speed");
     byId("player-play").addEventListener("click", togglePlay);
     byId("player-rewind").addEventListener("click", function () { video.currentTime = Math.max(0, video.currentTime - 10); updateClock(); });
     byId("player-forward").addEventListener("click", function () { video.currentTime = Math.min(video.duration || video.currentTime + 30, video.currentTime + 30); updateClock(); });
@@ -263,7 +262,6 @@
     });
     progress.addEventListener("change", function () { video.currentTime = Number(progress.value); updateClock(); });
     audioSelect.addEventListener("change", function () { selectAudioTrack(Number(audioSelect.value), true); });
-    speedSelect.addEventListener("change", function () { video.playbackRate = Number(speedSelect.value); status("Velocidad de reproducción: " + speedSelect.value + "×."); });
     byId("player-fit").addEventListener("click", function () {
       fitMode = (fitMode + 1) % 3;
       video.style.objectFit = fitMode === 0 ? "contain" : fitMode === 1 ? "cover" : "fill";
