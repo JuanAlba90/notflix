@@ -125,7 +125,7 @@ jobs:
         with:
           tag_name: webos-${{ github.run_number }}
           name: Notflix webOS build ${{ github.run_number }}
-          prerelease: true
+          prerelease: false
           generate_release_notes: true
           files: dist/*.ipk
 
