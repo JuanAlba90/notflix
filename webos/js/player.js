@@ -40,7 +40,7 @@
   }
   function updatePlayButton() {
     if (playButton) {
-      playButton.textContent = video && !video.paused && !video.ended ? "Ⅱ  Pausar" : "▶  Reproducir";
+      playButton.textContent = video && !video.paused && !video.ended ? "Pausar" : "Reproducir";
       playButton.setAttribute("aria-label", video && !video.paused ? "Pausar" : "Reproducir");
     }
   }
@@ -229,8 +229,10 @@
     if (target === progress && (key === 37 || key === 39)) {
       var duration = isFinite(video.duration) ? video.duration : 0;
       video.currentTime = Math.max(0, Math.min(duration || video.currentTime + 10, video.currentTime + (key === 37 ? -10 : 10)));
+      progress.value = String(Math.floor(video.currentTime));
       updateClock(); event.preventDefault(); event.stopPropagation(); return;
     }
+    if (target === progress && key === 13) { video.currentTime = Number(progress.value); updateClock(); event.preventDefault(); event.stopPropagation(); return; }
     if (target === volume && (key === 37 || key === 39)) {
       volume.value = String(Math.max(0, Math.min(1, Number(volume.value) + (key === 37 ? -0.1 : 0.1))));
       video.volume = Number(volume.value); event.preventDefault(); event.stopPropagation(); return;
@@ -251,10 +253,10 @@
     byId("player-forward").addEventListener("click", function () { video.currentTime = Math.min(video.duration || video.currentTime + 30, video.currentTime + 30); updateClock(); });
     byId("player-mute").addEventListener("click", function () {
       video.muted = !video.muted;
-      muteButton.textContent = video.muted ? "🔇  Silencio" : "🔊  Sonido";
+      muteButton.textContent = video.muted ? "Activar sonido" : "Silenciar";
       if (!video.muted && video.volume === 0) { video.volume = 0.5; volume.value = "0.5"; }
     });
-    volume.addEventListener("input", function () { video.volume = Number(volume.value); video.muted = video.volume === 0; muteButton.textContent = video.muted ? "🔇  Silencio" : "🔊  Sonido"; });
+    volume.addEventListener("input", function () { video.volume = Number(volume.value); video.muted = video.volume === 0; muteButton.textContent = video.muted ? "Activar sonido" : "Silenciar"; });
     progress.addEventListener("input", function () {
       if (timeLabel) timeLabel.textContent = formatTime(progress.value) + " / " + (isFinite(video.duration) ? formatTime(video.duration) : "--:--");
     });
