@@ -1,7 +1,7 @@
 (function (w, d) {
   "use strict";
   var view, controls, timer = null, lastActivity = 0, visible = true;
-  var HIDE_AFTER = 4200;
+  var HIDE_AFTER = 4200, wasPlayerActive = false;
   function byId(id) { return d.getElementById(id); }
   function isPlaying() {
     var video = byId("video-player");
@@ -32,8 +32,9 @@
   function syncView() {
     var active = d.querySelector(".view.active");
     var playerActive = !!(active && active.id === "view-player");
-    d.body.classList.toggle("player-open", playerActive);
-    if (playerActive) {
+    if (playerActive) d.body.classList.add("player-open");
+    else d.body.classList.remove("player-open");
+    if (playerActive && !wasPlayerActive) {
       showControls(false);
       if (isPlaying()) {
         var video = byId("video-player");
@@ -44,11 +45,12 @@
           video.addEventListener("ended", function () { showControls(false); });
         }
       }
-    } else {
+    } else if (!playerActive && wasPlayerActive) {
       if (timer) { w.clearTimeout(timer); timer = null; }
       view.classList.remove("controls-visible");
       visible = false;
     }
+    wasPlayerActive = playerActive;
   }
   function keyHandler(e) {
     if (!view || !view.classList.contains("active")) return;
