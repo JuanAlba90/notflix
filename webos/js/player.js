@@ -83,16 +83,14 @@
       if (w.NotflixRemote) w.NotflixRemote.refresh();
       return;
     }
-    if (audioList !== tracks || audioSelect.options.length !== count) {
-      audioList = tracks;
-      audioSelect.innerHTML = "";
-      for (i = 0; i < count; i++) {
-        track = tracks[i];
-        option = d.createElement("option");
-        option.value = String(i);
-        option.textContent = track.label || track.language || ("Pista de audio " + (i + 1));
-        audioSelect.appendChild(option);
-      }
+    audioList = tracks;
+    audioSelect.innerHTML = "";
+    for (i = 0; i < count; i++) {
+      track = tracks[i];
+      option = d.createElement("option");
+      option.value = String(i);
+      option.textContent = track.label || track.language || ("Pista de audio " + (i + 1));
+      audioSelect.appendChild(option);
     }
     audioSelect.disabled = false;
     for (i = 0; i < count; i++) if (tracks[i].enabled) { selected = i; break; }
@@ -274,6 +272,8 @@
       if (waitingTimer) { clearTimeout(waitingTimer); waitingTimer = null; }
       status("Vídeo preparado. Iniciando reproducción…");
       refreshAudioTracks(); updateClock();
+      if (audioRefreshTimer) clearTimeout(audioRefreshTimer);
+      audioRefreshTimer = setTimeout(refreshAudioTracks, 1200);
     });
     video.addEventListener("durationchange", updateClock);
     video.addEventListener("timeupdate", updateClock);
