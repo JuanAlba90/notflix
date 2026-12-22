@@ -60,3 +60,12 @@ Nota: la disponibilidad real de idiomas depende de que la fuente contenga varias
 - Se preservan los iconos al mostrar y ocultar la superposición de controles.
 - Portada con contenido destacado, imagen de fondo y degradados cinematográficos.
 - Foco de carátulas refinado: ampliación suave y realce rojo discreto, sin el marco blanco anterior.
+
+
+## Continuar viendo 0.17.0
+
+- Guarda automáticamente la posición de reproducción de películas y títulos de catálogos Stremio en el almacenamiento local del televisor.
+- Restaura la posición al volver a abrir la ficha y seleccionar una fuente nueva; no reutiliza URLs temporales o enlaces torrent locales que pueden caducar al cerrar la app.
+- Añade una estantería «Seguir viendo» a la portada con carátula, tiempo restante y barra de progreso.
+- Elimina el registro al completar la reproducción.
+- Los datos permanecen en localStorage del televisor y se conservan al cerrar la aplicación o apagar el televisor.
