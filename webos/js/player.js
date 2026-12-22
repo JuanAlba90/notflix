@@ -254,6 +254,14 @@
       updateClock(); event.preventDefault(); event.stopPropagation(); return;
     }
     if (key === 413) { close(); event.preventDefault(); event.stopPropagation(); return; }
+    if (target === audioSelect && (key === 38 || key === 40)) {
+      var audioIndex = audioSelect.selectedIndex + (key === 38 ? -1 : 1);
+      if (audioIndex >= 0 && audioIndex < audioSelect.options.length) {
+        audioSelect.selectedIndex = audioIndex;
+        selectAudioTrack(audioIndex, true);
+      }
+      event.preventDefault(); event.stopPropagation(); return;
+    }
     if (target === progress && (key === 37 || key === 39)) {
       var duration = isFinite(video.duration) ? video.duration : 0;
       video.currentTime = Math.max(0, Math.min(duration || video.currentTime + 10, video.currentTime + (key === 37 ? -10 : 10)));
