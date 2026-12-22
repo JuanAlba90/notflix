@@ -248,6 +248,11 @@
       togglePlay(); event.preventDefault(); event.stopPropagation(); return;
     }
     if (key === 19) { video.pause(); event.preventDefault(); event.stopPropagation(); return; }
+    if (key === 412 || key === 417) {
+      var jump = key === 412 ? -10 : 30;
+      video.currentTime = Math.max(0, Math.min(isFinite(video.duration) ? video.duration : video.currentTime + 30, video.currentTime + jump));
+      updateClock(); event.preventDefault(); event.stopPropagation(); return;
+    }
     if (key === 413) { close(); event.preventDefault(); event.stopPropagation(); return; }
     if (target === progress && (key === 37 || key === 39)) {
       var duration = isFinite(video.duration) ? video.duration : 0;
