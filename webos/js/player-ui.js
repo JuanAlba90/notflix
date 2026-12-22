@@ -18,10 +18,7 @@
   function hideControls() {
     if (!view || !isPlaying()) return;
     var active = d.activeElement;
-    if (active && view.contains(active) && active !== byId("video-player") && active !== d.body) {
-      timer = w.setTimeout(hideControls, HIDE_AFTER);
-      return;
-    }
+    if (active && view.contains(active) && active.blur) active.blur();
     visible = false;
     view.classList.remove("controls-visible");
   }
@@ -91,9 +88,9 @@
     view.addEventListener("click", activity);
     var video = byId("video-player");
     if (video) {
-      video.addEventListener("playing", function () { showControls(false); });
-      video.addEventListener("pause", function () { showControls(false); });
-      video.addEventListener("ended", function () { showControls(false); });
+      video.addEventListener("playing", function () { if (byId("player-play")) byId("player-play").textContent = "Ⅱ"; showControls(false); });
+      video.addEventListener("pause", function () { if (byId("player-play")) byId("player-play").textContent = "▶"; showControls(false); });
+      video.addEventListener("ended", function () { if (byId("player-play")) byId("player-play").textContent = "▶"; showControls(false); });
     }
     w.setInterval(syncView, 350);
   }
