@@ -240,6 +240,8 @@
     }
     lastView = activeView();
     if (lastView === "player") lastView = "home";
+    saveWatchProgress(true);
+    activeMedia = null;
     clearTimers();
     stopTorrent();
     w.NotflixApp.showView("player");
@@ -340,6 +342,7 @@
     byId("close-player").addEventListener("click", close);
     d.addEventListener("keydown", handlePlayerKey, true);
     video.addEventListener("loadstart", function () { status("Conectando con la fuente…"); updatePlayButton(); });
+    w.addEventListener("pagehide", function () { saveWatchProgress(true); });
     video.addEventListener("loadedmetadata", function () {
       if (waitingTimer) { clearTimeout(waitingTimer); waitingTimer = null; }
       status("Vídeo preparado. Iniciando reproducción…");
