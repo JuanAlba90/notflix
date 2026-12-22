@@ -68,6 +68,16 @@
     return language === "es" || language.indexOf("es-") === 0 || language.indexOf("spa") === 0 ||
       language.indexOf("spanish") >= 0 || language.indexOf("español") >= 0 || language.indexOf("castellano") >= 0;
   }
+  function displayTrackName(track, index) {
+    var language = trackLanguage(track), name = track && (track.label || track.language);
+    if (language === "es" || language.indexOf("spa") === 0 || language.indexOf("spanish") >= 0 || language.indexOf("español") >= 0) return "Español";
+    if (language === "en" || language.indexOf("eng") === 0 || language.indexOf("english") >= 0) return "English";
+    if (language === "fr" || language.indexOf("fra") === 0 || language.indexOf("french") >= 0) return "Français";
+    if (language === "de" || language.indexOf("deu") === 0 || language.indexOf("german") >= 0) return "Deutsch";
+    if (language === "it" || language.indexOf("ita") === 0 || language.indexOf("italian") >= 0) return "Italiano";
+    if (language === "pt" || language.indexOf("por") === 0 || language.indexOf("portuguese") >= 0) return "Português";
+    return name || ("Pista de audio " + (index + 1));
+  }
   function refreshAudioTracks() {
     var tracks = audioTracks(), i, track, option, selected = -1, count = tracks ? tracks.length : 0;
     if (!audioSelect) return;
@@ -89,7 +99,7 @@
       track = tracks[i];
       option = d.createElement("option");
       option.value = String(i);
-      option.textContent = track.label || track.language || ("Pista de audio " + (i + 1));
+      option.textContent = displayTrackName(track, i);
       audioSelect.appendChild(option);
     }
     audioSelect.disabled = false;
@@ -102,6 +112,7 @@
     if (preferredIndex >= 0 && (selected < 0 || selected !== preferredIndex)) { selected = preferredIndex; selectAudioTrack(selected, false); }
     else if (selected < 0) {
       for (i = 0; i < count; i++) if (isSpanish(tracks[i])) { selected = i; break; }
+      if (selected < 0) selected = 0;
       if (selected >= 0) selectAudioTrack(selected, false);
     }
     if (selected >= 0) audioSelect.value = String(selected);
