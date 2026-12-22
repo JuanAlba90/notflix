@@ -58,7 +58,7 @@
       }
     }
     var close = byId("close-player");
-    if (close) { close.textContent = "×"; close.setAttribute("aria-label", "Volver al catálogo"); }
+    if (close) { close.setAttribute("aria-label", "Volver al catálogo"); close.setAttribute("title", "Volver al catálogo"); }
     d.addEventListener("keydown", onRemoteActivity, true);
     d.addEventListener("keyup", onRemoteActivity, true);
     d.addEventListener("keypress", onRemoteActivity, true);
