@@ -103,7 +103,7 @@
       option.textContent = displayTrackName(track, i);
       audioSelect.appendChild(option);
     }
-    audioSelect.disabled = false;
+    audioSelect.disabled = count < 2;
     for (i = 0; i < count; i++) if (tracks[i].enabled) { selected = i; break; }
     var preferred = preferredLanguage(), preferredIndex = -1;
     for (i = 0; i < count; i++) {
@@ -125,9 +125,11 @@
     if (selected >= 0) audioSelect.value = String(selected);
     var hasLanguageMetadata = false;
     for (i = 0; i < count; i++) if (trackLanguage(tracks[i]) && trackLanguage(tracks[i]) !== "und") { hasLanguageMetadata = true; break; }
-    if (audioHint) audioHint.textContent = hasLanguageMetadata
-      ? count + " pistas detectadas. Se prioriza español cuando está disponible."
-      : count + " pistas detectadas. webOS 4.x no informa del idioma: prueba las pistas numeradas. Tu selección se recordará.";
+    if (audioHint) audioHint.textContent = count < 2
+      ? "Esta fuente solo expone una pista de audio; no hay otro idioma que seleccionar."
+      : (hasLanguageMetadata
+        ? count + " pistas detectadas. Se prioriza español cuando está disponible."
+        : count + " pistas detectadas. webOS 4.x no informa del idioma: prueba las pistas numeradas. Tu selección se recordará.");
     if (w.NotflixRemote) w.NotflixRemote.refresh();
   }
   function selectAudioTrack(index, remember) {
