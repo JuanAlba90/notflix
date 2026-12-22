@@ -53,7 +53,6 @@
     for (var i = 0; i < names.length; i++) {
       var button = byId(names[i][0]);
       if (button) {
-        button.textContent = names[i][1];
         button.setAttribute("aria-label", names[i][2]);
         button.setAttribute("title", names[i][2]);
       }
@@ -71,17 +70,17 @@
     if (video) {
       video.addEventListener("playing", function () {
         var play = byId("player-play");
-        if (play) play.textContent = "Ⅱ";
+        if (play) play.setAttribute("aria-label", "Pausar");
         reveal();
       });
       video.addEventListener("pause", function () {
         var play = byId("player-play");
-        if (play) play.textContent = "▶";
+        if (play) play.setAttribute("aria-label", "Reproducir");
         reveal();
       });
       video.addEventListener("ended", function () {
         var play = byId("player-play");
-        if (play) play.textContent = "▶";
+        if (play) play.setAttribute("aria-label", "Reproducir");
         reveal();
       });
     }
