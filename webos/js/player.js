@@ -123,7 +123,11 @@
       if (selected >= 0) selectAudioTrack(selected, false);
     }
     if (selected >= 0) audioSelect.value = String(selected);
-    if (audioHint) audioHint.textContent = count + " pista(s) de audio disponibles. El idioma preferido es español cuando la fuente lo ofrece.";
+    var hasLanguageMetadata = false;
+    for (i = 0; i < count; i++) if (trackLanguage(tracks[i]) && trackLanguage(tracks[i]) !== "und") { hasLanguageMetadata = true; break; }
+    if (audioHint) audioHint.textContent = hasLanguageMetadata
+      ? count + " pistas detectadas. Se prioriza español cuando está disponible."
+      : count + " pistas detectadas. webOS 4.x no informa del idioma: prueba las pistas numeradas. Tu selección se recordará.";
     if (w.NotflixRemote) w.NotflixRemote.refresh();
   }
   function selectAudioTrack(index, remember) {
@@ -261,6 +265,7 @@
     playButton = byId("player-play");
     audioSelect = byId("player-audio");
     audioHint = byId("player-audio-hint");
+    byId("play-url").addEventListener("click", function () { play(byId("media-url").value, "settings"); });
     byId("player-play").addEventListener("click", togglePlay);
     byId("player-rewind").addEventListener("click", function () { video.currentTime = Math.max(0, video.currentTime - 10); updateClock(); });
     byId("player-forward").addEventListener("click", function () { video.currentTime = Math.min(video.duration || video.currentTime + 30, video.currentTime + 30); updateClock(); });
