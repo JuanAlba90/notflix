@@ -1,4 +1,4 @@
-# Notflix para webOS TV — 0.13.0
+# Notflix para webOS TV — 0.14.0
 
 Rediseño de interfaz para televisores LG webOS 4.x / Chromium 53.
 
@@ -31,3 +31,15 @@ Rediseño de portada, exploración, búsqueda, reproducción e iconografía para
 - El buscador consulta TMDB cuando hay una API key y los catálogos Stremio compatibles; también filtra localmente los catálogos que no implementan búsqueda nativa.
 - La tecla Atrás del mando se intercepta en captura y navega entre fichas, resultados, reproductor y vistas de Notflix.
 - Se conserva el historial de resultados al volver desde una ficha.
+
+
+## Mejoras de reproductor y portada 0.14.0
+
+- Controles de reproducción grandes, diseñados para navegación con las flechas y OK del mando LG.
+- Acciones directas de reproducir/pausar, retroceder 10 segundos, avanzar 30 segundos, volumen, silencio y ajuste de imagen.
+- Barra de progreso ampliada y reloj de reproducción.
+- Selector de pista de audio basado en `HTMLMediaElement.audioTracks`; selecciona español automáticamente cuando el navegador expone una pista identificable y permite cambiar entre las pistas detectadas.
+- Si webOS no expone las pistas de una fuente, el selector lo indica en lugar de simular un cambio de idioma.
+- Portada simplificada a estanterías más seleccionadas, carteles con título y scroll sin barras visibles.
+
+Nota: la disponibilidad real de idiomas depende de que la fuente contenga varias pistas y de que el motor multimedia de webOS 4.x las exponga. La plataforma no admite cambios de velocidad de reproducción distintos de 1×, por lo que no se ofrece ese control.
