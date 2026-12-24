@@ -164,3 +164,9 @@ button:focus,input:focus,select:focus,textarea:focus,.nav-item:focus{outline:0!i
 button:focus{filter:brightness(1.16)}
 .nav-item:focus,.nav-item.focused{background:rgba(255,255,255,.10)!important;border:0!important}
 @media(max-height:800px){.home-poster,.catalog-poster,#catalog-results.catalog-poster-grid .catalog-poster{width:210px!important;height:315px!important;flex-basis:210px!important;-webkit-flex-basis:210px!important}}
+
+/* Inputs and settings share the same borderless glass surface. */
+#view-settings input,#view-settings select,#view-settings textarea,.repo-form input{border:0!important;border-radius:13px!important;background:rgba(255,255,255,.075)!important;box-shadow:none!important}
+#view-settings .repo-list li{border:0!important;border-radius:12px!important;background:rgba(255,255,255,.045)!important}
+#view-search .search-results-section h2{font-size:28px;font-weight:800;margin:18px 0}
+#view-player button:focus{outline:0!important;box-shadow:none!important;border:0!important}
