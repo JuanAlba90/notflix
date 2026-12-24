@@ -245,6 +245,10 @@
     if (request && request.abort) request.abort();
     byId("catalog-results").innerHTML = "";
     byId("catalog-results").className = "catalog-poster-grid";
+    var resultSection = byId("search-results-section"), panel = byId("stremio-catalog-panel"), list = byId("stremio-catalog-list");
+    if (resultSection) resultSection.style.display = "block";
+    if (panel) panel.style.display = "none";
+    if (list) list.style.display = "none";
     for (i = 0; i < entries.length; i++) {
       if (entries[i].catalog && entries[i].catalog.type === catalogType) eligible.push(entries[i]);
     }
