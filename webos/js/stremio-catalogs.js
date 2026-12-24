@@ -206,7 +206,12 @@
         });
       });
     });
-    card.appendChild(sources); card.appendChild(sourceBox); card.appendChild(back); root.appendChild(card);
+    var favoriteMedia = { provider:"stremio", type:current.catalog.type === "series" ? "tv" : "movie", id:String(meta.id || ""), imdbId:meta.imdb_id || (/^tt\\d+$/.test(meta.id || "") ? meta.id : ""), title:meta.name || "Sin título", poster:meta.poster || "", addonId:current.addon.id, catalogId:current.catalog.id, catalogType:current.catalog.type, meta:meta };
+    var favoriteButton = node("button", "catalog-select favorite-toggle");
+    function refreshFavoriteButton() { favoriteButton.textContent = w.NotflixFavorites && w.NotflixFavorites.has(favoriteMedia) ? "♥ Quitar de favoritos" : "♡ Añadir a favoritos"; }
+    refreshFavoriteButton();
+    favoriteButton.addEventListener("click", function () { if (w.NotflixFavorites) w.NotflixFavorites.toggle(favoriteMedia); refreshFavoriteButton(); });
+    card.appendChild(favoriteButton); card.appendChild(sources); card.appendChild(sourceBox); card.appendChild(back); root.appendChild(card);
     status("Ficha del catálogo.");
     w.NotflixRemote.refresh();
   }
@@ -234,5 +239,18 @@
     renderCatalogList();
     byId("stremio-catalog-refresh").addEventListener("click", renderCatalogList);
   }
-  w.NotflixStremioCatalogs = { init: init, refresh: renderCatalogList, renderHome: renderHome, openMeta: openMeta, openResume: openResume };
+  function openFavorite(media) {
+    var entries = w.NotflixStremio && w.NotflixStremio.getCatalogs ? w.NotflixStremio.getCatalogs() : [];
+    for (var i = 0; i < entries.length; i++) {
+      var entry = entries[i];
+      if (entry.addon && entry.catalog && entry.addon.id === media.addonId && entry.catalog.id === media.catalogId && entry.catalog.type === media.catalogType) {
+        if (w.NotflixApp) w.NotflixApp.showView("search", true);
+        byId("stremio-catalog-panel").style.display = "block"; byId("search-results-section").style.display = "none";
+        openMeta(entry, media.meta || { id:media.id, name:media.title, poster:media.poster, imdb_id:media.imdbId }, function () { if (w.NotflixApp) w.NotflixApp.showView("favorites", true); });
+        return;
+      }
+    }
+    status("El complemento de este favorito ya no está instalado.");
+  }
+  w.NotflixStremioCatalogs = { init: init, refresh: renderCatalogList, renderHome: renderHome, openMeta: openMeta, openResume: openResume, openFavorite: openFavorite };
 }(window, document));
