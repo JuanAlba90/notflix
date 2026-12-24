@@ -1,0 +1,6 @@
+Notflix webOS 0.21.0
+
+- Muestra la puntuación IMDb en fichas cuando está disponible.
+- Consulta Cinemeta para resolver puntuaciones IMDb que faltan.
+- Inicia automáticamente la búsqueda de fuentes al abrir una ficha.
+- Conserva la opción manual para volver a buscar fuentes.
