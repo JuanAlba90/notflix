@@ -212,8 +212,9 @@
     refreshFavoriteButton();
     favoriteButton.addEventListener("click", function () { if (w.NotflixFavorites) w.NotflixFavorites.toggle(favoriteMedia); refreshFavoriteButton(); });
     card.appendChild(favoriteButton); card.appendChild(sources); card.appendChild(sourceBox); card.appendChild(back); root.appendChild(card);
-    status("Ficha del catálogo.");
+    status("Ficha del catálogo. Buscando fuentes automáticamente…");
     w.NotflixRemote.refresh();
+    sources.click();
   }
   function openResume(media) {
     var entries = w.NotflixStremio && w.NotflixStremio.getCatalogs ? w.NotflixStremio.getCatalogs() : [], i, entry;
