@@ -1,6 +1,6 @@
 (function (w, d) {
   "use strict";
-  var video, label, lastView = "home", torrentActive = false, activeMedia = null, lastProgressSave = 0;
+  var video, label, lastView = "home", torrentActive = false, activeMedia = null, lastProgressSave = 0, restoreDone = false;
   var statsTimer = null, waitingTimer = null, preparingTorrent = false;
   var progress, timeLabel, playButton, audioSelect, audioHint;
   var audioList = null, audioRefreshTimer = null, fitMode = 0;
@@ -32,7 +32,7 @@
     return hours ? hours + ":" + pad(minutes) + ":" + pad(rest) : minutes + ":" + pad(rest);
   }
   function saveWatchProgress(force) {
-    if (!activeMedia || !video || !w.NotflixWatchProgress || !isFinite(video.duration) || video.duration <= 0) return;
+    if (!activeMedia || !restoreDone || !video || !w.NotflixWatchProgress || !isFinite(video.duration) || video.duration <= 0) return;
     var now = Date.now();
     if (!force && now - lastProgressSave < 5000) return;
     if (video.currentTime < 10 || video.currentTime >= video.duration - 30) return;
@@ -40,12 +40,11 @@
     w.NotflixWatchProgress.update(activeMedia, video.currentTime, video.duration);
   }
   function restoreWatchProgress() {
-    if (!activeMedia || !w.NotflixWatchProgress || !video || !isFinite(video.duration) || video.duration <= 0) return;
+    if (!activeMedia || !w.NotflixWatchProgress || !video || !isFinite(video.duration) || video.duration <= 0 || restoreDone) return;
     var saved = w.NotflixWatchProgress.get(activeMedia);
-    if (saved && saved.currentTime > 15 && saved.currentTime < video.duration - 60) {
-      try { video.currentTime = saved.currentTime; status("Continuando desde " + formatTime(saved.currentTime) + "."); }
-      catch (ignore) {}
-    }
+    if (!saved || !(saved.currentTime > 15) || !(saved.currentTime < video.duration - 60)) { restoreDone = true; return; }
+    try { video.currentTime = saved.currentTime; restoreDone = true; status("Continuando desde " + formatTime(saved.currentTime) + "."); }
+    catch (ignore) {}
   }
   function updateClock() {
     if (!video || !progress) return;
@@ -218,6 +217,7 @@
     video.src = url;
     activeMedia = media || null;
     lastProgressSave = 0;
+    restoreDone = false;
     video.load();
     if (audioSelect) { audioSelect.disabled = true; audioSelect.innerHTML = ""; }
     status("Abriendo fuente de vídeo…");
@@ -351,6 +351,7 @@
       if (audioRefreshTimer) clearTimeout(audioRefreshTimer);
       audioRefreshTimer = setTimeout(refreshAudioTracks, 1200);
     });
+    video.addEventListener("canplay", restoreWatchProgress);
     video.addEventListener("durationchange", updateClock);
     video.addEventListener("timeupdate", function () { updateClock(); saveWatchProgress(false); });
     video.addEventListener("play", updatePlayButton);

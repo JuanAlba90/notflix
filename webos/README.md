@@ -1,4 +1,4 @@
-# Notflix para webOS TV — 0.15.0
+# Notflix para webOS TV — 0.18.0
 
 Rediseño de interfaz para televisores LG webOS 4.x / Chromium 53.
 
@@ -69,3 +69,12 @@ Nota: la disponibilidad real de idiomas depende de que la fuente contenga varias
 - Añade una estantería «Seguir viendo» a la portada con carátula, tiempo restante y barra de progreso.
 - Elimina el registro al completar la reproducción.
 - Los datos permanecen en localStorage del televisor y se conservan al cerrar la aplicación o apagar el televisor.
+
+
+## Correcciones de navegación y reanudación 0.18.0
+
+- «Seguir viendo» abre directamente la ficha del título en su catálogo original y conserva el IMDb ID para que el progreso coincida al seleccionar una fuente nueva.
+- La posición guardada se restaura al disponer de metadatos de la nueva fuente; el guardado queda bloqueado hasta resolver la restauración para evitar sobrescribir el punto anterior con cero.
+- Volver desde una ficha o desde el reproductor conserva el estado de búsqueda y el catálogo, sin recargar la exploración desde el principio.
+- La búsqueda Stremio consulta únicamente catálogos que declaran soporte de búsqueda y descarta resultados cuyo título no coincide con la consulta; se elimina la mezcla con catálogos aleatorios.
+- Interfaz de cristal oscuro, botones y paneles translúcidos, foco rojo sin marcos blancos, carátulas y tipografía ampliadas.
