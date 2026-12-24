@@ -119,9 +119,15 @@
     function restoreResults() { var resultsNode = byId("catalog-results"); if (resultsNode) resultsNode.className = "catalog-poster-grid"; var searchView = byId("view-search"); if (searchView) searchView.classList.remove("resume-detail-active"); render(lastResults); var posters = resultsNode ? resultsNode.querySelectorAll(".catalog-poster") : []; if (posters.length) posters[Math.min(lastFocusedIndex, posters.length - 1)].focus(); }
     back.addEventListener("click", function () { if (w.NotflixApp) w.NotflixApp.handleBack(); else restoreResults(); });
     if (w.NotflixApp) w.NotflixApp.pushBack(onBack || restoreResults);
-    card.appendChild(title);
-    card.appendChild(meta);
-    card.appendChild(overview);
+    var favoriteButton = d.createElement("button");
+    favoriteButton.className = "catalog-select favorite-toggle";
+    function refreshFavoriteButton() {
+      var favoriteMedia = { provider:"tmdb", type:detailType, id:String(item.id), tmdbId:String(item.id), title:item.title || item.name || "Sin título", poster:item.poster_path ? "https://image.tmdb.org/t/p/w342" + item.poster_path : "" };
+      favoriteButton.textContent = w.NotflixFavorites && w.NotflixFavorites.has(favoriteMedia) ? "♥ Quitar de favoritos" : "♡ Añadir a favoritos";
+      favoriteButton.onclick = function () { if (w.NotflixFavorites) w.NotflixFavorites.toggle(favoriteMedia); refreshFavoriteButton(); };
+    }
+    refreshFavoriteButton();
+    card.appendChild(title); card.appendChild(meta); card.appendChild(overview); card.appendChild(favoriteButton);
     if (item.poster_path) {
       var poster = d.createElement("img");
       poster.className = "detail-poster";
@@ -355,5 +361,14 @@
       if (clean(byId("search-input").value)) { search(); }
     });
   }
-  w.NotflixCatalog = { init: init, search: search, setType: setType, getType: function () { return type; }, openResume: openResume };
+  function openFavorite(media) {
+    var mediaType = media && media.type === "tv" ? "tv" : "movie", id = media && (media.tmdbId || media.id);
+    if (!id || !apiKey()) { status("Configura la API key de TMDB para abrir este favorito."); return; }
+    type = mediaType; if (w.NotflixApp) w.NotflixApp.showView("search", true);
+    requestJson("https://api.themoviedb.org/3/" + mediaType + "/" + encodeURIComponent(id) + "?api_key=" + encodeURIComponent(apiKey()) + "&language=es-ES", function (error, detail) {
+      if (error) { status(error.message); return; }
+      byId("search-results-section").style.display = "block"; byId("stremio-catalog-panel").style.display = "none"; showDetail(detail, mediaType);
+    });
+  }
+  w.NotflixCatalog = { init: init, search: search, setType: setType, getType: function () { return type; }, openResume: openResume, openFavorite: openFavorite };
 }(window, document));
