@@ -190,3 +190,7 @@ button:focus,input:focus,select:focus,textarea:focus,.nav-item:focus{outline:2px
 .home-poster:focus,.catalog-poster:focus,#view-home .home-poster:focus,#view-search .catalog-poster:focus{outline:none!important;outline-offset:0!important;box-shadow:0 0 0 2px rgba(229,9,20,.95),0 14px 34px rgba(0,0,0,.68)!important;transform:scale(1.055)}
 #view-search .catalog-poster:focus{outline:none!important}
 @media(max-height:800px){#view-home .home-poster,.home-poster{width:185px;height:278px;flex-basis:185px;-webkit-flex-basis:185px} .catalog-poster,#catalog-results.catalog-poster-grid .catalog-poster{width:185px;height:278px;flex-basis:185px;-webkit-flex-basis:185px}}
+
+/* Mantener el campo de búsqueda visible mientras se recorren los catálogos. */
+#view-search .browse-header{position:relative;top:auto}
+#view-search .search-bar{position:sticky;top:-18px;z-index:24}
