@@ -181,6 +181,7 @@
     }
     return out;
   }
+  // Stremio catalog extra arguments are encoded as path segments, not query strings.
   function catalogUrl(addon, catalog, extra) {
     var marker = addon.url.toLowerCase().indexOf("/manifest.json");
     var base = marker >= 0 ? addon.url.substring(0, marker) : addon.url.replace(/\/$/, "");
