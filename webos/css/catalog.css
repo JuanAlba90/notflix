@@ -170,3 +170,7 @@ button:focus{filter:brightness(1.16)}
 #view-settings .repo-list li{border:0!important;border-radius:12px!important;background:rgba(255,255,255,.045)!important}
 #view-search .search-results-section h2{font-size:28px;font-weight:800;margin:18px 0}
 #view-player button:focus{outline:0!important;box-shadow:none!important;border:0!important}
+
+/* Higher-specificity overrides for the home poster selectors in legacy style.css. */
+#view-home .home-poster{width:238px!important;height:357px!important;flex:0 0 238px!important;-webkit-flex:0 0 238px!important;margin:0 24px 0 0!important;border:0!important;border-radius:12px!important}
+#view-home .home-poster:focus{outline:0!important;border:0!important;box-shadow:none!important;transform:scale(1.045)!important}
