@@ -13,8 +13,8 @@
   }
   function identity(media) {
     if (!media) return "";
-    var id = media.imdbId || media.id || "";
-    return String(media.type || "movie") + ":" + String(id);
+    var id = media.imdbId || media.id || media.tmdbId || "";
+    return String(media.type || "movie").toLowerCase() + ":" + String(id).toLowerCase();
   }
   function get(media) {
     var key = identity(media), items = read(), i;
