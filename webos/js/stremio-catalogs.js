@@ -217,7 +217,11 @@
       if (entry.addon && entry.catalog && entry.addon.id === media.addonId && entry.catalog.id === media.catalogId && entry.catalog.type === media.catalogType) {
         var resumeMeta = media.meta || { id:media.id, name:media.title, poster:media.poster };
         if (media.imdbId) resumeMeta.imdb_id = media.imdbId;
-        if (w.NotflixApp) w.NotflixApp.showView("search");
+        if (w.NotflixApp) w.NotflixApp.showView("search", true);
+        var panel = byId("stremio-catalog-panel"), list = byId("stremio-catalog-list"), searchResults = byId("search-results-section");
+        if (panel) panel.style.display = "block";
+        if (list) list.style.display = "none";
+        if (searchResults) searchResults.style.display = "none";
         openMeta(entry, resumeMeta, function () { if (w.NotflixApp) w.NotflixApp.showView("home", true); });
         return;
       }

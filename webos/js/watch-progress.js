@@ -11,21 +11,40 @@
     try { w.localStorage.setItem(KEY, JSON.stringify(items)); return true; }
     catch (e) { return false; }
   }
+  function mediaType(media) {
+    var type = String(media && media.type || "movie").toLowerCase();
+    return type === "tv" || type === "series" ? "tv" : "movie";
+  }
   function identity(media) {
     if (!media) return "";
-    var id = media.imdbId || media.id || media.tmdbId || "";
-    return String(media.type || "movie").toLowerCase() + ":" + String(id).toLowerCase();
+    var id = media.imdbId || media.imdb_id || media.tmdbId || media.id || "";
+    return mediaType(media) + ":" + String(id).toLowerCase();
+  }
+  function matches(record, media) {
+    if (!record || !media) return false;
+    var saved = record.media || {}, type = mediaType(media);
+    if (mediaType(saved) !== type) return false;
+    var currentIds = [media.imdbId, media.imdb_id, media.tmdbId, media.id];
+    var savedIds = [saved.imdbId, saved.imdb_id, saved.tmdbId, saved.id];
+    if (record.key && record.key === identity(media)) return true;
+    for (var a = 0; a < currentIds.length; a++) {
+      if (!currentIds[a]) continue;
+      for (var b = 0; b < savedIds.length; b++) {
+        if (savedIds[b] && String(currentIds[a]).toLowerCase() === String(savedIds[b]).toLowerCase()) return true;
+      }
+    }
+    return false;
   }
   function get(media) {
     var key = identity(media), items = read(), i;
-    for (i = 0; i < items.length; i++) if (items[i].key === key) return items[i];
+    for (i = 0; i < items.length; i++) if (items[i].key === key || matches(items[i], media)) return items[i];
     return null;
   }
   function update(media, currentTime, duration) {
     var key = identity(media), items = read(), i, record;
     if (!key || !media || !(currentTime > 0) || !(duration > 0)) return false;
     record = { key:key, media:media, currentTime:Math.floor(currentTime), duration:Math.floor(duration), updatedAt:Date.now() };
-    for (i = items.length - 1; i >= 0; i--) if (items[i].key === key) items.splice(i, 1);
+    for (i = items.length - 1; i >= 0; i--) if (items[i].key === key || matches(items[i], media)) items.splice(i, 1);
     items.unshift(record);
     if (items.length > MAX_ITEMS) items.length = MAX_ITEMS;
     return write(items);

@@ -1,6 +1,7 @@
 (function (w, d) {
   "use strict";
   var video, label, lastView = "home", torrentActive = false, activeMedia = null, lastProgressSave = 0, restoreDone = false;
+  var resumeTarget = null, resumeAttempts = 0;
   var statsTimer = null, waitingTimer = null, preparingTorrent = false;
   var progress, timeLabel, playButton, audioSelect, audioHint;
   var audioList = null, audioRefreshTimer = null, fitMode = 0;
@@ -32,19 +33,53 @@
     return hours ? hours + ":" + pad(minutes) + ":" + pad(rest) : minutes + ":" + pad(rest);
   }
   function saveWatchProgress(force) {
-    if (!activeMedia || !restoreDone || !video || !w.NotflixWatchProgress || !isFinite(video.duration) || video.duration <= 0) return;
+    if (!activeMedia || !restoreDone || resumeTarget !== null || !video || !w.NotflixWatchProgress || !isFinite(video.duration) || video.duration <= 0) return;
     var now = Date.now();
-    if (!force && now - lastProgressSave < 5000) return;
-    if (video.currentTime < 10 || video.currentTime >= video.duration - 30) return;
+    if (!force && now - lastProgressSave < 4000) return;
+    if (video.currentTime < 5 || video.currentTime >= video.duration - 15) return;
     lastProgressSave = now;
     w.NotflixWatchProgress.update(activeMedia, video.currentTime, video.duration);
   }
+  function finishRestore() {
+    if (resumeTarget === null || !video || Math.abs(video.currentTime - resumeTarget) > 4) return false;
+    var restored = resumeTarget;
+    resumeTarget = null;
+    restoreDone = true;
+    lastProgressSave = Date.now();
+    status("Continuando desde " + formatTime(restored) + ".");
+    updateClock();
+    return true;
+  }
   function restoreWatchProgress() {
-    if (!activeMedia || !w.NotflixWatchProgress || !video || !isFinite(video.duration) || video.duration <= 0 || restoreDone) return;
-    var saved = w.NotflixWatchProgress.get(activeMedia);
-    if (!saved || !(saved.currentTime > 15) || !(saved.currentTime < video.duration - 60)) { restoreDone = true; return; }
-    try { video.currentTime = saved.currentTime; restoreDone = true; status("Continuando desde " + formatTime(saved.currentTime) + "."); }
-    catch (ignore) {}
+    if (!activeMedia || restoreDone || !w.NotflixWatchProgress || !video || !isFinite(video.duration) || video.duration <= 0) return;
+    if (resumeTarget === null) {
+      var saved = w.NotflixWatchProgress.get(activeMedia);
+      if (!saved || !(Number(saved.currentTime) > 5)) {
+        restoreDone = true;
+        return;
+      }
+      resumeTarget = Math.min(Number(saved.currentTime), Math.max(0, video.duration - 5));
+      if (resumeTarget <= 5) {
+        resumeTarget = null;
+        restoreDone = true;
+        return;
+      }
+      status("Recuperando posición guardada: " + formatTime(resumeTarget) + "…");
+    }
+    if (finishRestore()) return;
+    if (video.readyState < 1 || video.seeking || resumeAttempts >= 8) return;
+    try {
+      resumeAttempts += 1;
+      video.currentTime = resumeTarget;
+      finishRestore();
+    } catch (ignore) {}
+  }
+  function resetResume(media) {
+    activeMedia = media || null;
+    lastProgressSave = 0;
+    restoreDone = !activeMedia;
+    resumeTarget = null;
+    resumeAttempts = 0;
   }
   function updateClock() {
     if (!video || !progress) return;
@@ -69,10 +104,8 @@
     button.setAttribute("title", labelText);
   }
   function updatePlayButton() {
-    if (playButton) {
-      setPlayerIcon(playButton, video && !video.paused && !video.ended ? "pause" : "play",
-        video && !video.paused && !video.ended ? "Pausar" : "Reproducir");
-    }
+    if (playButton) setPlayerIcon(playButton, video && !video.paused && !video.ended ? "pause" : "play",
+      video && !video.paused && !video.ended ? "Pausar" : "Reproducir");
   }
   function togglePlay() {
     if (!video) return;
@@ -82,17 +115,12 @@
     } else video.pause();
     updatePlayButton();
   }
-  function audioTracks() {
-    if (!video) return null;
-    return video.audioTracks || video.webkitAudioTracks || null;
-  }
+  function audioTracks() { if (!video) return null; return video.audioTracks || video.webkitAudioTracks || null; }
   function preferredLanguage() {
     try { return String(w.localStorage.getItem(AUDIO_PREF) || "es").toLowerCase(); }
     catch (e) { return "es"; }
   }
-  function trackLanguage(track) {
-    return String((track && (track.language || track.lang || track.label)) || "").toLowerCase();
-  }
+  function trackLanguage(track) { return String((track && (track.language || track.lang || track.label)) || "").toLowerCase(); }
   function isSpanish(track) {
     var language = trackLanguage(track);
     return language === "es" || language.indexOf("es-") === 0 || language.indexOf("spa") === 0 ||
@@ -112,25 +140,17 @@
     var tracks = audioTracks(), i, track, option, selected = -1, count = tracks ? tracks.length : 0;
     if (!audioSelect) return;
     if (!tracks || !count) {
-      audioList = tracks;
-      audioSelect.innerHTML = "";
-      option = d.createElement("option");
-      option.value = "-1";
-      option.textContent = "Audio integrado en la fuente";
-      audioSelect.appendChild(option);
-      audioSelect.disabled = true;
+      audioList = tracks; audioSelect.innerHTML = "";
+      option = d.createElement("option"); option.value = "-1"; option.textContent = "Audio integrado en la fuente";
+      audioSelect.appendChild(option); audioSelect.disabled = true;
       if (audioHint) audioHint.textContent = "El navegador del televisor no ha expuesto pistas de audio seleccionables para esta fuente.";
       if (w.NotflixRemote) w.NotflixRemote.refresh();
       return;
     }
-    audioList = tracks;
-    audioSelect.innerHTML = "";
+    audioList = tracks; audioSelect.innerHTML = "";
     for (i = 0; i < count; i++) {
-      track = tracks[i];
-      option = d.createElement("option");
-      option.value = String(i);
-      option.textContent = displayTrackName(track, i);
-      audioSelect.appendChild(option);
+      track = tracks[i]; option = d.createElement("option"); option.value = String(i);
+      option.textContent = displayTrackName(track, i); audioSelect.appendChild(option);
     }
     audioSelect.disabled = count < 2;
     for (i = 0; i < count; i++) if (tracks[i].enabled) { selected = i; break; }
@@ -140,10 +160,7 @@
       if (language === preferred || language.indexOf(preferred + "-") === 0 || (preferred === "es" && isSpanish(tracks[i]))) { preferredIndex = i; break; }
     }
     if (preferredIndex < 0) {
-      try {
-        var savedIndex = parseInt(w.localStorage.getItem(AUDIO_INDEX_PREF), 10);
-        if (!isNaN(savedIndex) && savedIndex >= 0 && savedIndex < count) preferredIndex = savedIndex;
-      } catch (ignore3) {}
+      try { var savedIndex = parseInt(w.localStorage.getItem(AUDIO_INDEX_PREF), 10); if (!isNaN(savedIndex) && savedIndex >= 0 && savedIndex < count) preferredIndex = savedIndex; } catch (ignore3) {}
     }
     if (preferredIndex >= 0 && (selected < 0 || selected !== preferredIndex)) { selected = preferredIndex; selectAudioTrack(selected, false); }
     else if (selected < 0) {
@@ -156,24 +173,17 @@
     for (i = 0; i < count; i++) if (trackLanguage(tracks[i]) && trackLanguage(tracks[i]) !== "und") { hasLanguageMetadata = true; break; }
     if (audioHint) audioHint.textContent = count < 2
       ? "Esta fuente solo expone una pista de audio; no hay otro idioma que seleccionar."
-      : (hasLanguageMetadata
-        ? count + " pistas detectadas. Se prioriza español cuando está disponible."
+      : (hasLanguageMetadata ? count + " pistas detectadas. Se prioriza español cuando está disponible."
         : count + " pistas detectadas. webOS 4.x no informa del idioma: prueba las pistas numeradas. Tu selección se recordará.");
     if (w.NotflixRemote) w.NotflixRemote.refresh();
   }
   function selectAudioTrack(index, remember) {
     var tracks = audioTracks(), i, track;
     if (!tracks || index < 0 || index >= tracks.length) return;
-    for (i = 0; i < tracks.length; i++) {
-      track = tracks[i];
-      try { track.enabled = i === index; } catch (ignore) {}
-    }
+    for (i = 0; i < tracks.length; i++) { track = tracks[i]; try { track.enabled = i === index; } catch (ignore) {} }
     if (remember) {
       var language = trackLanguage(tracks[index]);
-      try {
-        w.localStorage.setItem(AUDIO_INDEX_PREF, String(index));
-        if (language) w.localStorage.setItem(AUDIO_PREF, language);
-      } catch (ignore2) {}
+      try { w.localStorage.setItem(AUDIO_INDEX_PREF, String(index)); if (language) w.localStorage.setItem(AUDIO_PREF, language); } catch (ignore2) {}
     }
     audioSelect.value = String(index);
     status("Pista de audio: " + (tracks[index].label || tracks[index].language || ("Pista " + (index + 1))) + ".");
@@ -182,83 +192,50 @@
     if (!w.NotflixTorrent || !w.NotflixTorrent.getStats) return;
     w.NotflixTorrent.getStats(function (error, data) {
       if (error || !data || (!torrentActive && !preparingTorrent)) return;
-      if (!data.stats) {
-        if (preparingTorrent) status("Preparando torrent · esperando la primera respuesta del motor…");
-        return;
-      }
-      var stats = data.stats || {}, rate = Number(stats.downBps || 0);
-      var peers = Number(stats.peers || 0), seeds = Number(stats.seeds || 0);
+      if (!data.stats) { if (preparingTorrent) status("Preparando torrent · esperando la primera respuesta del motor…"); return; }
+      var stats = data.stats || {}, rate = Number(stats.downBps || 0), peers = Number(stats.peers || 0), seeds = Number(stats.seeds || 0);
       var mbps = (rate * 8 / 1000000).toFixed(2);
       if (preparingTorrent) status("Preparando torrent · " + mbps + " Mb/s · " + peers + " pares · " + seeds + " semillas.");
       else if (torrentActive && video && video.paused && rate > 0) status("Recibiendo datos · " + mbps + " Mb/s · " + peers + " pares.");
     });
   }
-  function startStats() {
-    if (statsTimer) clearInterval(statsTimer);
-    statsTimer = setInterval(showStats, 5000);
-    showStats();
-  }
+  function startStats() { if (statsTimer) clearInterval(statsTimer); statsTimer = setInterval(showStats, 5000); showStats(); }
   function play(url, returnView, media) {
     url = String(url || "").replace(/^\s+|\s+$/g, "");
     if (!/^https?:\/\//i.test(url)) { status("La fuente no contiene una URL HTTP/HTTPS reproducible."); return; }
     saveWatchProgress(true);
-    activeMedia = null;
     var isLocalTorrent = /^http:\/\/127\.0\.0\.1:11472\//i.test(url);
     if (torrentActive && !isLocalTorrent) stopTorrent();
-    clearTimers();
-    torrentActive = isLocalTorrent;
+    clearTimers(); torrentActive = isLocalTorrent;
     lastView = returnView || activeView();
     if (lastView === "player") lastView = "home";
     w.NotflixApp.showView("player", true);
     if (w.NotflixPlayerUI) w.NotflixPlayerUI.reveal();
-    video.pause();
-    video.removeAttribute("src");
-    video.load();
-    video.src = url;
-    activeMedia = media || null;
-    lastProgressSave = 0;
-    restoreDone = false;
-    video.load();
+    video.pause(); video.removeAttribute("src"); video.load();
+    resetResume(media);
+    video.src = url; video.load();
     if (audioSelect) { audioSelect.disabled = true; audioSelect.innerHTML = ""; }
     status("Abriendo fuente de vídeo…");
     if (torrentActive) startStats();
     var promise = video.play();
-    if (promise && promise.then) promise.then(function () { status("Reproduciendo."); }, function () {
-      status("La fuente está preparada. Pulsa Reproducir en los controles.");
-    });
-    updatePlayButton();
-    updateClock();
-    refreshAudioTracks();
-    var playFocus = byId("player-play");
-    if (playFocus) playFocus.focus();
+    if (promise && promise.then) promise.then(function () { status("Reproduciendo."); }, function () { status("La fuente está preparada. Pulsa Reproducir en los controles."); });
+    updatePlayButton(); updateClock(); refreshAudioTracks();
+    var playFocus = byId("player-play"); if (playFocus) playFocus.focus();
   }
   function playTorrent(stream, media) {
-    if (!w.NotflixTorrent) {
-      w.NotflixApp.showView("player");
-      status("El módulo del motor BitTorrent no está disponible en esta instalación.");
-      return;
-    }
-    lastView = activeView();
-    if (lastView === "player") lastView = "home";
-    saveWatchProgress(true);
-    activeMedia = null;
-    clearTimers();
-    stopTorrent();
+    if (!w.NotflixTorrent) { w.NotflixApp.showView("player"); status("El módulo del motor BitTorrent no está disponible en esta instalación."); return; }
+    lastView = activeView(); if (lastView === "player") lastView = "home";
+    saveWatchProgress(true); clearTimers(); stopTorrent();
     w.NotflixApp.showView("player");
     if (w.NotflixPlayerUI) w.NotflixPlayerUI.reveal();
-    video.pause();
-    video.removeAttribute("src");
-    video.load();
-    preparingTorrent = true;
-    status("Iniciando servicio BitTorrent del televisor…");
-    startStats();
+    video.pause(); video.removeAttribute("src"); video.load();
+    resetResume(null);
+    preparingTorrent = true; status("Iniciando servicio BitTorrent del televisor…"); startStats();
     w.NotflixTorrent.open(stream, function (error, url) {
       preparingTorrent = false;
       if (error) {
         if (statsTimer) { clearInterval(statsTimer); statsTimer = null; }
-        w.NotflixTorrent.stop();
-        status("No se pudo preparar esta fuente torrent: " + error.message);
-        return;
+        w.NotflixTorrent.stop(); status("No se pudo preparar esta fuente torrent: " + error.message); return;
       }
       play(url, lastView, media);
     }, function (message) { status(message); });
@@ -267,20 +244,14 @@
     if (waitingTimer) clearTimeout(waitingTimer);
     waitingTimer = setTimeout(function () {
       if (!video || video.paused || video.ended) return;
-      status(torrentActive
-        ? "El reproductor sigue esperando datos del torrent. Comprueba pares, semillas y compatibilidad del archivo."
+      status(torrentActive ? "El reproductor sigue esperando datos del torrent. Comprueba pares, semillas y compatibilidad del archivo."
         : "El vídeo lleva 30 segundos sin recibir datos. La fuente puede estar bloqueada o no responder.");
       showStats();
     }, 30000);
   }
   function close() {
-    clearTimers();
-    saveWatchProgress(true);
-    activeMedia = null;
-    video.pause();
-    video.removeAttribute("src");
-    video.load();
-    stopTorrent();
+    clearTimers(); saveWatchProgress(true); activeMedia = null; resumeTarget = null;
+    video.pause(); video.removeAttribute("src"); video.load(); stopTorrent();
     w.NotflixApp.showView(lastView, true);
     if (w.NotflixWatchProgress) w.NotflixWatchProgress.renderHome();
   }
@@ -288,9 +259,7 @@
     if (activeView() !== "player") return;
     if (w.NotflixPlayerUI) w.NotflixPlayerUI.reveal();
     var key = event.keyCode || event.which, target = event.target || d.activeElement;
-    if (key === 415 || key === 10252 || key === 179 || key === 32) {
-      togglePlay(); event.preventDefault(); event.stopPropagation(); return;
-    }
+    if (key === 415 || key === 10252 || key === 179 || key === 32) { togglePlay(); event.preventDefault(); event.stopPropagation(); return; }
     if (key === 19) { video.pause(); event.preventDefault(); event.stopPropagation(); return; }
     if (key === 412 || key === 417) {
       var jump = key === 412 ? -10 : 30;
@@ -300,35 +269,24 @@
     if (key === 413) { close(); event.preventDefault(); event.stopPropagation(); return; }
     if (target === audioSelect && (key === 38 || key === 40)) {
       var audioIndex = audioSelect.selectedIndex + (key === 38 ? -1 : 1);
-      if (audioIndex >= 0 && audioIndex < audioSelect.options.length) {
-        audioSelect.selectedIndex = audioIndex;
-        selectAudioTrack(audioIndex, true);
-      }
+      if (audioIndex >= 0 && audioIndex < audioSelect.options.length) { audioSelect.selectedIndex = audioIndex; selectAudioTrack(audioIndex, true); }
       event.preventDefault(); event.stopPropagation(); return;
     }
     if (target === progress && (key === 37 || key === 39)) {
       var duration = isFinite(video.duration) ? video.duration : 0;
       video.currentTime = Math.max(0, Math.min(duration || video.currentTime + 10, video.currentTime + (key === 37 ? -10 : 10)));
-      progress.value = String(Math.floor(video.currentTime));
-      updateClock(); event.preventDefault(); event.stopPropagation(); return;
+      progress.value = String(Math.floor(video.currentTime)); updateClock(); event.preventDefault(); event.stopPropagation(); return;
     }
     if (target === progress && key === 13) { video.currentTime = Number(progress.value); updateClock(); event.preventDefault(); event.stopPropagation(); return; }
   }
   function init() {
-    video = byId("video-player");
-    label = byId("player-status");
-    progress = byId("player-progress");
-    timeLabel = byId("player-time");
-    playButton = byId("player-play");
-    audioSelect = byId("player-audio");
-    audioHint = byId("player-audio-hint");
+    video = byId("video-player"); label = byId("player-status"); progress = byId("player-progress");
+    timeLabel = byId("player-time"); playButton = byId("player-play"); audioSelect = byId("player-audio"); audioHint = byId("player-audio-hint");
     byId("play-url").addEventListener("click", function () { play(byId("media-url").value, "settings"); });
     byId("player-play").addEventListener("click", togglePlay);
     byId("player-rewind").addEventListener("click", function () { video.currentTime = Math.max(0, video.currentTime - 10); updateClock(); });
     byId("player-forward").addEventListener("click", function () { video.currentTime = Math.min(video.duration || video.currentTime + 30, video.currentTime + 30); updateClock(); });
-    progress.addEventListener("input", function () {
-      if (timeLabel) timeLabel.textContent = formatTime(progress.value) + " / " + (isFinite(video.duration) ? formatTime(video.duration) : "--:--");
-    });
+    progress.addEventListener("input", function () { if (timeLabel) timeLabel.textContent = formatTime(progress.value) + " / " + (isFinite(video.duration) ? formatTime(video.duration) : "--:--"); });
     progress.addEventListener("change", function () { video.currentTime = Number(progress.value); updateClock(); });
     audioSelect.addEventListener("change", function () { selectAudioTrack(Number(audioSelect.value), true); });
     setPlayerIcon(byId("player-rewind"), "rewind", "Retroceder 10 segundos");
@@ -346,47 +304,42 @@
     w.addEventListener("pagehide", function () { saveWatchProgress(true); });
     video.addEventListener("loadedmetadata", function () {
       if (waitingTimer) { clearTimeout(waitingTimer); waitingTimer = null; }
-      status("Vídeo preparado. Iniciando reproducción…");
       refreshAudioTracks(); updateClock(); restoreWatchProgress();
       if (audioRefreshTimer) clearTimeout(audioRefreshTimer);
       audioRefreshTimer = setTimeout(refreshAudioTracks, 1200);
     });
+    video.addEventListener("loadeddata", restoreWatchProgress);
     video.addEventListener("canplay", restoreWatchProgress);
-    video.addEventListener("durationchange", updateClock);
-    video.addEventListener("timeupdate", function () { updateClock(); saveWatchProgress(false); });
+    video.addEventListener("seeked", function () { if (!finishRestore()) restoreWatchProgress(); });
+    video.addEventListener("progress", restoreWatchProgress);
+    video.addEventListener("durationchange", function () { updateClock(); restoreWatchProgress(); });
+    video.addEventListener("timeupdate", function () { restoreWatchProgress(); updateClock(); saveWatchProgress(false); });
     video.addEventListener("play", updatePlayButton);
     video.addEventListener("pause", function () { saveWatchProgress(true); updatePlayButton(); if (video && !video.ended && torrentActive) showStats(); });
     video.addEventListener("ended", function () {
-      clearTimers(); stopTorrent(); if (activeMedia && w.NotflixWatchProgress) w.NotflixWatchProgress.remove(activeMedia); activeMedia = null; updatePlayButton(); status("Reproducción finalizada.");
+      clearTimers(); stopTorrent(); if (activeMedia && w.NotflixWatchProgress) w.NotflixWatchProgress.remove(activeMedia);
+      activeMedia = null; resumeTarget = null; restoreDone = true; updatePlayButton(); status("Reproducción finalizada.");
     });
     video.addEventListener("error", function () {
       var error = video.error, code = error ? error.code : 0;
-      var messages = {
-        1: "La reproducción se ha cancelado.",
-        2: "Error de red al recibir el vídeo.",
-        3: "Error de decodificación: el códec, perfil o pista de audio no es compatible con webOS.",
-        4: "Formato o fuente no compatible con el reproductor del televisor."
-      };
+      var messages = {1:"La reproducción se ha cancelado.",2:"Error de red al recibir el vídeo.",3:"Error de decodificación: el códec, perfil o pista de audio no es compatible con webOS.",4:"Formato o fuente no compatible con el reproductor del televisor."};
       clearTimers(); stopTorrent();
-      status((messages[code] || "No se pudo reproducir la fuente.") +
-        " (código " + code + ", red " + video.networkState + ", estado " + video.readyState + ").");
+      status((messages[code] || "No se pudo reproducir la fuente.") + " (código " + code + ", red " + video.networkState + ", estado " + video.readyState + ").");
     });
     video.addEventListener("playing", function () {
+      restoreWatchProgress();
       if (waitingTimer) { clearTimeout(waitingTimer); waitingTimer = null; }
-      status("Reproduciendo.");
+      if (resumeTarget !== null) status("Aplicando el punto de reanudación…");
+      else status("Reproduciendo.");
       if (statsTimer) { clearInterval(statsTimer); statsTimer = null; }
       updatePlayButton();
     });
-    video.addEventListener("waiting", armWaitingWatchdog);
-    video.addEventListener("stalled", armWaitingWatchdog);
+    video.addEventListener("waiting", armWaitingWatchdog); video.addEventListener("stalled", armWaitingWatchdog);
     var tracks = audioTracks();
     if (tracks && tracks.addEventListener) {
-      tracks.addEventListener("addtrack", refreshAudioTracks);
-      tracks.addEventListener("removetrack", refreshAudioTracks);
-      tracks.addEventListener("change", refreshAudioTracks);
+      tracks.addEventListener("addtrack", refreshAudioTracks); tracks.addEventListener("removetrack", refreshAudioTracks); tracks.addEventListener("change", refreshAudioTracks);
     }
-    refreshAudioTracks();
-    updateClock();
+    refreshAudioTracks(); updateClock();
   }
-  w.NotflixPlayer = { init: init, play: play, playTorrent: playTorrent };
+  w.NotflixPlayer = { init:init, play:play, playTorrent:playTorrent };
 }(window, document));

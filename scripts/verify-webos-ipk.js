@@ -53,6 +53,15 @@ if (!app || !appServices || !service || !serviceManifest || !launch || !engine) 
   throw new Error('IPK is missing the app, Luna service, launch script or native engine.');
 }
 var appInfo = JSON.parse(app.data.toString('utf8'));
+var icon = find(list, '/applications/com.juanalba.notflixwebos/' + (appInfo.icon || 'icon.png'));
+var largeIcon = find(list, '/applications/com.juanalba.notflixwebos/' + (appInfo.largeIcon || 'largeIcon.png'));
+function verifyPng(entry, expected, label) {
+  if (!entry || entry.data.slice(0, 8).toString('hex') !== '89504e470d0a1a0a') throw new Error(label + ' is missing or is not a PNG in the IPK.');
+  var width = entry.data.readUInt32BE(16), height = entry.data.readUInt32BE(20);
+  if (width !== expected || height !== expected) throw new Error(label + ' must be ' + expected + 'x' + expected + ' pixels; got ' + width + 'x' + height + '.');
+}
+verifyPng(icon, 80, 'Launcher icon');
+verifyPng(largeIcon, 130, 'Large launcher icon');
 var serviceInfo = JSON.parse(service.data.toString('utf8'));
 var serviceList = JSON.parse(appServices.data.toString('utf8'));
 var serviceMeta = JSON.parse(serviceManifest.data.toString('utf8'));
@@ -63,4 +72,4 @@ if ((engine.mode & 73) !== 73) throw new Error('sc-engine is not executable in t
 if (engine.data.slice(0, 4).toString('hex') !== '7f454c46') throw new Error('sc-engine is not an ELF binary.');
 if (engine.data[4] !== 1 || engine.data[5] !== 1 || engine.data.readUInt16LE(18) !== 40) throw new Error('sc-engine is not a 32-bit little-endian ARM executable.');
 if (find(list, '/services/com.juanalba.notflixwebos.torrent.service/torrent-service.log')) throw new Error('Development log was included in the IPK.');
-console.log('OK: Notflix ' + appInfo.version + ', app/service manifests, executable ARMv7 ELF engine and launch script.');
+console.log('OK: Notflix ' + appInfo.version + ', app/service manifests, 80px/130px launcher icons, executable ARMv7 ELF engine and launch script.');
