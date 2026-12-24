@@ -1,0 +1,11 @@
+(function (w, d) {
+"use strict";
+var KEY="notflix.webos.favorites.v1";
+function read(){try{var v=JSON.parse(w.localStorage.getItem(KEY)||"[]");return Object.prototype.toString.call(v)==="[object Array]"?v:[];}catch(e){return [];}}
+function identity(m){if(!m)return "";var t=m.type==="tv"||m.type==="series"?"tv":"movie",id=m.imdbId||m.imdb_id||m.tmdbId||m.id||"";if(!id&&m.provider==="stremio")id=String(m.addonId||"")+":"+String(m.catalogId||"")+":"+String(m.title||"");return t+":"+String(id).toLowerCase();}
+function has(m){var k=identity(m),a=read();for(var i=0;i<a.length;i++)if(a[i].key===k)return true;return false;}
+function toggle(m){var k=identity(m),a=read(),found=false;if(!k)return false;for(var i=a.length-1;i>=0;i--)if(a[i].key===k){a.splice(i,1);found=true;}if(!found){a.unshift({key:k,media:m,addedAt:Date.now()});if(a.length>200)a.length=200;}try{w.localStorage.setItem(KEY,JSON.stringify(a));}catch(e){}render();return !found;}
+function el(tag,cls,value){var n=d.createElement(tag);if(cls)n.className=cls;if(typeof value!=="undefined")n.textContent=value;return n;}
+function render(){var root=d.getElementById("favorites-rail");if(!root)return;var a=read();root.innerHTML="";if(!a.length)root.appendChild(el("p","home-rail-status","Todavía no has guardado favoritos. Abre una ficha y pulsa «Añadir a favoritos»."));for(var i=0;i<a.length;i++){(function(saved){var m=saved.media||{},b=el("button","home-poster favorite-poster"),img=el("img"),cap=el("span","home-poster-caption",m.title||"Sin título");b.type="button";b.setAttribute("aria-label","Abrir "+(m.title||"favorito"));img.alt="";img.src=m.poster||"";b.appendChild(img);b.appendChild(cap);b.addEventListener("click",function(){if(m.provider==="stremio"&&w.NotflixStremioCatalogs&&w.NotflixStremioCatalogs.openFavorite)w.NotflixStremioCatalogs.openFavorite(m);else if(w.NotflixCatalog&&w.NotflixCatalog.openFavorite)w.NotflixCatalog.openFavorite(m);});root.appendChild(b);}(a[i]));}if(w.NotflixRemote)w.NotflixRemote.refresh();}
+w.NotflixFavorites={list:read,has:has,toggle:toggle,render:render};w.addEventListener("load",render);
+}(window,document));
