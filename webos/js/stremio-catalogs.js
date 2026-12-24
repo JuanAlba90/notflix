@@ -160,8 +160,29 @@
     byId("stremio-catalog-list").style.display = "none";
     root.innerHTML = "";
     card.appendChild(node("h2", "", meta.name || "Sin título"));
-    card.appendChild(node("p", "catalog-meta", (current.catalog.type === "series" ? "Serie" : "Película") +
-      (meta.releaseInfo ? " · " + meta.releaseInfo : "") + (meta.imdbRating ? " · IMDb " + meta.imdbRating : "")));
+    var ratingLine = node("p", "catalog-meta", (current.catalog.type === "series" ? "Serie" : "Película") +
+      (meta.releaseInfo ? " · " + meta.releaseInfo : "") + (meta.imdbRating ? " · ★ IMDb " + meta.imdbRating : " · IMDb: consultando…"));
+    card.appendChild(ratingLine);
+    if (!meta.imdbRating) {
+      resolveImdb(meta, function (idError, imdb) {
+        if (idError) { ratingLine.textContent = ratingLine.textContent.replace("IMDb: consultando…", "IMDb: sin puntuación disponible"); return; }
+        var ratingRequest = new XMLHttpRequest();
+        ratingRequest.open("GET", "https://v3-cinemeta.strem.io/meta/" + (current.catalog.type === "series" ? "series" : "movie") + "/" + encodeURIComponent(imdb) + ".json", true);
+        ratingRequest.timeout = 12000;
+        ratingRequest.onreadystatechange = function () {
+          if (ratingRequest.readyState !== 4) return;
+          try {
+            var ratingData = JSON.parse(ratingRequest.responseText), score = ratingData && ratingData.meta && ratingData.meta.imdbRating;
+            ratingLine.textContent = ratingRequest.status >= 200 && ratingRequest.status < 300 && score && Number(score) > 0
+              ? (current.catalog.type === "series" ? "Serie" : "Película") + (meta.releaseInfo ? " · " + meta.releaseInfo : "") + " · ★ IMDb " + Number(score).toFixed(1) + "/10"
+              : (current.catalog.type === "series" ? "Serie" : "Película") + (meta.releaseInfo ? " · " + meta.releaseInfo : "") + " · IMDb: sin puntuación disponible";
+          } catch (ignore) { ratingLine.textContent = "IMDb: sin puntuación disponible"; }
+        };
+        ratingRequest.onerror = function () { ratingLine.textContent = "IMDb: sin puntuación disponible"; };
+        ratingRequest.ontimeout = function () { ratingLine.textContent = "IMDb: sin puntuación disponible"; };
+        ratingRequest.send(null);
+      });
+    }
     if (meta.poster) { var poster = node("img", "detail-poster"); poster.src = meta.poster; poster.alt = ""; card.appendChild(poster); }
     card.appendChild(node("p", "catalog-overview", meta.description || meta.plot || "Sin sinopsis disponible."));
     if (meta.genres && meta.genres.length) card.appendChild(node("p", "catalog-meta", "Géneros: " + meta.genres.join(", ")));
