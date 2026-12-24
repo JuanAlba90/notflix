@@ -5,6 +5,7 @@
   var request = null;
   var lastResults = [];
   var searchSequence = 0;
+  var lastFocusedIndex = 0;
   function byId(id) { return d.getElementById(id); }
   function clean(value) { return String(value || "").replace(/^\s+|\s+$/g, ""); }
   function status(message) { byId("catalog-status").textContent = message; }
@@ -63,6 +64,7 @@
         if (item.vote_average && Number(item.vote_average) > 0) { posterMeta.push("★ " + Number(item.vote_average).toFixed(1)); }
         if (posterMeta.length) { var metaLabel = d.createElement("span"); metaLabel.className = "catalog-poster-meta"; metaLabel.textContent = posterMeta.join("  ·  "); button.appendChild(metaLabel); }
         button.addEventListener("click", function () {
+          lastFocusedIndex = Array.prototype.indexOf.call(node.querySelectorAll(".catalog-poster"), button);
           if (item._stremioEntry) {
             var list = byId("stremio-catalog-list"), panel = byId("stremio-catalog-panel"), resultSection = byId("search-results-section");
             if (list) list.style.display = "none";
@@ -74,6 +76,8 @@
               if (panelNode) panelNode.style.display = "none";
               if (resultNode) resultNode.style.display = "block";
               render(lastResults);
+              var posters = byId("catalog-results").querySelectorAll(".catalog-poster");
+              if (posters.length) posters[Math.min(lastFocusedIndex, posters.length - 1)].focus();
             });
             return;
           }
@@ -112,7 +116,7 @@
     overview.className = "catalog-overview";
     back.className = "catalog-select";
     back.textContent = "Volver a resultados";
-    function restoreResults() { var resultsNode = byId("catalog-results"); if (resultsNode) resultsNode.className = "catalog-poster-grid"; var searchView = byId("view-search"); if (searchView) searchView.classList.remove("resume-detail-active"); render(lastResults); }
+    function restoreResults() { var resultsNode = byId("catalog-results"); if (resultsNode) resultsNode.className = "catalog-poster-grid"; var searchView = byId("view-search"); if (searchView) searchView.classList.remove("resume-detail-active"); render(lastResults); var posters = resultsNode ? resultsNode.querySelectorAll(".catalog-poster") : []; if (posters.length) posters[Math.min(lastFocusedIndex, posters.length - 1)].focus(); }
     back.addEventListener("click", function () { if (w.NotflixApp) w.NotflixApp.handleBack(); else restoreResults(); });
     if (w.NotflixApp) w.NotflixApp.pushBack(onBack || restoreResults);
     card.appendChild(title);
@@ -233,6 +237,7 @@
   }
   function search() {
     var query = clean(byId("search-input").value), key = apiKey(), sequence = ++searchSequence;
+    lastFocusedIndex = 0;
     var entries = w.NotflixStremio ? w.NotflixStremio.getCatalogs() : [];
     var eligible = [], results = [], errors = [], pending, i;
     var catalogType = type === "tv" ? "series" : "movie";
