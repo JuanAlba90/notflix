@@ -116,3 +116,6 @@
 #view-search .catalog-poster:focus{outline:none!important;outline-offset:0!important;z-index:4;transform:scale(1.065);box-shadow:0 0 0 2px #e50914,0 12px 30px rgba(0,0,0,.9)!important}
 #view-search .catalog-poster{transition:transform .16s ease,box-shadow .16s ease}
 #view-search .catalog-rail{padding:14px 12px 24px}
+
+/* 0.18.0 poster and detail sizing is centralized in style.css glass overrides. */
+.catalog-poster:focus{outline:none!important}
