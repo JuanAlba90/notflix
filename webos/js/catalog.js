@@ -238,7 +238,7 @@
           var title = String(meta.name || meta.title || "").toLowerCase();
           var normalizedQuery = query.toLowerCase();
           var queryParts = normalizedQuery.split(/\s+/);
-          var titleMatches = title.indexOf(normalizedQuery) >= 0;
+          var titleMatches = queryParts.length > 0;
           for (var q = 0; q < queryParts.length && titleMatches; q++) if (queryParts[q] && title.indexOf(queryParts[q]) < 0) titleMatches = false;
           if (titleMatches) { meta._stremioEntry = entry; results.push(meta); }
         });
