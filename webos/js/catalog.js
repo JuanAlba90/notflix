@@ -112,6 +112,9 @@
     meta.textContent = (detailType === "movie" ? "Película" : "Serie") +
       (date ? " · " + date.substring(0, 4) : "") +
       (item.vote_average ? " · Nota TMDB: " + item.vote_average + "/10" : "");
+    var imdbRatingNode = d.createElement("span");
+    imdbRatingNode.className = "catalog-meta imdb-rating";
+    imdbRatingNode.textContent = "IMDb: consultando…";
     overview.textContent = item.overview || "Sin sinopsis disponible.";
     overview.className = "catalog-overview";
     back.className = "catalog-select";
@@ -127,7 +130,7 @@
       favoriteButton.onclick = function () { if (w.NotflixFavorites) w.NotflixFavorites.toggle(favoriteMedia); refreshFavoriteButton(); };
     }
     refreshFavoriteButton();
-    card.appendChild(title); card.appendChild(meta); card.appendChild(overview); card.appendChild(favoriteButton);
+    card.appendChild(title); card.appendChild(meta); card.appendChild(imdbRatingNode); card.appendChild(overview); card.appendChild(favoriteButton);
     if (item.poster_path) {
       var poster = d.createElement("img");
       poster.className = "detail-poster";
@@ -218,8 +221,16 @@
     card.appendChild(streamsOutput);
     card.appendChild(back);
     node.appendChild(card);
-    status("Ficha de TMDB.");
+    requestJson("https://api.themoviedb.org/3/" + detailType + "/" + item.id + "/external_ids?api_key=" + encodeURIComponent(apiKey()), function (externalError, external) {
+      if (externalError || !external || !external.imdb_id) { imdbRatingNode.textContent = "IMDb: sin puntuación disponible"; return; }
+      requestJson("https://v3-cinemeta.strem.io/meta/" + (detailType === "tv" ? "series" : "movie") + "/" + encodeURIComponent(external.imdb_id) + ".json", function (ratingError, payload) {
+        var rating = payload && payload.meta && payload.meta.imdbRating;
+        imdbRatingNode.textContent = !ratingError && rating && Number(rating) > 0 ? "★ IMDb " + Number(rating).toFixed(1) + "/10" : "IMDb: sin puntuación disponible";
+      });
+    });
+    status("Ficha de TMDB. Buscando fuentes automáticamente…");
     w.NotflixRemote.refresh();
+    streamsButton.click();
   }
   function supportsSearch(entry) {
     var extra = entry.catalog && entry.catalog.extra || [], i;
