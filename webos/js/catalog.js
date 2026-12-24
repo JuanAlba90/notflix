@@ -86,6 +86,7 @@
     var back = d.createElement("button");
     var date = item.release_date || item.first_air_date || "";
     node.innerHTML = "";
+    node.className = "catalog-detail-mode";
     card.className = "catalog-detail";
     title.textContent = item.title || item.name || "Sin título";
     meta.className = "catalog-meta";
@@ -96,7 +97,7 @@
     overview.className = "catalog-overview";
     back.className = "catalog-select";
     back.textContent = "Volver a resultados";
-    function restoreResults() { render(lastResults); }
+    function restoreResults() { var resultsNode = byId("catalog-results"); if (resultsNode) resultsNode.className = "catalog-poster-grid"; var searchView = byId("view-search"); if (searchView) searchView.classList.remove("resume-detail-active"); render(lastResults); }
     back.addEventListener("click", function () { if (w.NotflixApp) w.NotflixApp.handleBack(); else restoreResults(); });
     if (w.NotflixApp) w.NotflixApp.pushBack(restoreResults);
     card.appendChild(title);
@@ -209,7 +210,7 @@
     if (request && request.abort) request.abort();
     byId("catalog-results").innerHTML = "";
     for (i = 0; i < entries.length; i += 1) {
-      if (entries[i].catalog && entries[i].catalog.type === catalogType) eligible.push(entries[i]);
+      if (entries[i].catalog && entries[i].catalog.type === catalogType && supportsSearch(entries[i])) eligible.push(entries[i]);
     }
     pending = eligible.length + (key ? 1 : 0);
     if (!pending) {
@@ -231,14 +232,15 @@
       if (errors.length) status(unique.length + " resultado(s). Avisos: " + errors.slice(0, 3).join(" · "));
     }
     eligible.forEach(function (entry) {
-      w.NotflixStremio.getCatalog(entry, supportsSearch(entry) ? { search: query } : {}, function (error, metas) {
+      w.NotflixStremio.getCatalog(entry, { search: query }, function (error, metas) {
         if (error) errors.push((entry.addon.name || "Complemento") + ": " + error.message);
         else (metas || []).forEach(function (meta) {
           var title = String(meta.name || meta.title || "").toLowerCase();
-          var description = String(meta.description || meta.plot || "").toLowerCase();
-          if (supportsSearch(entry) || title.indexOf(query.toLowerCase()) >= 0 || description.indexOf(query.toLowerCase()) >= 0) {
-            meta._stremioEntry = entry; results.push(meta);
-          }
+          var normalizedQuery = query.toLowerCase();
+          var queryParts = normalizedQuery.split(/\s+/);
+          var titleMatches = title.indexOf(normalizedQuery) >= 0;
+          for (var q = 0; q < queryParts.length && titleMatches; q++) if (queryParts[q] && title.indexOf(queryParts[q]) < 0) titleMatches = false;
+          if (titleMatches) { meta._stremioEntry = entry; results.push(meta); }
         });
         finish();
       });
@@ -266,6 +268,8 @@
     var id = media && (media.tmdbId || media.id), mediaType = media && media.type === "tv" ? "tv" : "movie";
     if (!id || !apiKey()) { status("No se puede recuperar este título: falta la API key de TMDB o su identificador."); return; }
     if (w.NotflixApp) w.NotflixApp.showView("search");
+    var searchView = byId("view-search");
+    if (searchView) searchView.classList.add("resume-detail-active");
     setType(mediaType);
     status("Recuperando " + (media.title || "título") + "…");
     requestJson("https://api.themoviedb.org/3/" + mediaType + "/" + encodeURIComponent(id) + "?api_key=" + encodeURIComponent(apiKey()) + "&language=es-ES", function (error, detail) {
