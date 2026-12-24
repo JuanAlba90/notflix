@@ -303,6 +303,10 @@
     var id = media && (media.tmdbId || media.id), mediaType = media && media.type === "tv" ? "tv" : "movie";
     if (!id || !apiKey()) { status("No se puede recuperar este título: falta la API key de TMDB o su identificador."); return; }
     if (w.NotflixApp) w.NotflixApp.showView("search");
+    var resumeResults = byId("search-results-section"), resumePanel = byId("stremio-catalog-panel"), resumeList = byId("stremio-catalog-list");
+    if (resumeResults) resumeResults.style.display = "block";
+    if (resumePanel) resumePanel.style.display = "none";
+    if (resumeList) resumeList.style.display = "none";
     var searchView = byId("view-search");
     if (searchView) searchView.classList.add("resume-detail-active");
     setType(mediaType);
