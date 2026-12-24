@@ -215,8 +215,10 @@
     for (i = 0; i < entries.length; i++) {
       entry = entries[i];
       if (entry.addon && entry.catalog && entry.addon.id === media.addonId && entry.catalog.id === media.catalogId && entry.catalog.type === media.catalogType) {
-        openMeta(entry, media.meta || { id:media.id, name:media.title, poster:media.poster }, function () { if (w.NotflixApp) w.NotflixApp.showView("home", true); });
+        var resumeMeta = media.meta || { id:media.id, name:media.title, poster:media.poster };
+        if (media.imdbId) resumeMeta.imdb_id = media.imdbId;
         if (w.NotflixApp) w.NotflixApp.showView("search");
+        openMeta(entry, resumeMeta, function () { if (w.NotflixApp) w.NotflixApp.showView("home", true); });
         return;
       }
     }
