@@ -194,3 +194,7 @@ button:focus,input:focus,select:focus,textarea:focus,.nav-item:focus{outline:2px
 /* Mantener el campo de búsqueda visible mientras se recorren los catálogos. */
 #view-search .browse-header{position:relative;top:auto}
 #view-search .search-bar{position:sticky;top:-18px;z-index:24}
+
+/* 0.20.0 — favoritos TV */
+#view-favorites .browse-header{margin:8px 0 20px;padding:20px 24px;border:1px solid rgba(255,255,255,.09);border-radius:16px;background:rgba(12,15,23,.72)}
+.favorite-toggle{margin:8px 12px 18px 0;min-height:52px;padding:12px 20px;border-radius:12px;background:rgba(229,9,20,.16);border:1px solid rgba(229,9,20,.45);color:#fff;font-size:17px;font-weight:700}
