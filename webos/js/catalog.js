@@ -367,7 +367,7 @@
     type = mediaType; if (w.NotflixApp) w.NotflixApp.showView("search", true);
     requestJson("https://api.themoviedb.org/3/" + mediaType + "/" + encodeURIComponent(id) + "?api_key=" + encodeURIComponent(apiKey()) + "&language=es-ES", function (error, detail) {
       if (error) { status(error.message); return; }
-      byId("search-results-section").style.display = "block"; byId("stremio-catalog-panel").style.display = "none"; showDetail(detail, mediaType);
+      byId("search-results-section").style.display = "block"; byId("stremio-catalog-panel").style.display = "none"; showDetail(detail, mediaType, function () { if (w.NotflixApp) w.NotflixApp.showView("favorites", true); });
     });
   }
   w.NotflixCatalog = { init: init, search: search, setType: setType, getType: function () { return type; }, openResume: openResume, openFavorite: openFavorite };
