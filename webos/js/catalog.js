@@ -77,7 +77,7 @@
     status(items.length + " resultado(s). Selecciona una carátula.");
     w.NotflixRemote.refresh();
   }
-  function showDetail(item, detailType) {
+  function showDetail(item, detailType, onBack) {
     var node = byId("catalog-results");
     var card = d.createElement("div");
     var title = d.createElement("h2");
@@ -99,7 +99,7 @@
     back.textContent = "Volver a resultados";
     function restoreResults() { var resultsNode = byId("catalog-results"); if (resultsNode) resultsNode.className = "catalog-poster-grid"; var searchView = byId("view-search"); if (searchView) searchView.classList.remove("resume-detail-active"); render(lastResults); }
     back.addEventListener("click", function () { if (w.NotflixApp) w.NotflixApp.handleBack(); else restoreResults(); });
-    if (w.NotflixApp) w.NotflixApp.pushBack(restoreResults);
+    if (w.NotflixApp) w.NotflixApp.pushBack(onBack || restoreResults);
     card.appendChild(title);
     card.appendChild(meta);
     card.appendChild(overview);
@@ -274,7 +274,7 @@
     status("Recuperando " + (media.title || "título") + "…");
     requestJson("https://api.themoviedb.org/3/" + mediaType + "/" + encodeURIComponent(id) + "?api_key=" + encodeURIComponent(apiKey()) + "&language=es-ES", function (error, detail) {
       if (error) { status("No se pudo recuperar el título: " + error.message); return; }
-      showDetail(detail, mediaType);
+      showDetail(detail, mediaType, function () { if (w.NotflixApp) w.NotflixApp.showView("home", true); });
     });
   }
   function init() {
