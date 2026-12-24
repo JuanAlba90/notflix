@@ -37,6 +37,8 @@
     var node = byId("catalog-results"), i;
     node.innerHTML = "";
     node.className = "catalog-poster-grid";
+    var resultSection = byId("search-results-section");
+    if (resultSection) resultSection.style.display = "block";
     lastResults = items.slice(0);
     if (!items.length) {
       node.textContent = "No se han encontrado resultados. Comprueba el texto o los catálogos instalados.";
@@ -61,7 +63,20 @@
         if (item.vote_average && Number(item.vote_average) > 0) { posterMeta.push("★ " + Number(item.vote_average).toFixed(1)); }
         if (posterMeta.length) { var metaLabel = d.createElement("span"); metaLabel.className = "catalog-poster-meta"; metaLabel.textContent = posterMeta.join("  ·  "); button.appendChild(metaLabel); }
         button.addEventListener("click", function () {
-          if (item._stremioEntry) { w.NotflixStremioCatalogs.openMeta(item._stremioEntry, item, function () { var list = byId("stremio-catalog-list"), panel = byId("stremio-catalog-results"); if (list) list.style.display = "block"; if (panel) panel.innerHTML = ""; render(lastResults); }); return; }
+          if (item._stremioEntry) {
+            var list = byId("stremio-catalog-list"), panel = byId("stremio-catalog-panel"), resultSection = byId("search-results-section");
+            if (list) list.style.display = "none";
+            if (panel) panel.style.display = "block";
+            if (resultSection) resultSection.style.display = "none";
+            w.NotflixStremioCatalogs.openMeta(item._stremioEntry, item, function () {
+              var listNode = byId("stremio-catalog-list"), panelNode = byId("stremio-catalog-panel"), resultNode = byId("search-results-section");
+              if (listNode) listNode.style.display = "none";
+              if (panelNode) panelNode.style.display = "none";
+              if (resultNode) resultNode.style.display = "block";
+              render(lastResults);
+            });
+            return;
+          }
           var detailType = type;
           var detailUrl = "https://api.themoviedb.org/3/" + detailType + "/" + item.id +
             "?api_key=" + encodeURIComponent(apiKey()) + "&language=es-ES";
@@ -301,6 +316,16 @@
       status(value ? "API key guardada en este televisor." : "API key eliminada.");
     });
     byId("search-button").addEventListener("click", search);
+    byId("search-input").addEventListener("input", function () {
+      if (!clean(byId("search-input").value)) {
+        var section = byId("search-results-section"), panel = byId("stremio-catalog-panel"), list = byId("stremio-catalog-list");
+        if (section) section.style.display = "none";
+        if (panel) panel.style.display = "block";
+        if (list) list.style.display = "block";
+        byId("catalog-results").innerHTML = "";
+        byId("stremio-catalog-results").innerHTML = "";
+      }
+    });
     byId("search-input").addEventListener("keydown", function (event) {
       if ((event.keyCode || event.which) === 13) { search(); event.preventDefault(); }
     });
