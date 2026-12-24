@@ -192,7 +192,7 @@
         pairs.push(encodeURIComponent(key) + "=" + encodeURIComponent(String(extra[key])));
       }
     }
-    return url + (pairs.length ? "?" + pairs.join("&") : "");
+    return url + (pairs.length ? "/" + pairs.join("&") + ".json" : ".json");
   }
   function getCatalog(entry, extra, done) {
     request(catalogUrl(entry.addon, entry.catalog, extra), function (error, payload) {
