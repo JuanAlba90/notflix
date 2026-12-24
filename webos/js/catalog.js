@@ -201,6 +201,21 @@
     for (i = 0; i < extra.length; i += 1) { if (extra[i] && extra[i].name === "search") return true; }
     return false;
   }
+  function normalizeSearch(value) {
+    return String(value || "").toLowerCase()
+      .replace(/[áàäâ]/g, "a").replace(/[éèëê]/g, "e")
+      .replace(/[íìïî]/g, "i").replace(/[óòöô]/g, "o")
+      .replace(/[úùüû]/g, "u").replace(/ñ/g, "n")
+      .replace(/[^a-z0-9]+/g, " ").replace(/^\s+|\s+$/g, "");
+  }
+  function titleMatches(meta, query) {
+    var title = normalizeSearch(meta && (meta.name || meta.title || meta.originalName || meta.original_name));
+    var normalized = normalizeSearch(query), parts = normalized.split(/\s+/), i;
+    if (!title || !normalized) return false;
+    if (title.indexOf(normalized) >= 0) return true;
+    for (i = 0; i < parts.length; i++) if (parts[i] && title.indexOf(parts[i]) < 0) return false;
+    return true;
+  }
   function search() {
     var query = clean(byId("search-input").value), key = apiKey(), sequence = ++searchSequence;
     var entries = w.NotflixStremio ? w.NotflixStremio.getCatalogs() : [];
@@ -209,38 +224,37 @@
     if (!query) { status("Escribe un título para buscar."); return; }
     if (request && request.abort) request.abort();
     byId("catalog-results").innerHTML = "";
-    for (i = 0; i < entries.length; i += 1) {
-      if (entries[i].catalog && entries[i].catalog.type === catalogType && supportsSearch(entries[i])) eligible.push(entries[i]);
+    byId("catalog-results").className = "catalog-poster-grid";
+    for (i = 0; i < entries.length; i++) {
+      if (entries[i].catalog && entries[i].catalog.type === catalogType) eligible.push(entries[i]);
     }
     pending = eligible.length + (key ? 1 : 0);
     if (!pending) {
-      status("No hay API key TMDB ni complementos instalados que admitan búsquedas. Añade un complemento desde Ajustes.");
+      status("No hay fuentes de búsqueda configuradas. Añade un complemento Stremio desde Ajustes o configura la API key de TMDB.");
       return;
     }
-    status("Buscando «" + query + "» en tus catálogos…");
+    status("Buscando «" + query + "»…");
     function finish() {
       if (sequence !== searchSequence) return;
       pending -= 1;
       if (pending !== 0) return;
       var unique = [], seen = {}, j, item, id;
-      for (j = 0; j < results.length; j += 1) {
+      for (j = 0; j < results.length; j++) {
         item = results[j];
         id = item._stremioEntry ? "s:" + item._stremioEntry.addon.id + ":" + item.id : "t:" + item.id;
         if (!seen[id]) { seen[id] = true; unique.push(item); }
       }
       render(unique);
-      if (errors.length) status(unique.length + " resultado(s). Avisos: " + errors.slice(0, 3).join(" · "));
+      if (errors.length) status(unique.length + " resultado(s). Algunos catálogos dieron error: " + errors.slice(0, 3).join(" · "));
+      else if (!unique.length) status("No hay coincidencias para «" + query + "». Prueba con el título original o revisa los catálogos instalados.");
     }
     eligible.forEach(function (entry) {
-      w.NotflixStremio.getCatalog(entry, { search: query }, function (error, metas) {
-        if (error) errors.push((entry.addon.name || "Complemento") + ": " + error.message);
+      var params = supportsSearch(entry) ? { search: query } : {};
+      w.NotflixStremio.getCatalog(entry, params, function (error, metas) {
+        if (sequence !== searchSequence) return;
+        if (error) errors.push((entry.addon && entry.addon.name || "Complemento") + ": " + error.message);
         else (metas || []).forEach(function (meta) {
-          var title = String(meta.name || meta.title || "").toLowerCase();
-          var normalizedQuery = query.toLowerCase();
-          var queryParts = normalizedQuery.split(/\s+/);
-          var titleMatches = queryParts.length > 0;
-          for (var q = 0; q < queryParts.length && titleMatches; q++) if (queryParts[q] && title.indexOf(queryParts[q]) < 0) titleMatches = false;
-          if (titleMatches) { meta._stremioEntry = entry; results.push(meta); }
+          if (titleMatches(meta, query)) { meta._stremioEntry = entry; results.push(meta); }
         });
         finish();
       });
@@ -249,6 +263,7 @@
       var url = "https://api.themoviedb.org/3/search/" + type + "?api_key=" +
         encodeURIComponent(key) + "&language=es-ES&include_adult=false&query=" + encodeURIComponent(query);
       request = requestJson(url, function (error, data) {
+        if (sequence !== searchSequence) return;
         if (error) errors.push(error.message);
         else results = results.concat(data.results || []);
         finish();
