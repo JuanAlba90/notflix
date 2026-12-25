@@ -37,3 +37,8 @@ Notflix no preinstala complementos de terceros. Los manifiestos se añaden desde
 - Back del mando LG cierra el reproductor y vuelve a la pantalla anterior.
 - Selección de temporada y episodio antes de buscar fuentes de series en complementos Stremio.
 - La consulta de fuentes usa el identificador de episodio `IMDb:temporada:episodio`.
+
+
+## 0.26.0
+
+- Correcciones de interfaz y carga de episodios de series desde Cinemeta.
