@@ -18,7 +18,7 @@
   };
   RemoteNavigation.prototype.focusCurrent=function(){
     var el=this.items[this.index];
-    if(el){el.focus();var rect=el.getBoundingClientRect(),view=el.closest?el.closest(".view.active"):null,parent=el.parentNode,rail=null,railRect,target;while(parent&&parent!==view){if(parent.scrollWidth>parent.clientWidth+8){rail=parent;break;}parent=parent.parentNode;}if(rail){railRect=rail.getBoundingClientRect();target=rail.scrollLeft+(rect.left+rect.right-railRect.left-railRect.right)/2;smoothScrollX(rail,target);}if(view&&rect.bottom>view.getBoundingClientRect().bottom-20){view.scrollTop+=rect.bottom-view.getBoundingClientRect().bottom+45;}else if(view&&rect.top<view.getBoundingClientRect().top+12){view.scrollTop-=view.getBoundingClientRect().top+12-rect.top;}}
+    if(el){el.focus();var rect=el.getBoundingClientRect(),view=el.closest?el.closest(".view.active"):null,parent=el.parentNode,rail=null,railRect,target;while(parent&&parent!==view){if(parent.scrollWidth>parent.clientWidth+8){rail=parent;break;}parent=parent.parentNode;}if(rail){railRect=rail.getBoundingClientRect();target=rail.scrollLeft+(rect.left+rect.right-railRect.left-railRect.right)/2;rail.scrollLeft=target;}if(view&&rect.bottom>view.getBoundingClientRect().bottom-20){view.scrollTop+=rect.bottom-view.getBoundingClientRect().bottom+45;}else if(view&&rect.top<view.getBoundingClientRect().top+12){view.scrollTop-=view.getBoundingClientRect().top+12-rect.top;}}
   };
   RemoteNavigation.prototype.move=function(direction){
     this.refresh();if(!this.items.length){return;}
