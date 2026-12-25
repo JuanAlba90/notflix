@@ -174,3 +174,20 @@ button:focus{filter:brightness(1.16)}
 /* Higher-specificity overrides for the home poster selectors in legacy style.css. */
 #view-home .home-poster{width:238px!important;height:357px!important;flex:0 0 238px!important;-webkit-flex:0 0 238px!important;margin:0 24px 0 0!important;border:0!important;border-radius:12px!important}
 #view-home .home-poster:focus{outline:0!important;border:0!important;box-shadow:none!important;transform:scale(1.045)!important}
+
+/* 0.26.0 — streaming-service search and cinematic detail layout. */
+#view-search .search-bar{max-width:980px!important;margin:14px auto 24px!important;padding:7px 9px!important;border-radius:14px!important;background:rgba(255,255,255,.07)!important;box-shadow:0 8px 26px rgba(0,0,0,.24)!important}
+#search-input{min-height:54px!important;font-size:22px!important;background:transparent!important;padding-left:16px!important}
+#search-button{min-width:116px!important;min-height:50px!important;border-radius:10px!important;background:#e50914!important;font-size:17px!important}
+#quick-search{min-height:46px!important}
+.catalog-detail{position:relative!important;min-height:370px!important;padding:34px 310px 34px 36px!important;overflow:hidden!important;background:linear-gradient(110deg,rgba(28,34,48,.98),rgba(12,15,23,.95))!important;border:1px solid rgba(255,255,255,.08)!important;border-radius:18px!important;box-shadow:0 18px 48px rgba(0,0,0,.35)!important}
+.catalog-detail:before{content:"";position:absolute;left:0;top:0;right:0;height:5px;background:linear-gradient(90deg,#e50914,rgba(229,9,20,0))!important}
+.catalog-detail h2{max-width:100%!important;margin:0 0 12px!important;font-size:38px!important;line-height:1.12!important;letter-spacing:-.5px!important}
+.catalog-detail .catalog-meta{max-width:100%!important;margin:7px 0!important;font-size:16px!important;color:#c1c8d6!important}
+.catalog-detail .catalog-overview{max-width:100%!important;margin:16px 0 20px!important;font-size:17px!important;line-height:1.5!important;color:#e3e6ee!important}
+.catalog-detail .detail-poster{position:absolute!important;float:none!important;right:32px!important;top:28px!important;width:238px!important;height:345px!important;margin:0!important;object-fit:cover!important;border-radius:12px!important;box-shadow:0 14px 35px rgba(0,0,0,.5)!important}
+.catalog-detail .favorite-toggle,.catalog-detail .catalog-select,.catalog-detail .primary-button{position:relative!important;z-index:2!important;min-height:48px!important;margin:8px 10px 8px 0!important;padding:0 18px!important;border-radius:10px!important;font-size:16px!important}
+.catalog-detail select.catalog-select{min-width:180px!important;background:#20283a!important;color:#fff!important}
+.catalog-detail .catalog-stream-results{clear:both!important;padding-top:20px!important}
+.catalog-detail .catalog-stream{background:rgba(255,255,255,.055)!important;border:1px solid rgba(255,255,255,.07)!important;border-radius:12px!important}
+@media(max-width:1100px){.catalog-detail{padding-right:250px!important}.catalog-detail .detail-poster{width:190px!important;height:285px!important}}
