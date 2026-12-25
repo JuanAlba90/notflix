@@ -74,7 +74,8 @@
     section.style.display = items.length ? "block" : "none";
     for (i = 0; i < items.length; i++) {
       record = items[i]; media = record.media || {};
-      wrap = node("div", "resume-item");\n      button = node("button", "home-poster resume-poster");
+      wrap = node("div", "resume-item");
+      button = node("button", "home-poster resume-poster");
       button.type = "button";
       button.setAttribute("aria-label", "Continuar " + (media.title || "película") + " desde " + formatTime(record.currentTime));
       img = node("img"); img.alt = "";
@@ -97,7 +98,13 @@
           else if (w.NotflixCatalog && w.NotflixCatalog.openResume) w.NotflixCatalog.openResume(m);
         };
       }(record)));
-      wrap.appendChild(button);\n      removeButton = node("button", "resume-remove", "Quitar");\n      removeButton.type = "button";\n      removeButton.setAttribute("aria-label", "Quitar " + (media.title || "título") + " de Seguir viendo");\n      removeButton.addEventListener("click", (function (savedMedia) { return function (event) { if (event && event.stopPropagation) event.stopPropagation(); remove(savedMedia); }; }(media)));\n      wrap.appendChild(removeButton);\n      root.appendChild(wrap);
+      wrap.appendChild(button);
+      removeButton = node("button", "resume-remove", "Quitar");
+      removeButton.type = "button";
+      removeButton.setAttribute("aria-label", "Quitar " + (media.title || "título") + " de Seguir viendo");
+      removeButton.addEventListener("click", (function (savedMedia) { return function (event) { if (event && event.stopPropagation) event.stopPropagation(); remove(savedMedia); }; }(media)));
+      wrap.appendChild(removeButton);
+      root.appendChild(wrap);
     }
     if (w.NotflixRemote) w.NotflixRemote.refresh();
   }
