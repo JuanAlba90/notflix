@@ -11,6 +11,11 @@
   }
   function status(value) { var target = byId("catalog-status"); if (target) target.textContent = value; }
   function mediaLabel(type) { return type === "series" ? "Series" : "Películas"; }
+  function translateCatalogName(value) {
+    var name = clean(value), key = name.toLowerCase().replace(/[_-]+/g, " ").replace(/\s+/g, " ");
+    var labels = { "popular movies":"Películas populares", "popular movie":"Películas populares", "trending movies":"Películas en tendencia", "trending":"Tendencias", "trending tv":"Series en tendencia", "popular series":"Series populares", "popular tv":"Series populares", "top rated movies":"Películas mejor valoradas", "top rated tv":"Series mejor valoradas", "top rated":"Mejor valoradas", "upcoming movies":"Próximos estrenos", "now playing":"En cartelera", "anime":"Anime", "action":"Acción", "adventure":"Aventura", "comedy":"Comedia", "drama":"Drama", "documentary":"Documentales", "family":"Familiar", "fantasy":"Fantasía", "horror":"Terror", "romance":"Romance", "science fiction":"Ciencia ficción", "thriller":"Suspense", "western":"Western", "recently updated":"Actualizados recientemente", "continue watching":"Seguir viendo" };
+    return labels[key] || name;
+  }
   function posterButton(meta, entry, backCallback) {
     var button = node("button", "catalog-poster");
     var img = node("img");
@@ -56,7 +61,7 @@
     status("Cargando catálogos de " + mediaLabel(selectedType).toLowerCase() + "…");
     entries.slice(0, 10).forEach(function (catalogEntry) {
       var shelf = node("section", "catalog-shelf");
-      var heading = node("h2", "catalog-shelf-title", catalogEntry.catalog.name || "Catálogo");
+      var heading = node("h2", "catalog-shelf-title", translateCatalogName(catalogEntry.catalog.name || "Catálogo"));
       var rail = node("div", "catalog-rail");
       shelf.appendChild(heading);
       shelf.appendChild(rail);
@@ -115,7 +120,7 @@
     }
     all.slice(0, 12).forEach(function (entry) {
       var shelf = node("section", "catalog-shelf");
-      var heading = node("h2", "catalog-shelf-title", (entry.catalog.name || "Catálogo") + " · " + (entry.catalog.type === "series" ? "Series" : "Películas"));
+      var heading = node("h2", "catalog-shelf-title", translateCatalogName(entry.catalog.name || "Catálogo") + " · " + (entry.catalog.type === "series" ? "Series" : "Películas"));
       var rail = node("div", "catalog-rail");
       shelf.appendChild(heading); shelf.appendChild(rail); root.appendChild(shelf);
       w.NotflixStremio.getCatalog(entry, {}, function (error, metas) {
@@ -235,7 +240,7 @@
     card.appendChild(favoriteButton); card.appendChild(sources); card.appendChild(sourceBox); card.appendChild(back); root.appendChild(card);
     status("Ficha del catálogo. Buscando fuentes automáticamente…");
     w.NotflixRemote.refresh();
-    sources.click();
+    w.setTimeout(function () { var activeView = byId("view-search"); if (activeView && activeView.classList.contains("active")) sources.click(); }, 1200);
   }
   function openResume(media) {
     var entries = w.NotflixStremio && w.NotflixStremio.getCatalogs ? w.NotflixStremio.getCatalogs() : [], i, entry;

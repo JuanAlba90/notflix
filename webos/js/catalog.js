@@ -253,7 +253,7 @@
     return true;
   }
   function search() {
-    var query = clean(byId("search-input").value), key = apiKey(), sequence = ++searchSequence;
+    var searchField = byId("search-input"); if (searchField && searchField.blur) searchField.blur(); var query = clean(searchField.value), key = apiKey(), sequence = ++searchSequence;
     lastFocusedIndex = 0;
     var entries = w.NotflixStremio ? w.NotflixStremio.getCatalogs() : [];
     var eligible = [], results = [], errors = [], pending, i;

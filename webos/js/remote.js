@@ -1,6 +1,13 @@
 (function (window, document) {
   "use strict";
-  function RemoteNavigation(){this.items=[];this.index=0;}
+  function RemoteNavigation(){this.items=[];this.index=0;this.scrollFrame=0;}
+  function smoothScrollX(container,target){
+    if(!container)return;
+    var start=container.scrollLeft,distance=target-start,started=Date.now();
+    if(Math.abs(distance)<3)return;
+    function step(){var t=Math.min(1,(Date.now()-started)/220),ease=1-Math.pow(1-t,3);container.scrollLeft=start+distance*ease;if(t<1){if(window.requestAnimationFrame)window.requestAnimationFrame(step);else window.setTimeout(step,16);}}
+    if(window.requestAnimationFrame)window.requestAnimationFrame(step);else window.setTimeout(step,16);
+  }
   RemoteNavigation.prototype.refresh=function(){
     var nodes=document.querySelectorAll(".view.active button,.view.active input,.view.active select,.view.active textarea,.topbar button,#mobile-keyboard-open,.mobile-keyboard-panel.visible button");
     var next=[],active=document.activeElement,i;
@@ -11,7 +18,7 @@
   };
   RemoteNavigation.prototype.focusCurrent=function(){
     var el=this.items[this.index];
-    if(el){el.focus();var rect=el.getBoundingClientRect(),view=el.closest?el.closest(".view.active"):null;if(view&&rect.bottom>view.getBoundingClientRect().bottom-20){view.scrollTop+=rect.bottom-view.getBoundingClientRect().bottom+45;}else if(view&&rect.top<view.getBoundingClientRect().top+12){view.scrollTop-=view.getBoundingClientRect().top+12-rect.top;}}
+    if(el){el.focus();var rect=el.getBoundingClientRect(),view=el.closest?el.closest(".view.active"):null,parent=el.parentNode,rail=null,railRect,target;while(parent&&parent!==view){if(parent.scrollWidth>parent.clientWidth+8){rail=parent;break;}parent=parent.parentNode;}if(rail){railRect=rail.getBoundingClientRect();target=rail.scrollLeft+(rect.left+rect.right-railRect.left-railRect.right)/2;smoothScrollX(rail,target);}if(view&&rect.bottom>view.getBoundingClientRect().bottom-20){view.scrollTop+=rect.bottom-view.getBoundingClientRect().bottom+45;}else if(view&&rect.top<view.getBoundingClientRect().top+12){view.scrollTop-=view.getBoundingClientRect().top+12-rect.top;}}
   };
   RemoteNavigation.prototype.move=function(direction){
     this.refresh();if(!this.items.length){return;}
