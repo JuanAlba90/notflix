@@ -30,3 +30,10 @@ Notflix no preinstala complementos de terceros. Los manifiestos se añaden desde
 - Sustituye los iconos de Home por un símbolo de película blanco con botón de reproducción rojo, exportado en 80×80 y 130×130.
 - Captura BACK del mando LG en la fase de captura de window y cancela su propagación para volver desde el reproductor a la vista anterior en lugar de salir a Home del televisor.
 - Sincroniza versión de app y servicio en 0.23.0.
+
+
+## 0.25.0
+
+- Back del mando LG cierra el reproductor y vuelve a la pantalla anterior.
+- Selección de temporada y episodio antes de buscar fuentes de series en complementos Stremio.
+- La consulta de fuentes usa el identificador de episodio `IMDb:temporada:episodio`.
