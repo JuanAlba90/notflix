@@ -194,92 +194,103 @@
     var sourceBox = node("div", "catalog-stream-results");
     var back = node("button", "catalog-select", "Volver al catálogo");
     back.addEventListener("click", function () { if (w.NotflixApp) w.NotflixApp.handleBack(); else if (currentBack) currentBack(); else renderCatalogList(); });
-    var seasonSelect = null, episodeSelect = null, selectedSeason = 1, selectedEpisode = 1, tmdbSeriesId = null;
+    var seasonSelect = null, episodeSelect = null, selectedSeason = 1, selectedEpisode = 1, seriesMeta = meta;
+    var sources = node("button", "primary-button", current.catalog.type === "series" ? "Buscar fuentes del episodio" : "Buscar fuentes");
+    sources.disabled = current.catalog.type === "series";
     if (current.catalog.type === "series") {
       var seasonLabel = node("p", "catalog-meta", "Temporada"), episodeLabel = node("p", "catalog-meta", "Episodio");
       seasonSelect = node("select", "catalog-select"); episodeSelect = node("select", "catalog-select");
+      seasonSelect.disabled = true; episodeSelect.disabled = true;
+      seasonSelect.appendChild(node("option", "", "Cargando temporadas…"));
+      episodeSelect.appendChild(node("option", "", "Cargando episodios…"));
       card.appendChild(seasonLabel); card.appendChild(seasonSelect); card.appendChild(episodeLabel); card.appendChild(episodeSelect);
-      sourceBox.textContent = "Cargando temporadas…";
-      function loadEpisodes(seasonNumber) {
-        episodeSelect.innerHTML = ""; episodeSelect.disabled = true; sources.disabled = true;
-        var key = ""; try { key = w.localStorage.getItem("notflix.webos.tmdb.apiKey") || ""; } catch (ignore) {}
-        var xhr = new XMLHttpRequest();
-        xhr.open("GET", "https://api.themoviedb.org/3/tv/" + tmdbSeriesId + "/season/" + seasonNumber + "?api_key=" + encodeURIComponent(key) + "&language=es-ES", true);
-        xhr.timeout = 12000;
-        xhr.onreadystatechange = function () {
-          if (xhr.readyState !== 4) return;
-          var episodes = [];
-          if (xhr.status >= 200 && xhr.status < 300) { try { episodes = JSON.parse(xhr.responseText).episodes || []; } catch (ignore) {} }
-          episodes.forEach(function (ep) { var opt = node("option", "", "E" + ep.episode_number + " · " + (ep.name || "Episodio " + ep.episode_number)); opt.value = String(ep.episode_number); episodeSelect.appendChild(opt); });
-          if (!episodes.length) { var opt = node("option", "", "Episodio 1"); opt.value = "1"; episodeSelect.appendChild(opt); }
-          episodeSelect.disabled = false; sources.disabled = false; selectedEpisode = Number(episodeSelect.value) || 1;
-          sourceBox.textContent = "Selecciona el episodio y pulsa Buscar fuentes.";
-          w.NotflixRemote.refresh();
-        };
-        xhr.onerror = function () { episodeSelect.disabled = false; sources.disabled = false; sourceBox.textContent = "No se pudieron cargar los episodios de TMDB."; };
-        xhr.ontimeout = xhr.onerror; xhr.send(null);
-      }
-      function loadSeasons() {
-        var key = ""; try { key = w.localStorage.getItem("notflix.webos.tmdb.apiKey") || ""; } catch (ignore) {}
-        var match = /^tmdb:(\d+)$/.exec(meta.id || ""), directId = match ? match[1] : "";
-        function gotId(id) {
-          if (!id) { sourceBox.textContent = "No se pudo resolver el ID de TMDB para cargar las temporadas. Configura la API key TMDB."; return; }
-          tmdbSeriesId = id;
-          var xhr = new XMLHttpRequest();
-          xhr.open("GET", "https://api.themoviedb.org/3/tv/" + id + "?api_key=" + encodeURIComponent(key) + "&language=es-ES", true);
-          xhr.timeout = 12000;
-          xhr.onreadystatechange = function () {
-            if (xhr.readyState !== 4) return;
-            if (xhr.status < 200 || xhr.status >= 300) { sourceBox.textContent = "TMDB no pudo cargar las temporadas."; return; }
-            var seasons = []; try { seasons = JSON.parse(xhr.responseText).seasons || []; } catch (ignore) {}
-            seasons.filter(function (season) { return Number(season.season_number) > 0; }).forEach(function (season) {
-              var opt = node("option", "", "Temporada " + season.season_number); opt.value = String(season.season_number); seasonSelect.appendChild(opt);
-            });
-            if (!seasonSelect.options.length) { var opt = node("option", "", "Temporada 1"); opt.value = "1"; seasonSelect.appendChild(opt); }
-            selectedSeason = Number(seasonSelect.value) || 1; loadEpisodes(selectedSeason);
-          };
-          xhr.onerror = function () { sourceBox.textContent = "Error de red al cargar las temporadas."; }; xhr.ontimeout = xhr.onerror; xhr.send(null);
+      sourceBox.textContent = "Obteniendo episodios desde Cinemeta…";
+      function populateSeasons(fullMeta) {
+        seriesMeta = fullMeta || meta;
+        var videos = seriesMeta.videos || [], seasons = {}, seasonNumbers = [], i, video, number;
+        for (i = 0; i < videos.length; i++) {
+          video = videos[i]; number = Number(video.season);
+          if (isFinite(number) && number > 0) seasons[number] = true;
         }
-        if (directId) { gotId(directId); return; }
-        var imdb = meta.imdb_id || (/^tt\d+$/.test(meta.id || "") ? meta.id : "");
-        if (!imdb || !key) { sourceBox.textContent = "Falta el identificador TMDB/IMDb o la API key TMDB para elegir episodio."; return; }
-        var find = new XMLHttpRequest(); find.open("GET", "https://api.themoviedb.org/3/find/" + encodeURIComponent(imdb) + "?external_source=imdb_id&api_key=" + encodeURIComponent(key), true);
-        find.timeout = 12000; find.onreadystatechange = function () { if (find.readyState !== 4) return; try { var data = JSON.parse(find.responseText); gotId(data.tv_results && data.tv_results[0] && data.tv_results[0].id); } catch (ignore) { sourceBox.textContent = "No se pudo resolver la serie en TMDB."; } };
-        find.onerror = function () { sourceBox.textContent = "Error de red al resolver la serie en TMDB."; }; find.ontimeout = find.onerror; find.send(null);
+        for (number in seasons) if (Object.prototype.hasOwnProperty.call(seasons, number)) seasonNumbers.push(Number(number));
+        seasonNumbers.sort(function (x,y) { return x-y; });
+        seasonSelect.innerHTML = "";
+        if (!seasonNumbers.length) {
+          seasonSelect.appendChild(node("option", "", "Temporadas no disponibles"));
+          episodeSelect.innerHTML = ""; episodeSelect.appendChild(node("option", "", "Episodios no disponibles"));
+          sourceBox.textContent = "Cinemeta no ha devuelto la lista de episodios para esta serie. No hace falta API de pago: el catálogo debe proporcionar un IMDb ID válido.";
+          sources.disabled = true; return;
+        }
+        seasonNumbers.forEach(function (season) { var opt=node("option","","Temporada "+season); opt.value=String(season); seasonSelect.appendChild(opt); });
+        seasonSelect.disabled = false;
+        function populateEpisodes(season) {
+          episodeSelect.innerHTML = "";
+          var episodes = videos.filter(function (v) { return Number(v.season) === Number(season) && Number(v.episode) > 0; });
+          episodes.sort(function (x,y) { return Number(x.episode)-Number(y.episode); });
+          episodes.forEach(function (ep) { var opt=node("option","","E"+ep.episode+" · "+(ep.name||ep.title||"Episodio "+ep.episode)); opt.value=String(ep.episode); episodeSelect.appendChild(opt); });
+          if (!episodes.length) {
+            episodeSelect.appendChild(node("option","","Episodios no disponibles"));
+            episodeSelect.disabled=true; sources.disabled=true;
+            sourceBox.textContent="No hay episodios listados para esta temporada en Cinemeta.";
+            return;
+          }
+          episodeSelect.disabled=false; sources.disabled=false;
+          selectedSeason=Number(season); selectedEpisode=Number(episodeSelect.value)||1;
+          sourceBox.textContent="Elige el episodio y pulsa Buscar fuentes.";
+          if (w.NotflixRemote) w.NotflixRemote.refresh();
+        }
+        seasonSelect.addEventListener("change",function(){populateEpisodes(Number(seasonSelect.value)||1);});
+        episodeSelect.addEventListener("change",function(){selectedEpisode=Number(episodeSelect.value)||1;});
+        populateEpisodes(seasonNumbers[0]);
       }
-      seasonSelect.addEventListener("change", function () { selectedSeason = Number(seasonSelect.value) || 1; loadEpisodes(selectedSeason); });
-      episodeSelect.addEventListener("change", function () { selectedEpisode = Number(episodeSelect.value) || 1; });
-      loadSeasons();
+      function loadCinemetaEpisodes(imdb) {
+        var xhr = new XMLHttpRequest();
+        xhr.open("GET","https://v3-cinemeta.strem.io/meta/series/"+encodeURIComponent(imdb)+".json",true);
+        xhr.timeout=12000;
+        xhr.onreadystatechange=function(){
+          if(xhr.readyState!==4)return;
+          if(xhr.status>=200&&xhr.status<300){try{var payload=JSON.parse(xhr.responseText);populateSeasons(payload&&payload.meta);}catch(e){sourceBox.textContent="Cinemeta devolvió metadatos no válidos.";}}
+          else sourceBox.textContent="Cinemeta no pudo cargar los episodios (HTTP "+xhr.status+").";
+        };
+        xhr.onerror=function(){sourceBox.textContent="No se pudo conectar con Cinemeta para cargar episodios.";};
+        xhr.ontimeout=function(){sourceBox.textContent="Cinemeta tardó demasiado en responder.";};
+        xhr.send(null);
+      }
+      var directImdb=meta.imdb_id||(/^tt\d+$/.test(meta.id||"")?meta.id:"");
+      if (seriesMeta.videos && seriesMeta.videos.length) populateSeasons(seriesMeta);
+      else if (directImdb) loadCinemetaEpisodes(directImdb);
+      else {
+        sourceBox.textContent="Este catálogo no proporciona IMDb ID. Usa un catálogo compatible con IDs IMDb (tt…) o añade ese identificador al metadato; TMDB API Key es gratuita, pero ya no es necesaria cuando el catálogo proporciona IMDb.";
+      }
     }
-    var sources = node("button", "primary-button", current.catalog.type === "series" ? "Buscar fuentes del episodio" : "Buscar fuentes");
     sources.addEventListener("click", function () {
       sources.disabled = true; sourceBox.textContent = "Resolviendo identificador IMDb…";
       resolveImdb(meta, function (idError, imdb) {
         if (idError) { sourceBox.textContent = idError.message; sources.disabled = false; return; }
-        if (current.catalog.type === "series") { selectedSeason = Number(seasonSelect.value) || 1; selectedEpisode = Number(episodeSelect.value) || 1; }
-        sourceBox.textContent = "Consultando complementos para " + imdb + (current.catalog.type === "series" ? " · T" + selectedSeason + "E" + selectedEpisode : "") + "…";
-        var type = current.catalog.type === "series" ? "tv" : "movie";
-        var episodeTag = current.catalog.type === "series" ? " · T" + selectedSeason + "E" + selectedEpisode : "";
-        var watchMedia = { provider:"stremio", type:type, id:String(meta.id || imdb), imdbId:imdb, season:selectedSeason, episode:selectedEpisode, title:(meta.name || "Sin título") + episodeTag, poster:meta.poster || "", addonId:current.addon.id, catalogId:current.catalog.id, catalogType:current.catalog.type, meta:meta };
-        w.NotflixStremio.getStreams(type, imdb, selectedSeason, selectedEpisode, function (error, streams, warnings) {
-          sourceBox.innerHTML = "";
-          if (error) sourceBox.textContent = error.message;
-          else if (!streams.length) sourceBox.textContent = "Los complementos no han devuelto fuentes para este episodio.";
-          else {
-            sourceBox.appendChild(node("p", "catalog-meta", streams.length + " fuente(s) recibidas" + episodeTag + "."));
-            streams.forEach(function (stream) {
-              var row = node("div", "catalog-stream");
-              row.appendChild(node("p", "catalog-meta", (stream.name || stream._addonName || "Fuente") + (stream.title ? " · " + stream.title : "")));
-              var details = [stream.quality, stream.behaviorHints && stream.behaviorHints.notWebReady ? "No preparado para web" : "", isTorrent(stream) ? "BitTorrent" : "HTTP"].filter(Boolean).join(" · ");
-              if (details) row.appendChild(node("p", "catalog-overview", details));
-              if (stream.url && /^https?:\/\//i.test(stream.url)) { var play = node("button", "catalog-select", "Reproducir"); play.addEventListener("click", function () { w.NotflixPlayer.play(stream.url, undefined, watchMedia); }); row.appendChild(play); }
-              else if (isTorrent(stream)) { var torrentPlay = node("button", "catalog-select", "Reproducir torrent"); torrentPlay.addEventListener("click", function () { w.NotflixPlayer.playTorrent(stream, watchMedia); }); row.appendChild(torrentPlay); }
-              else row.appendChild(node("p", "catalog-overview", "Esta fuente no contiene una URL reproducible."));
+        if (current.catalog.type === "series") { selectedSeason=Number(seasonSelect.value)||1; selectedEpisode=Number(episodeSelect.value)||1; }
+        var episodeTag=current.catalog.type==="series"?" · T"+selectedSeason+"E"+selectedEpisode:"";
+        sourceBox.textContent="Consultando complementos para "+imdb+episodeTag+"…";
+        var type=current.catalog.type==="series"?"tv":"movie";
+        var watchMedia={provider:"stremio",type:type,id:String(meta.id||imdb),imdbId:imdb,season:selectedSeason,episode:selectedEpisode,title:(meta.name||"Sin título")+episodeTag,poster:meta.poster||"",addonId:current.addon.id,catalogId:current.catalog.id,catalogType:current.catalog.type,meta:meta};
+        w.NotflixStremio.getStreams(type,imdb,selectedSeason,selectedEpisode,function(error,streams,warnings){
+          sourceBox.innerHTML="";
+          if(error)sourceBox.textContent=error.message;
+          else if(!streams.length)sourceBox.textContent="Los complementos no han devuelto fuentes para este episodio.";
+          else{
+            sourceBox.appendChild(node("p","catalog-meta",streams.length+" fuente(s) recibidas"+episodeTag+"."));
+            streams.forEach(function(stream){
+              var row=node("div","catalog-stream");
+              row.appendChild(node("p","catalog-meta",(stream.name||stream._addonName||"Fuente")+(stream.title?" · "+stream.title:"")));
+              var details=[stream.quality,stream.behaviorHints&&stream.behaviorHints.notWebReady?"No preparado para web":"",isTorrent(stream)?"BitTorrent":"HTTP"].filter(Boolean).join(" · ");
+              if(details)row.appendChild(node("p","catalog-overview",details));
+              if(stream.url&&/^https?:\/\//i.test(stream.url)){var play=node("button","catalog-select","Reproducir");play.addEventListener("click",function(){w.NotflixPlayer.play(stream.url,undefined,watchMedia);});row.appendChild(play);}
+              else if(isTorrent(stream)){var torrentPlay=node("button","catalog-select","Reproducir torrent");torrentPlay.addEventListener("click",function(){w.NotflixPlayer.playTorrent(stream,watchMedia);});row.appendChild(torrentPlay);}
+              else row.appendChild(node("p","catalog-overview","Esta fuente no contiene una URL reproducible."));
               sourceBox.appendChild(row);
             });
-            if (warnings && warnings.length) sourceBox.appendChild(node("p", "catalog-overview", "Avisos: " + warnings.join(" | ")));
+            if(warnings&&warnings.length)sourceBox.appendChild(node("p","catalog-overview","Avisos: "+warnings.join(" | ")));
           }
-          sources.disabled = false; w.NotflixRemote.refresh();
+          sources.disabled=false; if(w.NotflixRemote)w.NotflixRemote.refresh();
         });
       });
     });
