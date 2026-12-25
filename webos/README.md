@@ -20,3 +20,13 @@ Se conservan los catálogos TMDB y Stremio, favoritos, progreso de reproducción
 
 ## Complementos y atribución
 Notflix no preinstala complementos de terceros. Los manifiestos se añaden desde Ajustes. TMDB no respalda ni certifica este proyecto.
+
+
+## Notflix webOS 0.23.0
+- Corrige la contracción de los elementos de «Seguir viendo»: cada tarjeta conserva su ancho y separación, evitando que las carátulas se monten.
+- Rediseña el indicador de progreso con una pista visible, barra roja de mayor grosor y marcador de posición.
+- Reduce el coste de renderizado en televisores: elimina transiciones de carteles, transformaciones de escala y desplazamiento animado por JavaScript; desactiva filtros de desenfoque costosos.
+- Separa más el símbolo de la marca del texto NOTFLIX.
+- Sustituye los iconos de Home por un símbolo de película blanco con botón de reproducción rojo, exportado en 80×80 y 130×130.
+- Captura BACK del mando LG en la fase de captura de window y cancela su propagación para volver desde el reproductor a la vista anterior en lugar de salir a Home del televisor.
+- Sincroniza versión de app y servicio en 0.23.0.

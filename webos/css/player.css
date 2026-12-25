@@ -60,3 +60,7 @@ body.player-open .view{padding:0!important}
 #view-player .player-extra-controls select:focus,#view-player .player-range:focus{border:0!important;outline:0!important;outline-offset:0!important;box-shadow:none!important}
 #view-player .player-extra-controls select{border:0!important;border-radius:12px!important;background:rgba(20,25,37,.78)!important}
 #view-player .player-range::-webkit-slider-thumb{border:0!important;box-shadow:none!important}
+
+/* 0.23.0 — player stays in-app when the LG BACK key is pressed. */
+#view-player{z-index:2147483000!important;isolation:isolate!important}
+#view-player .player-topbar,#view-player .player-controls{transform:none!important;transition:none!important}
