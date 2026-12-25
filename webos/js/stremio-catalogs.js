@@ -10,7 +10,12 @@
     return el;
   }
   function status(value) { var target = byId("catalog-status"); if (target) target.textContent = value; }
-  function mediaLabel(type) { return type === "series" ? "Series" : "Películas"; }\n  function translateCatalogName(value) {\n    var name = clean(value), key = name.toLowerCase().replace(/[_-]+/g, " ").replace(/\\s+/g, " ");\n    var labels = { "popular movies":"Películas populares", "popular movie":"Películas populares", "trending movies":"Películas en tendencia", "trending":"Tendencias", "trending tv":"Series en tendencia", "popular series":"Series populares", "popular tv":"Series populares", "top rated movies":"Películas mejor valoradas", "top rated tv":"Series mejor valoradas", "top rated":"Mejor valoradas", "upcoming movies":"Próximos estrenos", "now playing":"En cartelera", "anime":"Anime", "action":"Acción", "adventure":"Aventura", "comedy":"Comedia", "drama":"Drama", "documentary":"Documentales", "family":"Familiar", "fantasy":"Fantasía", "horror":"Terror", "romance":"Romance", "science fiction":"Ciencia ficción", "thriller":"Suspense", "western":"Western", "recently updated":"Actualizados recientemente", "continue watching":"Seguir viendo" };\n    return labels[key] || name;\n  }
+  function mediaLabel(type) { return type === "series" ? "Series" : "Películas"; }
+  function translateCatalogName(value) {
+    var name = clean(value), key = name.toLowerCase().replace(/[_-]+/g, " ").replace(/\s+/g, " ");
+    var labels = { "popular movies":"Películas populares", "popular movie":"Películas populares", "trending movies":"Películas en tendencia", "trending":"Tendencias", "trending tv":"Series en tendencia", "popular series":"Series populares", "popular tv":"Series populares", "top rated movies":"Películas mejor valoradas", "top rated tv":"Series mejor valoradas", "top rated":"Mejor valoradas", "upcoming movies":"Próximos estrenos", "now playing":"En cartelera", "anime":"Anime", "action":"Acción", "adventure":"Aventura", "comedy":"Comedia", "drama":"Drama", "documentary":"Documentales", "family":"Familiar", "fantasy":"Fantasía", "horror":"Terror", "romance":"Romance", "science fiction":"Ciencia ficción", "thriller":"Suspense", "western":"Western", "recently updated":"Actualizados recientemente", "continue watching":"Seguir viendo" };
+    return labels[key] || name;
+  }
   function posterButton(meta, entry, backCallback) {
     var button = node("button", "catalog-poster");
     var img = node("img");
