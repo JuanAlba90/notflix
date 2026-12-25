@@ -140,11 +140,58 @@
     }
     var streamsButton = d.createElement("button");
     var streamsOutput = d.createElement("div");
+    var seasonSelect = null, episodeSelect = null, selectedSeason = 1, selectedEpisode = 1;
     streamsButton.className = "catalog-select";
     streamsButton.textContent = "Buscar fuentes en complementos";
     streamsOutput.className = "catalog-stream-results";
+    if (detailType === "tv") {
+      var seasonLabel = d.createElement("label"), episodeLabel = d.createElement("label");
+      seasonSelect = d.createElement("select"); episodeSelect = d.createElement("select");
+      seasonLabel.className = "catalog-meta"; seasonLabel.textContent = "Temporada";
+      episodeLabel.className = "catalog-meta"; episodeLabel.textContent = "Episodio";
+      seasonSelect.className = "catalog-select"; episodeSelect.className = "catalog-select";
+      (item.seasons || []).filter(function (season) { return Number(season.season_number) > 0; }).forEach(function (season) {
+        var option = d.createElement("option"); option.value = String(season.season_number);
+        option.textContent = "Temporada " + season.season_number; seasonSelect.appendChild(option);
+      });
+      if (!seasonSelect.options.length) {
+        var missing = d.createElement("option"); missing.value = "1"; missing.textContent = "Temporada 1"; seasonSelect.appendChild(missing);
+      }
+      selectedSeason = Number(seasonSelect.value) || 1;
+      function loadEpisodes(seasonNumber, chooseFirst) {
+        episodeSelect.innerHTML = "";
+        episodeSelect.disabled = true;
+        streamsButton.disabled = true;
+        requestJson("https://api.themoviedb.org/3/tv/" + item.id + "/season/" + seasonNumber + "?api_key=" + encodeURIComponent(apiKey()) + "&language=es-ES", function (episodeError, seasonData) {
+          var episodes = !episodeError && seasonData && seasonData.episodes || [];
+          episodes.forEach(function (episode) {
+            var option = d.createElement("option"); option.value = String(episode.episode_number);
+            option.textContent = "E" + episode.episode_number + " · " + (episode.name || "Episodio " + episode.episode_number);
+            episodeSelect.appendChild(option);
+          });
+          if (!episodes.length) {
+            var option = d.createElement("option"); option.value = "1"; option.textContent = episodeError ? "No se pudieron cargar episodios" : "Episodio 1";
+            episodeSelect.appendChild(option);
+          }
+          episodeSelect.disabled = false; streamsButton.disabled = false;
+          selectedEpisode = Number(episodeSelect.value) || 1;
+          if (chooseFirst) streamsOutput.textContent = "Elige temporada y episodio y pulsa Buscar fuentes.";
+          w.NotflixRemote.refresh();
+        });
+      }
+      seasonSelect.addEventListener("change", function () {
+        selectedSeason = Number(seasonSelect.value) || 1;
+        loadEpisodes(selectedSeason, true);
+      });
+      episodeSelect.addEventListener("change", function () { selectedEpisode = Number(episodeSelect.value) || 1; });
+      card.appendChild(seasonLabel); card.appendChild(seasonSelect);
+      card.appendChild(episodeLabel); card.appendChild(episodeSelect);
+      loadEpisodes(selectedSeason, true);
+      streamsButton.textContent = "Buscar fuentes del episodio";
+    }
     streamsButton.addEventListener("click", function () {
       var resourceType = detailType === "tv" ? "tv" : "movie";
+      if (detailType === "tv") { selectedSeason = Number(seasonSelect.value) || 1; selectedEpisode = Number(episodeSelect.value) || 1; }
       streamsButton.disabled = true;
       streamsOutput.textContent = "Obteniendo identificador IMDb…";
       var externalUrl = "https://api.themoviedb.org/3/" + detailType + "/" + item.id +
@@ -153,67 +200,42 @@
         if (externalError) { streamsOutput.textContent = externalError.message; streamsButton.disabled = false; return; }
         if (!external || !external.imdb_id) {
           streamsOutput.textContent = "TMDB no proporciona un identificador IMDb para este título.";
-          streamsButton.disabled = false;
-          return;
+          streamsButton.disabled = false; return;
         }
         if (!w.NotflixStremio) {
           streamsOutput.textContent = "El módulo de complementos Stremio no está disponible.";
-          streamsButton.disabled = false;
-          return;
+          streamsButton.disabled = false; return;
         }
-        streamsOutput.textContent = "Consultando complementos para " + external.imdb_id + "…";
-        var watchMedia = { provider:"tmdb", type:detailType, id:String(item.id), tmdbId:String(item.id), imdbId:external.imdb_id, title:item.title || item.name || "Sin título", poster:item.poster_path ? "https://image.tmdb.org/t/p/w342" + item.poster_path : "" };
-        w.NotflixStremio.getStreams(resourceType, external.imdb_id, 1, 1, function (streamError, streams, warnings) {
+        var episodeLabelText = detailType === "tv" ? " · T" + selectedSeason + "E" + selectedEpisode : "";
+        streamsOutput.textContent = "Consultando complementos para " + external.imdb_id + episodeLabelText + "…";
+        var watchMedia = { provider:"tmdb", type:detailType, id:String(item.id), tmdbId:String(item.id), imdbId:external.imdb_id, season:selectedSeason, episode:selectedEpisode, title:(item.title || item.name || "Sin título") + episodeLabelText, poster:item.poster_path ? "https://image.tmdb.org/t/p/w342" + item.poster_path : "" };
+        w.NotflixStremio.getStreams(resourceType, external.imdb_id, selectedSeason, selectedEpisode, function (streamError, streams, warnings) {
           streamsOutput.innerHTML = "";
-          if (streamError) {
-            streamsOutput.textContent = streamError.message;
-          } else if (!streams.length) {
-            streamsOutput.textContent = "Los complementos no han devuelto fuentes para este título.";
-          } else {
-            var heading = d.createElement("p");
-            heading.className = "catalog-meta";
-            heading.textContent = streams.length + " fuente(s) recibidas.";
+          if (streamError) streamsOutput.textContent = streamError.message;
+          else if (!streams.length) streamsOutput.textContent = "Los complementos no han devuelto fuentes para este episodio.";
+          else {
+            var heading = d.createElement("p"); heading.className = "catalog-meta";
+            heading.textContent = streams.length + " fuente(s) recibidas" + episodeLabelText + ".";
             streamsOutput.appendChild(heading);
             streams.forEach(function (stream) {
-              var row = d.createElement("div");
-              var label = d.createElement("p");
-              var details = d.createElement("p");
-              row.className = "catalog-stream";
-              label.className = "catalog-meta";
+              var row = d.createElement("div"), label = d.createElement("p"), details = d.createElement("p");
+              row.className = "catalog-stream"; label.className = "catalog-meta";
               label.textContent = (stream.name || stream._addonName || "Fuente") + (stream.title ? " · " + stream.title : "");
               details.className = "catalog-overview";
               details.textContent = [stream.quality, stream.behaviorHints && stream.behaviorHints.notWebReady ? "No preparado para web" : "", stream.infoHash ? "Torrent BitTorrent" : ""].filter(Boolean).join(" · ");
-              row.appendChild(label);
-              if (details.textContent) { row.appendChild(details); }
-              if (stream.url && (stream.url.indexOf("http://") === 0 || stream.url.indexOf("https://") === 0)) {
-                var play = d.createElement("button");
-                play.className = "catalog-select";
-                play.textContent = "Reproducir";
-                play.addEventListener("click", function () { w.NotflixPlayer.play(stream.url, undefined, watchMedia); });
-                row.appendChild(play);
+              row.appendChild(label); if (details.textContent) row.appendChild(details);
+              if (stream.url && /^https?:\/\//i.test(stream.url)) {
+                var play = d.createElement("button"); play.className = "catalog-select"; play.textContent = "Reproducir";
+                play.addEventListener("click", function () { w.NotflixPlayer.play(stream.url, undefined, watchMedia); }); row.appendChild(play);
               } else if (stream.infoHash || stream.info_hash || stream.infohash || (stream.url && /^magnet:/i.test(stream.url))) {
-                var torrentPlay = d.createElement("button");
-                torrentPlay.className = "catalog-select";
-                torrentPlay.textContent = "Reproducir torrent";
-                torrentPlay.addEventListener("click", function () { w.NotflixPlayer.playTorrent(stream, watchMedia); });
-                row.appendChild(torrentPlay);
-              } else {
-                var unsupported = d.createElement("p");
-                unsupported.className = "catalog-overview";
-                unsupported.textContent = "Sin URL HTTP directa: el reproductor webOS no puede abrir esta fuente.";
-                row.appendChild(unsupported);
-              }
+                var torrentPlay = d.createElement("button"); torrentPlay.className = "catalog-select"; torrentPlay.textContent = "Reproducir torrent";
+                torrentPlay.addEventListener("click", function () { w.NotflixPlayer.playTorrent(stream, watchMedia); }); row.appendChild(torrentPlay);
+              } else row.appendChild(d.createElement("p")).textContent = "Sin URL HTTP directa: el reproductor webOS no puede abrir esta fuente.";
               streamsOutput.appendChild(row);
             });
-            if (warnings && warnings.length) {
-              var warning = d.createElement("p");
-              warning.className = "catalog-overview";
-              warning.textContent = "Avisos: " + warnings.join(" | ");
-              streamsOutput.appendChild(warning);
-            }
+            if (warnings && warnings.length) { var warning = d.createElement("p"); warning.className = "catalog-overview"; warning.textContent = "Avisos: " + warnings.join(" | "); streamsOutput.appendChild(warning); }
           }
-          streamsButton.disabled = false;
-          w.NotflixRemote.refresh();
+          streamsButton.disabled = false; w.NotflixRemote.refresh();
         });
       });
     });
@@ -230,7 +252,7 @@
     });
     status("Ficha de TMDB. Buscando fuentes automáticamente…");
     w.NotflixRemote.refresh();
-    streamsButton.click();
+    if (detailType !== "tv") streamsButton.click();
   }
   function supportsSearch(entry) {
     var extra = entry.catalog && entry.catalog.extra || [], i;
