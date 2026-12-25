@@ -1,6 +1,13 @@
 (function (window, document) {
   "use strict";
-  function RemoteNavigation(){this.items=[];this.index=0;this.scrollFrame=0;}\n  function smoothScrollX(container,target){\n    if(!container)return;\n    var start=container.scrollLeft,distance=target-start,started=Date.now();\n    if(Math.abs(distance)<3)return;\n    function step(){var t=Math.min(1,(Date.now()-started)/220),ease=1-Math.pow(1-t,3);container.scrollLeft=start+distance*ease;if(t<1){if(window.requestAnimationFrame)window.requestAnimationFrame(step);else window.setTimeout(step,16);}}\n    if(window.requestAnimationFrame)window.requestAnimationFrame(step);else window.setTimeout(step,16);\n  }
+  function RemoteNavigation(){this.items=[];this.index=0;this.scrollFrame=0;}
+  function smoothScrollX(container,target){
+    if(!container)return;
+    var start=container.scrollLeft,distance=target-start,started=Date.now();
+    if(Math.abs(distance)<3)return;
+    function step(){var t=Math.min(1,(Date.now()-started)/220),ease=1-Math.pow(1-t,3);container.scrollLeft=start+distance*ease;if(t<1){if(window.requestAnimationFrame)window.requestAnimationFrame(step);else window.setTimeout(step,16);}}
+    if(window.requestAnimationFrame)window.requestAnimationFrame(step);else window.setTimeout(step,16);
+  }
   RemoteNavigation.prototype.refresh=function(){
     var nodes=document.querySelectorAll(".view.active button,.view.active input,.view.active select,.view.active textarea,.topbar button,#mobile-keyboard-open,.mobile-keyboard-panel.visible button");
     var next=[],active=document.activeElement,i;
