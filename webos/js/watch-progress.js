@@ -75,16 +75,16 @@
     for (i = 0; i < items.length; i++) {
       record = items[i]; media = record.media || {};
       wrap = node("div", "resume-item");
-      button = node("button", "home-poster resume-poster");
+      button = node("button", "resume-poster");
       button.type = "button";
       button.setAttribute("aria-label", "Continuar " + (media.title || "película") + " desde " + formatTime(record.currentTime));
       img = node("img"); img.alt = "";
       img.src = media.poster || "";
       button.appendChild(img);
-      caption = node("span", "home-poster-caption", media.title || "Continuar viendo");
+      caption = node("span", "resume-title", media.title || "Continuar viendo");
       button.appendChild(caption);
       remaining = Math.max(0, record.duration - record.currentTime);
-      var detail = node("span", "resume-time", "Continuar · " + formatTime(remaining) + " restantes");
+      var detail = node("span", "resume-time", formatTime(remaining) + " restantes");
       button.appendChild(detail);
       bar = node("span", "resume-progress");
       fill = node("span", "resume-progress-fill");
