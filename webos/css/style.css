@@ -198,3 +198,28 @@ button:focus,input:focus,select:focus,textarea:focus,.nav-item:focus{outline:2px
 /* 0.20.0 — favoritos TV */
 #view-favorites .browse-header{margin:8px 0 20px;padding:20px 24px;border:1px solid rgba(255,255,255,.09);border-radius:16px;background:rgba(12,15,23,.72)}
 .favorite-toggle{margin:8px 12px 18px 0;min-height:52px;padding:12px 20px;border-radius:12px;background:rgba(229,9,20,.16);border:1px solid rgba(229,9,20,.45);color:#fff;font-size:17px;font-weight:700}
+
+/* 0.22.0 — crystal surfaces, refined focus and motion for webOS Chromium 53. */
+#app{background:radial-gradient(ellipse at 18% 0%,rgba(74,94,135,.20),transparent 44%),radial-gradient(ellipse at 88% 18%,rgba(102,45,75,.12),transparent 38%),linear-gradient(180deg,#0b0e16 0%,#080a10 58%,#07090e 100%)}
+.topbar{background:rgba(15,19,29,.22)!important;border:0!important;box-shadow:none!important;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.brand{display:flex;align-items:center;gap:10px;border:0!important;background:transparent!important;box-shadow:none!important}
+.brand-mark{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:13px;background:linear-gradient(145deg,#ff3644,#9d0619);color:#fff;font-size:27px;font-weight:900;box-shadow:0 7px 22px rgba(229,9,20,.25)}
+.brand-word{font-size:19px;font-weight:900;letter-spacing:2px;color:rgba(255,255,255,.92)}
+.nav-item{background:rgba(255,255,255,.045)!important;border-color:rgba(255,255,255,.075)!important}
+.nav-item.focused,.nav-item:focus{background:rgba(255,255,255,.15)!important;border-color:rgba(255,255,255,.17)!important}
+.home-poster,.catalog-poster{opacity:.79;transition:opacity .22s ease,transform .22s ease,box-shadow .22s ease,filter .22s ease;background:rgba(255,255,255,.055)!important;border:1px solid rgba(255,255,255,.055)!important}
+.home-poster img,.catalog-poster img{transition:transform .24s ease,filter .24s ease}
+.home-poster:focus,.catalog-poster:focus,.home-poster:focus-within,.catalog-poster:focus-within{opacity:1!important;filter:none;outline:0!important;border-color:rgba(255,255,255,.16)!important;transform:scale(1.055);box-shadow:0 12px 30px rgba(0,0,0,.62),0 0 0 1px rgba(255,255,255,.10)!important}
+.home-poster:focus img,.catalog-poster:focus img{transform:scale(1.025);filter:none}
+.home-rail,.catalog-rail,#catalog-results,#stremio-catalog-results{scroll-behavior:smooth;-webkit-overflow-scrolling:touch}
+.home-poster-caption,.catalog-poster-caption{background:linear-gradient(0deg,rgba(5,7,12,.94),rgba(5,7,12,.62) 42%,transparent)!important}
+#view-search .browse-header{background:rgba(14,18,28,.40)!important;border-color:rgba(255,255,255,.055)!important;-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
+#view-search .search-bar{background:rgba(255,255,255,.045)!important;border-color:rgba(255,255,255,.07)!important}
+#search-input{background:rgba(5,7,12,.22)!important}
+.settings-card,.catalog-detail,.catalog-stream,.stremio-catalog-panel{background:rgba(25,30,43,.48)!important;border-color:rgba(255,255,255,.075)!important;-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
+.resume-item{position:relative;display:block;flex:0 0 210px;-webkit-flex:0 0 210px;width:210px;height:315px;margin:0 24px 0 0;overflow:visible}
+.resume-item .resume-poster{width:100%;height:100%;margin:0}
+.resume-remove{position:absolute;z-index:6;top:9px;right:9px;min-width:42px;min-height:42px;padding:7px 10px;border:1px solid rgba(255,255,255,.20);border-radius:12px;background:rgba(10,13,20,.72);color:#fff;font-size:13px;font-weight:700;opacity:0;box-shadow:0 5px 16px rgba(0,0,0,.35);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);transition:opacity .16s ease,transform .16s ease}
+.resume-item:focus-within .resume-remove,.resume-remove:focus{opacity:1;transform:scale(1.04)}
+.resume-remove:focus{outline:2px solid rgba(255,255,255,.8)!important;outline-offset:2px!important}
+@media(max-height:800px){.resume-item{width:185px;height:278px;flex-basis:185px;-webkit-flex-basis:185px}}
