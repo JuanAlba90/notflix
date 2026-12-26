@@ -59,7 +59,7 @@
       return;
     }
     status("Cargando catálogos de " + mediaLabel(selectedType).toLowerCase() + "…");
-    entries.slice(0, 10).forEach(function (catalogEntry) {
+    entries.forEach(function (catalogEntry) {
       var shelf = node("section", "catalog-shelf");
       var heading = node("h2", "catalog-shelf-title", translateCatalogName(catalogEntry.catalog.name || "Catálogo"));
       var rail = node("div", "catalog-rail");
@@ -82,7 +82,7 @@
         if (w.NotflixRemote) w.NotflixRemote.refresh();
       });
     });
-    status(entries.length + " catálogos disponibles · mostrando los primeros " + Math.min(entries.length, 10) + ".");
+    status(entries.length + " catálogos disponibles. Se muestran todos.");
     w.NotflixRemote.refresh();
   }
   function renderHomeRail(id, type) {
