@@ -42,3 +42,10 @@ Notflix no preinstala complementos de terceros. Los manifiestos se añaden desde
 ## 0.26.0
 
 - Correcciones de interfaz y carga de episodios de series desde Cinemeta.
+
+## 0.27.0
+
+- Ajusta la presentación de las carátulas de «Seguir viendo».
+- Añade teclado de búsqueda alfabético y numérico adaptado al mando, con resultados en un panel independiente.
+- Mejora la gestión global de la tecla BACK.
+- Muestra todos los catálogos compatibles disponibles.
