@@ -268,3 +268,14 @@ button:focus,input:focus,select:focus,textarea:focus,.nav-item:focus{outline:2px
 #quick-search,#search-button{display:inline-flex!important;align-items:center!important;justify-content:center!important;}
 #search-button{min-width:126px!important;padding:0 18px!important}
 #search-button span{display:inline-block!important}
+
+/* 0.27.0: corregir el poster de Seguir viendo; evita recortes por herencia de estilos. */
+#home-continue-rail .resume-item{position:relative;display:block;flex:0 0 238px;-webkit-flex:0 0 238px;width:238px;min-width:0;margin:0 24px 0 0;overflow:visible}
+#home-continue-rail .resume-poster{display:block;position:relative;width:238px!important;height:357px!important;min-height:357px;padding:0!important;margin:0!important;overflow:hidden!important;border:0!important;border-radius:12px!important;background:#151923!important;white-space:normal!important}
+#home-continue-rail .resume-poster img{display:block!important;position:absolute!important;left:0!important;top:0!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;object-fit:cover!important;object-position:center center!important;margin:0!important;padding:0!important;transform:none!important}
+#home-continue-rail .resume-title,#home-continue-rail .resume-time,#home-continue-rail .resume-progress{position:absolute!important;z-index:2!important;left:0!important;right:0!important}
+#home-continue-rail .resume-title{bottom:42px!important;padding:28px 12px 8px!important;background:linear-gradient(0deg,rgba(0,0,0,.96),transparent)!important;font-size:17px!important;white-space:normal!important}
+#home-continue-rail .resume-time{bottom:22px!important;padding:0 12px!important;font-size:13px!important}
+#home-continue-rail .resume-progress{bottom:0!important;height:4px!important;background:rgba(255,255,255,.25)!important}
+#home-continue-rail .resume-progress-fill{display:block;height:100%;background:#e50914!important}
+#home-continue-rail .resume-remove{position:relative;z-index:3;margin-top:8px}
