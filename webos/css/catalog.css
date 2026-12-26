@@ -191,3 +191,18 @@ button:focus{filter:brightness(1.16)}
 .catalog-detail .catalog-stream-results{clear:both!important;padding-top:20px!important}
 .catalog-detail .catalog-stream{background:rgba(255,255,255,.055)!important;border:1px solid rgba(255,255,255,.07)!important;border-radius:12px!important}
 @media(max-width:1100px){.catalog-detail{padding-right:250px!important}.catalog-detail h2,.catalog-detail .catalog-meta,.catalog-detail .catalog-overview{max-width:calc(100% - 210px)!important}.catalog-detail .detail-poster{width:190px!important;height:285px!important}}
+
+/* 0.27.0 — buscador TV master-detail: teclado fijo a la izquierda, contenido a la derecha. */
+#view-search .search-workspace{display:flex;align-items:flex-start;gap:24px;width:100%;}
+#view-search .tv-search-keyboard{flex:0 0 330px;width:330px;position:sticky;top:8px;padding:16px;border-radius:16px;background:rgba(23,29,43,.92);border:1px solid rgba(255,255,255,.08);}
+.tv-keyboard-heading{font-size:20px;font-weight:800;margin:0 0 14px;color:#fff}
+.tv-keyboard-keys{display:flex;flex-direction:column;gap:7px}
+.tv-key-row{display:flex;justify-content:center;gap:5px}
+.tv-key{flex:1;min-width:0;height:43px;padding:0 2px;border:0;border-radius:7px;background:rgba(255,255,255,.09);font-size:17px;font-weight:700;color:#fff}
+.tv-keyboard-actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.tv-keyboard-actions button{flex:1 1 42%;min-height:42px;border:0;border-radius:7px;background:#30394d;color:#fff;font-size:14px;font-weight:700}
+#view-search .search-main{flex:1;min-width:0;}
+#view-search .search-main .search-bar{position:relative;top:auto;margin:0 0 16px!important;}
+#view-search #search-input{cursor:default;}
+#view-search .catalog-shelf{margin-bottom:26px!important;}
+@media(max-width:1050px){#view-search .search-workspace{gap:14px}#view-search .tv-search-keyboard{flex-basis:285px;width:285px;padding:12px}.tv-key{height:39px;font-size:15px}}
