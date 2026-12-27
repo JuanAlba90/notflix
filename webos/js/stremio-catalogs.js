@@ -408,8 +408,12 @@
     favoriteButton.addEventListener("click", function () { if (w.NotflixFavorites) w.NotflixFavorites.toggle(favoriteMedia); refreshFavoriteButton(); });
     card.appendChild(favoriteButton); card.appendChild(sources); card.appendChild(sourceBox); card.appendChild(back);
     layout.appendChild(card); layout.appendChild(related); root.appendChild(layout);
-    var relatedImdb = meta.imdb_id || (/^tt\d+$/.test(meta.id || "") ? meta.id : "");
-    if (w.NotflixCatalog && w.NotflixCatalog.loadRelatedByImdb) w.NotflixCatalog.loadRelatedByImdb(relatedImdb, current.catalog.type === "series" ? "tv" : "movie", related);
+    if (w.NotflixCatalog && w.NotflixCatalog.loadRelatedByImdb) {
+      resolveImdb(meta, function (relatedError, relatedImdb) {
+        if (!relatedError) w.NotflixCatalog.loadRelatedByImdb(relatedImdb, current.catalog.type === "series" ? "tv" : "movie", related);
+        else { related.innerHTML = ""; related.appendChild(node("p", "", "No hay recomendaciones disponibles para este título.")); }
+      });
+    }
     status("Ficha del catálogo. Buscando fuentes automáticamente…");
     w.NotflixRemote.refresh();
     w.setTimeout(function () { var activeView = byId("view-search"); if (activeView && activeView.classList.contains("active") && current.catalog.type !== "series") sources.click(); }, 1200);
