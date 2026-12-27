@@ -207,6 +207,12 @@
       selectedSeason = Number(seasonSelect.value) || 1;
       function loadEpisodes(seasonNumber, chooseFirst) {
         episodeSelect.innerHTML = "";
+        if (!apiKey()) {
+          var unavailable = d.createElement("option"); unavailable.value = "1"; unavailable.textContent = "Episodios no disponibles sin TMDB"; episodeSelect.appendChild(unavailable);
+          episodeSelect.disabled = true; streamsButton.disabled = true;
+          streamsOutput.textContent = "Configura TMDB en Ajustes para cargar los episodios de esta serie.";
+          return;
+        }
         episodeSelect.disabled = true;
         streamsButton.disabled = true;
         requestJson("https://api.themoviedb.org/3/tv/" + item.id + "/season/" + seasonNumber + "?api_key=" + encodeURIComponent(apiKey()) + "&language=es-ES", function (episodeError, seasonData) {
@@ -237,6 +243,7 @@
       streamsButton.textContent = "Buscar fuentes del episodio";
     }
     streamsButton.addEventListener("click", function () {
+      if (!apiKey()) { streamsOutput.textContent = "Configura TMDB en Ajustes para resolver el identificador IMDb y buscar fuentes de este título."; return; }
       var automaticRetry = streamsButton.getAttribute("data-auto-retry") !== "done";
       var resourceType = detailType === "tv" ? "tv" : "movie";
       if (detailType === "tv") { selectedSeason = Number(seasonSelect.value) || 1; selectedEpisode = Number(episodeSelect.value) || 1; }
@@ -295,16 +302,16 @@
     layout.appendChild(related);
     node.appendChild(layout);
     loadRelated(item, detailType, related);
-    requestJson("https://api.themoviedb.org/3/" + detailType + "/" + item.id + "/external_ids?api_key=" + encodeURIComponent(apiKey()), function (externalError, external) {
+    if (apiKey()) requestJson("https://api.themoviedb.org/3/" + detailType + "/" + item.id + "/external_ids?api_key=" + encodeURIComponent(apiKey()), function (externalError, external) {
       if (externalError || !external || !external.imdb_id) { imdbRatingNode.textContent = "IMDb: sin puntuación disponible"; return; }
       requestJson("https://v3-cinemeta.strem.io/meta/" + (detailType === "tv" ? "series" : "movie") + "/" + encodeURIComponent(external.imdb_id) + ".json", function (ratingError, payload) {
         var rating = payload && payload.meta && payload.meta.imdbRating;
         imdbRatingNode.textContent = !ratingError && rating && Number(rating) > 0 ? "★ IMDb " + Number(rating).toFixed(1) + "/10" : "IMDb: sin puntuación disponible";
       });
     });
-    status("Ficha de TMDB. Buscando fuentes automáticamente…");
+    status(apiKey() ? "Ficha de TMDB. Buscando fuentes automáticamente…" : "Ficha abierta con los datos disponibles. TMDB es opcional.");
     w.NotflixRemote.refresh();
-    if (detailType !== "tv") streamsButton.click();
+    if (detailType !== "tv" && apiKey()) streamsButton.click();
   }
   function supportsSearch(entry) {
     var extra = entry.catalog && entry.catalog.extra || [], i;
@@ -406,7 +413,15 @@
     var key = d.querySelector("#tv-keyboard-keys .tv-key"); if (key) key.focus();
   }
   function openBrowse(nextType) {
-    browseMode = true; setType(nextType); var view = byId("view-search");
+    browseMode = true; setType(nextType);
+    if (!apiKey()) {
+      var panel = byId("stremio-catalog-panel"), results = byId("search-results-section");
+      if (panel) panel.style.display = "block";
+      if (results) results.style.display = "none";
+      if (w.NotflixStremioCatalogs && w.NotflixStremioCatalogs.openBrowse) { w.NotflixStremioCatalogs.openBrowse(nextType); return; }
+      status("TMDB no está configurado y no hay un catálogo alternativo disponible."); return;
+    }
+    var view = byId("view-search");
     if (view) { view.classList.add("catalog-browse-active"); view.classList.remove("resume-detail-active"); }
     byId("search-input").value = ""; byId("search-results-section").style.display = "block";
     byId("search-results-section").querySelector("h2").textContent = nextType === "movie" ? "Películas populares" : "Series populares";
@@ -427,7 +442,7 @@
   function openResume(media) {
     var id = media && (media.tmdbId || media.id), mediaType = media && media.type === "tv" ? "tv" : "movie";
     browseMode = false;
-    if (!id || !apiKey()) { status("No se puede recuperar este título: falta la API key de TMDB o su identificador."); return; }
+    if (!id) { status("No se puede abrir este título: falta su identificador."); return; }
     if (w.NotflixApp) w.NotflixApp.showView("search", true);
     var resumeResults = byId("search-results-section"), resumePanel = byId("stremio-catalog-panel"), resumeList = byId("stremio-catalog-list");
     if (resumeResults) resumeResults.style.display = "block";
@@ -436,10 +451,17 @@
     var searchView = byId("view-search");
     if (searchView) searchView.classList.add("resume-detail-active");
     setType(mediaType);
+    var backHome = function () { if (w.NotflixApp) w.NotflixApp.showView("home", true); };
+    if (!apiKey()) {
+      var localDetail = { id:String(id), title:media.title || media.name || "Sin título", name:media.name || media.title || "Sin título", overview:media.overview || "", poster_path:media.poster_path || "", release_date:media.release_date || "", first_air_date:media.first_air_date || "", vote_average:media.vote_average || 0, genres:media.genres || [], seasons:media.seasons || [] };
+      showDetail(localDetail, mediaType, backHome);
+      status("Ficha abierta con los datos disponibles. TMDB es opcional.");
+      return;
+    }
     status("Recuperando " + (media.title || "título") + "…");
     requestJson("https://api.themoviedb.org/3/" + mediaType + "/" + encodeURIComponent(id) + "?api_key=" + encodeURIComponent(apiKey()) + "&language=es-ES", function (error, detail) {
       if (error) { status("No se pudo recuperar el título: " + error.message); return; }
-      showDetail(detail, mediaType, function () { if (w.NotflixApp) w.NotflixApp.showView("home", true); });
+      showDetail(detail, mediaType, backHome);
     });
   }
   function init() {
