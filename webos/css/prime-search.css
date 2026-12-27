@@ -340,3 +340,19 @@ button:focus,input:focus,select:focus,textarea:focus{outline-color:#69ce83!impor
  #view-search .tv-key{height:34px!important;min-height:34px!important;font-size:15px!important}
  #view-search .tv-key.tv-key-action{font-size:10px!important}
 }
+
+
+/* Square 6-column keys: dimensions stay proportional at every breakpoint. */
+#view-search .tv-search-keyboard{
+ flex:0 0 330px!important;-webkit-flex:0 0 330px!important;
+ width:330px!important;max-width:330px!important
+}
+#view-search .tv-key{height:55px!important;min-height:55px!important}
+@media(max-width:1250px){
+ #view-search .tv-search-keyboard{flex:0 0 300px!important;-webkit-flex:0 0 300px!important;width:300px!important;max-width:300px!important}
+ #view-search .tv-key{height:50px!important;min-height:50px!important}
+}
+@media(max-height:820px){
+ #view-search .tv-search-keyboard{flex:0 0 264px!important;-webkit-flex:0 0 264px!important;width:264px!important;max-width:264px!important}
+ #view-search .tv-key{height:44px!important;min-height:44px!important}
+}
