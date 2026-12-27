@@ -97,6 +97,8 @@
     w.NotflixRemote.refresh();
   }
   function showDetail(item, detailType, onBack) {
+    var searchView = byId("view-search");
+    if (searchView) searchView.classList.add("resume-detail-active");
     var node = byId("catalog-results");
     var card = d.createElement("div");
     var title = d.createElement("h2");
