@@ -279,3 +279,18 @@ button:focus,input:focus,select:focus,textarea:focus,.nav-item:focus{outline:2px
 #home-continue-rail .resume-progress{bottom:0!important;height:4px!important;background:rgba(255,255,255,.25)!important}
 #home-continue-rail .resume-progress-fill{display:block;height:100%;background:#e50914!important}
 #home-continue-rail .resume-remove{position:relative;z-index:3;margin-top:8px}
+
+/* 0.36.0 — typography, clean Favorites heading and larger catalog actions. */
+#view-favorites .favorites-header{display:block;margin:4px 0 22px!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+#view-favorites .favorites-header h1{margin:0!important;font-size:46px!important}
+#view-home .home-browse-header .eyebrow{display:none!important}
+#view-home .home-section-heading .text-action{display:inline-flex;display:-webkit-inline-flex;align-items:center;justify-content:center;min-height:54px;padding:13px 22px;margin:0 0 12px 16px;border:1px solid rgba(255,255,255,.15);border-radius:12px;background:#252b38;color:#fff;font-size:19px;font-weight:800}
+#view-home .home-section-heading .text-action:focus{background:#e50914;border-color:#e50914}
+.muted,.catalog-meta,.catalog-overview,.home-status,.home-rail-status,.setting-status,.repo-status{font-size:19px!important;line-height:1.5!important}
+.settings-card p{font-size:19px!important;line-height:1.55!important}
+.settings-card label{font-size:19px!important}
+#catalog-status{font-size:19px!important}
+.catalog-select,.type-button{font-size:19px!important}
+.catalog-stream .catalog-meta{font-size:20px!important}
+.catalog-stream .catalog-overview{font-size:19px!important}
+@media(max-height:850px){#view-favorites .favorites-header h1{font-size:42px!important}}

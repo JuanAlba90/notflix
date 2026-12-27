@@ -266,7 +266,9 @@
     return !!(stream.infoHash || stream.info_hash || stream.infohash || (stream.url && /^magnet:/i.test(stream.url)));
   }
   function showMeta(meta) {
-    var root = byId("stremio-catalog-results"), card = node("div", "catalog-detail");
+    var root = byId("stremio-catalog-results"), layout = node("div", "catalog-detail-layout"), related = node("aside", "catalog-related"), card = node("div", "catalog-detail");
+    related.appendChild(node("h3", "", "Relacionadas"));
+    var searchView = byId("view-search"); if (searchView) { searchView.classList.add("resume-detail-active"); searchView.classList.remove("catalog-browse-active"); }
     byId("stremio-catalog-list").style.display = "none";
     root.innerHTML = "";
     card.appendChild(node("h2", "", meta.name || "Sin título"));
@@ -404,7 +406,14 @@
     function refreshFavoriteButton() { favoriteButton.textContent = w.NotflixFavorites && w.NotflixFavorites.has(favoriteMedia) ? "♥ Quitar de favoritos" : "♡ Añadir a favoritos"; }
     refreshFavoriteButton();
     favoriteButton.addEventListener("click", function () { if (w.NotflixFavorites) w.NotflixFavorites.toggle(favoriteMedia); refreshFavoriteButton(); });
-    card.appendChild(favoriteButton); card.appendChild(sources); card.appendChild(sourceBox); card.appendChild(back); root.appendChild(card);
+    card.appendChild(favoriteButton); card.appendChild(sources); card.appendChild(sourceBox); card.appendChild(back);
+    layout.appendChild(card); layout.appendChild(related); root.appendChild(layout);
+    if (w.NotflixCatalog && w.NotflixCatalog.loadRelatedByImdb) {
+      resolveImdb(meta, function (relatedError, relatedImdb) {
+        if (!relatedError) w.NotflixCatalog.loadRelatedByImdb(relatedImdb, current.catalog.type === "series" ? "tv" : "movie", related);
+        else { related.innerHTML = ""; related.appendChild(node("p", "", "No hay recomendaciones disponibles para este título.")); }
+      });
+    }
     status("Ficha del catálogo. Buscando fuentes automáticamente…");
     w.NotflixRemote.refresh();
     w.setTimeout(function () { var activeView = byId("view-search"); if (activeView && activeView.classList.contains("active") && current.catalog.type !== "series") sources.click(); }, 1200);
@@ -432,6 +441,7 @@
   function resetSearch() {
     var panel = byId("stremio-catalog-panel"), list = byId("stremio-catalog-list"), results = byId("stremio-catalog-results"), section = byId("search-results-section"), input = byId("search-input");
     if (panel) panel.style.display = "none";
+    var searchView = byId("view-search"); if (searchView) { searchView.classList.remove("resume-detail-active"); searchView.classList.remove("catalog-browse-active"); }
     if (list) { list.innerHTML = ""; list.style.display = "none"; }
     if (results) results.innerHTML = "";
     if (section) section.style.display = "none";

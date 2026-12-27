@@ -1,0 +1,8 @@
+Notflix webOS 0.36.0
+
+- Movie and Series navigation now opens bounded TMDB popular catalogs (20 titles per initial page) instead of the search workspace.
+- Search remains available as a separate destination with the on-screen keyboard.
+- Detail pages hide search controls and use a main detail panel with a related-titles column.
+- Related titles prioritize TMDB collection/franchise parts, then TMDB recommendations and similar titles; Stremio details resolve IMDb IDs to TMDB when possible.
+- Increased secondary text readability while leaving title sizing unchanged.
+- Simplified Favorites heading, removed the Discover eyebrow from Home, and enlarged catalog-opening actions.
