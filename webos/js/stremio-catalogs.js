@@ -266,7 +266,8 @@
     return !!(stream.infoHash || stream.info_hash || stream.infohash || (stream.url && /^magnet:/i.test(stream.url)));
   }
   function showMeta(meta) {
-    var root = byId("stremio-catalog-results"), card = node("div", "catalog-detail");
+    var root = byId("stremio-catalog-results"), layout = node("div", "catalog-detail-layout"), related = node("aside", "catalog-related"), card = node("div", "catalog-detail");
+    related.appendChild(node("h3", "", "Relacionadas"));
     byId("stremio-catalog-list").style.display = "none";
     root.innerHTML = "";
     card.appendChild(node("h2", "", meta.name || "Sin título"));
@@ -404,7 +405,10 @@
     function refreshFavoriteButton() { favoriteButton.textContent = w.NotflixFavorites && w.NotflixFavorites.has(favoriteMedia) ? "♥ Quitar de favoritos" : "♡ Añadir a favoritos"; }
     refreshFavoriteButton();
     favoriteButton.addEventListener("click", function () { if (w.NotflixFavorites) w.NotflixFavorites.toggle(favoriteMedia); refreshFavoriteButton(); });
-    card.appendChild(favoriteButton); card.appendChild(sources); card.appendChild(sourceBox); card.appendChild(back); root.appendChild(card);
+    card.appendChild(favoriteButton); card.appendChild(sources); card.appendChild(sourceBox); card.appendChild(back);
+    layout.appendChild(card); layout.appendChild(related); root.appendChild(layout);
+    var relatedImdb = meta.imdb_id || (/^tt\d+$/.test(meta.id || "") ? meta.id : "");
+    if (w.NotflixCatalog && w.NotflixCatalog.loadRelatedByImdb) w.NotflixCatalog.loadRelatedByImdb(relatedImdb, current.catalog.type === "series" ? "tv" : "movie", related);
     status("Ficha del catálogo. Buscando fuentes automáticamente…");
     w.NotflixRemote.refresh();
     w.setTimeout(function () { var activeView = byId("view-search"); if (activeView && activeView.classList.contains("active") && current.catalog.type !== "series") sources.click(); }, 1200);
