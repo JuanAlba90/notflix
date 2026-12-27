@@ -1,0 +1,8 @@
+Notflix webOS 0.35.0
+
+- Replace the QWERTY search keyboard with the Amazon Prime-style alphabetical layout: A–M, N–Z and 1–0.
+- Keep search empty on entry: do not enumerate or fetch Stremio catalogs from Buscar, Películas or Series.
+- Only query Stremio catalogs whose manifest explicitly declares the optional search extra; never fetch every catalog as a fallback.
+- Cap search fan-out to six compatible catalogs and show at most 30 unique results.
+- Keep Ver catálogo isolated to the single catalog selected from Inicio, with its own paging flow.
+- Keep the existing five-poster Home previews and lazy loading unchanged.

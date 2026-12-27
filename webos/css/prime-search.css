@@ -255,3 +255,20 @@ button:focus,input:focus,select:focus,textarea:focus{outline-color:#69ce83!impor
  #view-search .tv-key{height:32px!important;min-height:32px!important;line-height:32px!important;font-size:14px!important}
  #view-search .tv-keyboard-actions button{min-height:34px!important}
 }
+
+
+/* 0.35.0 — Amazon Prime alphabetic TV keyboard: A-M / N-Z / 1-0. */
+#view-search .tv-search-keyboard{box-sizing:border-box!important;flex:0 0 610px!important;-webkit-flex:0 0 610px!important;width:610px!important;max-width:610px!important;padding:20px 22px!important;margin:0 30px 24px 0!important;background:#111!important;border:1px solid rgba(255,255,255,.14)!important;border-radius:8px!important;box-shadow:none!important}
+#view-search .tv-keyboard-heading{font-size:20px!important;color:#fff!important;margin:0 0 18px!important}
+#view-search .tv-keyboard-keys{display:flex!important;display:-webkit-flex!important;flex-direction:column!important;-webkit-flex-direction:column!important;width:100%!important}
+#view-search .tv-key-row{display:flex!important;display:-webkit-flex!important;flex-wrap:nowrap!important;-webkit-flex-wrap:nowrap!important;justify-content:center!important;align-items:center!important;width:100%!important;margin:0 0 10px!important;padding:0!important}
+#view-search .tv-key-row-0,#view-search .tv-key-row-1{width:100%!important}
+#view-search .tv-key-row-2{width:78%!important;margin-left:auto!important;margin-right:auto!important}
+#view-search .tv-key{box-sizing:border-box!important;display:block!important;flex:1 1 0!important;-webkit-flex:1 1 0!important;width:auto!important;min-width:0!important;height:48px!important;min-height:48px!important;margin:0 2px!important;padding:0!important;border:1px solid transparent!important;border-radius:5px!important;background:transparent!important;color:#f5f5f5!important;font-size:23px!important;font-weight:500!important;line-height:46px!important;text-align:center!important;box-shadow:none!important}
+#view-search .tv-key:focus{outline:2px solid #fff!important;outline-offset:1px!important;border-color:#fff!important;border-radius:5px!important;background:#343434!important;color:#fff!important;box-shadow:none!important;transform:none!important}
+#view-search .tv-keyboard-actions{display:flex!important;display:-webkit-flex!important;flex-wrap:nowrap!important;-webkit-flex-wrap:nowrap!important;margin:18px 0 0!important;padding:0!important}
+#view-search .tv-keyboard-actions button{flex:1 1 0!important;-webkit-flex:1 1 0!important;min-width:0!important;min-height:46px!important;margin:0 8px 0 0!important;border:1px solid rgba(255,255,255,.2)!important;border-radius:5px!important;background:#292929!important;color:#fff!important;font-size:15px!important}
+#view-search .tv-keyboard-actions button[data-key-action="space"]{background:#315c89!important;border-color:#315c89!important}
+#view-search .tv-keyboard-actions button[data-key-action="backspace"]{background:#8c3434!important;border-color:#8c3434!important}
+@media(max-width:1500px){#view-search .tv-search-keyboard{flex-basis:540px!important;-webkit-flex-basis:540px!important;width:540px!important;max-width:540px!important;padding:16px!important;margin-right:22px!important}#view-search .tv-key{height:43px!important;min-height:43px!important;line-height:41px!important;font-size:20px!important}}
+@media(max-width:1250px){#view-search .tv-search-keyboard{flex-basis:470px!important;-webkit-flex-basis:470px!important;width:470px!important;max-width:470px!important;padding:12px!important;margin-right:16px!important}#view-search .tv-key{height:37px!important;min-height:37px!important;line-height:35px!important;font-size:17px!important}}

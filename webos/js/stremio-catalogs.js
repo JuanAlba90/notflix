@@ -31,7 +31,7 @@
       current = entry;
       currentExtra = {};
       lastMetas = [meta];
-      currentBack = backCallback || renderCatalogList;
+      currentBack = backCallback || resetSearch;
       if (w.NotflixApp) { w.NotflixApp.showView("search", !!backCallback); w.NotflixApp.pushBack(currentBack); }
       showMeta(meta);
     });
@@ -118,6 +118,9 @@
   function openCatalog(entry, backCallback) {
     var state = { entry: entry, items: [], skip: 0, hasMore: supportsSkip(entry), back: backCallback || function () { if (w.NotflixApp) w.NotflixApp.showView("home", true); } };
     activeCatalogPage = state;
+    var panel = byId("stremio-catalog-panel"), searchResults = byId("search-results-section");
+    if (panel) panel.style.display = "block";
+    if (searchResults) searchResults.style.display = "none";
     if (w.NotflixApp) {
       w.NotflixApp.showView("search", true);
       w.NotflixApp.pushBack(state.back);
@@ -129,6 +132,9 @@
     var header = node("div", "catalog-page-header"), back = node("button", "catalog-select", "‹ Inicio");
     var title = node("h2", "catalog-page-title", translateCatalogName(state.entry.catalog.name || "Catálogo"));
     var grid = node("div", "catalog-page-grid"), more = node("button", "primary-button catalog-load-more", "Cargar más");
+    var panel = byId("stremio-catalog-panel"), searchResults = byId("search-results-section");
+    if (panel) panel.style.display = "block";
+    if (searchResults) searchResults.style.display = "none";
     root.innerHTML = "";
     root.style.display = "block";
     results.innerHTML = "";
@@ -292,7 +298,7 @@
     if (meta.genres && meta.genres.length) card.appendChild(node("p", "catalog-meta", "Géneros: " + meta.genres.join(", ")));
     var sourceBox = node("div", "catalog-stream-results");
     var back = node("button", "catalog-select", "Volver al catálogo");
-    back.addEventListener("click", function () { if (w.NotflixApp) w.NotflixApp.handleBack(); else if (currentBack) currentBack(); else renderCatalogList(); });
+    back.addEventListener("click", function () { if (w.NotflixApp) w.NotflixApp.handleBack(); else if (currentBack) currentBack(); else resetSearch(); });
     var seasonSelect = null, episodeSelect = null, selectedSeason = 1, selectedEpisode = 1, seriesMeta = meta;
     var sources = node("button", "primary-button", current.catalog.type === "series" ? "Buscar fuentes del episodio" : "Buscar fuentes");
     sources.disabled = current.catalog.type === "series";
@@ -422,11 +428,18 @@
     if (w.NotflixApp) w.NotflixApp.showView("home");
     status("El complemento que proporcionó este título ya no está instalado. Vuelve a instalarlo para continuar.");
   }
-  function openMeta(entry, meta, backCallback) { current = entry; currentExtra = {}; lastMetas = [meta]; byId("stremio-catalog-list").style.display = "none"; currentBack = backCallback || renderCatalogList; if (w.NotflixApp) w.NotflixApp.pushBack(currentBack); showMeta(meta); }
-  function init() {
-    renderCatalogList();
-    byId("stremio-catalog-refresh").addEventListener("click", function () { renderCatalogList(true); });
+  function openMeta(entry, meta, backCallback) { current = entry; currentExtra = {}; lastMetas = [meta]; byId("stremio-catalog-list").style.display = "none"; currentBack = backCallback || resetSearch; if (w.NotflixApp) w.NotflixApp.pushBack(currentBack); showMeta(meta); }
+  function resetSearch() {
+    var panel = byId("stremio-catalog-panel"), list = byId("stremio-catalog-list"), results = byId("stremio-catalog-results"), section = byId("search-results-section"), input = byId("search-input");
+    if (panel) panel.style.display = "none";
+    if (list) { list.innerHTML = ""; list.style.display = "none"; }
+    if (results) results.innerHTML = "";
+    if (section) section.style.display = "none";
+    if (input) input.value = "";
+    status("Escribe un título para buscar.");
+    if (w.NotflixRemote) w.NotflixRemote.refresh();
   }
+  function init() { resetSearch(); }
   function openFavorite(media) {
     var entries = w.NotflixStremio && w.NotflixStremio.getCatalogs ? w.NotflixStremio.getCatalogs() : [];
     for (var i = 0; i < entries.length; i++) {
@@ -440,5 +453,5 @@
     }
     status("El complemento de este favorito ya no está instalado.");
   }
-  w.NotflixStremioCatalogs = { init: init, refresh: renderCatalogList, renderHome: renderHome, openCatalog: openCatalog, openMeta: openMeta, openResume: openResume, openFavorite: openFavorite };
+  w.NotflixStremioCatalogs = { init: init, refresh: resetSearch, renderHome: renderHome, openCatalog: openCatalog, openMeta: openMeta, openResume: openResume, openFavorite: openFavorite };
 }(window, document));
