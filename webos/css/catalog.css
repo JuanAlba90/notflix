@@ -210,3 +210,27 @@ button:focus{filter:brightness(1.16)}
 /* 0.27.1 — el teclado solo aparece al navegar por búsqueda, nunca en la ficha. */
 #view-search.resume-detail-active #tv-search-keyboard{display:none!important;}
 #view-search.resume-detail-active .search-workspace{display:block!important;}
+
+
+/* 0.28.0 — teclado TV dimensionado para 4K, con separación real del panel master-detail. */
+#view-search .search-workspace{gap:34px!important;align-items:flex-start!important}
+#view-search .tv-search-keyboard{box-sizing:border-box;flex:0 0 390px!important;width:390px!important;padding:22px!important;margin:0 0 28px!important}
+.tv-keyboard-heading{font-size:25px!important;margin-bottom:20px!important}
+.tv-keyboard-keys{gap:12px!important}
+.tv-key-row{gap:10px!important}
+.tv-key{height:58px!important;min-height:58px!important;border-radius:10px!important;font-size:23px!important;padding:0 5px!important;background:rgba(255,255,255,.105)!important}
+.tv-keyboard-actions{gap:10px!important;margin-top:16px!important}
+.tv-keyboard-actions button{flex:1 1 44%!important;min-height:58px!important;font-size:18px!important;border-radius:10px!important}
+#view-search .search-main{padding-left:4px!important;min-width:0!important}
+#view-search .search-main .search-bar{margin:0 0 20px!important}
+#view-search.resume-detail-active #tv-search-keyboard{display:none!important}
+#view-search.resume-detail-active .search-workspace{display:block!important}
+#view-home .resume-item{position:relative;flex:0 0 238px!important;width:238px!important;margin:0 24px 0 0!important;overflow:visible!important}
+#view-home .resume-poster{display:block!important;position:relative!important;width:238px!important;height:357px!important;flex:none!important;padding:0!important;margin:0!important;overflow:hidden!important;border:0!important;border-radius:12px!important;background:#151923!important}
+#view-home .resume-poster img{display:block!important;width:100%!important;height:100%!important;object-fit:contain!important;background:#090b11!important}
+#view-home .resume-poster .resume-title{position:absolute!important;left:0;right:0;bottom:30px;padding:35px 14px 8px!important;background:linear-gradient(0deg,rgba(0,0,0,.92),transparent)!important;white-space:normal!important;font-size:18px!important}
+#view-home .resume-poster .resume-time{position:absolute!important;left:14px!important;bottom:12px!important;font-size:13px!important}
+#view-home .resume-progress{position:absolute!important;left:0!important;right:0!important;bottom:0!important;height:6px!important;background:rgba(255,255,255,.35)!important;display:block!important}
+#view-home .resume-progress-fill{height:100%!important;display:block!important;background:#e50914!important}
+#view-home .resume-remove{display:none!important}
+@media(max-height:900px){#view-search .tv-search-keyboard{flex-basis:340px!important;width:340px!important;padding:16px!important}.tv-key{height:50px!important;min-height:50px!important;font-size:20px!important}}
