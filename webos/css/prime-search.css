@@ -29,7 +29,8 @@ button:focus,input:focus,select:focus,textarea:focus{outline:3px solid #21b8df!i
 #view-search .tv-keyboard-keys{display:flex!important;display:-webkit-flex!important;flex-direction:column!important;-webkit-flex-direction:column!important}
 #view-search .tv-key-row{display:flex!important;display:-webkit-flex!important;flex-wrap:nowrap!important;-webkit-flex-wrap:nowrap!important;justify-content:center!important;width:100%!important;margin:0 0 8px!important}
 #view-search .tv-key{box-sizing:border-box!important;display:block!important;flex:1 1 0!important;-webkit-flex:1 1 0!important;min-width:0!important;height:47px!important;min-height:47px!important;margin:0!important;padding:0 2px!important;border:1px solid rgba(149,198,218,.12)!important;border-radius:7px!important;background:#1a3a51!important;color:#f2f9fc!important;font-size:18px!important;font-weight:700!important;line-height:47px!important;text-align:center!important;margin:0 6px 0 0!important}
-#view-search .tv-key-row .tv-key:last-child{margin-right:0!important}\n#view-search .tv-key:focus{border-color:#26c0e4!important;background:#087da5!important;color:#fff!important;outline:0!important;box-shadow:0 0 0 3px rgba(38,192,228,.22)!important}
+#view-search .tv-key-row .tv-key:last-child{margin-right:0!important}
+#view-search .tv-key:focus{border-color:#26c0e4!important;background:#087da5!important;color:#fff!important;outline:0!important;box-shadow:0 0 0 3px rgba(38,192,228,.22)!important}
 #view-search .tv-keyboard-actions{display:flex!important;display:-webkit-flex!important;flex-wrap:wrap!important;-webkit-flex-wrap:wrap!important;margin:13px 0 0!important}
 #view-search .tv-keyboard-actions button{box-sizing:border-box!important;flex:1 1 43%!important;-webkit-flex:1 1 43%!important;min-width:0!important;min-height:46px!important;margin:0 7px 7px 0!important;padding:7px!important;border:1px solid rgba(91,184,214,.18)!important;border-radius:8px!important;background:#17415b!important;color:#e6f8fd!important;font-size:15px!important;font-weight:700!important}
 #view-search .tv-keyboard-actions button[data-key-action="submit"]{background:#008db8!important;color:#fff!important}
@@ -58,3 +59,48 @@ button:focus,input:focus,select:focus,textarea:focus{outline:3px solid #21b8df!i
 #view-settings .primary-button{background:#008eb8!important}
 @media(max-width:1250px){.topbar{flex-basis:154px!important;-webkit-flex-basis:154px!important;width:154px!important;padding-left:10px!important;padding-right:10px!important}#view-search .tv-search-keyboard{flex-basis:310px!important;-webkit-flex-basis:310px!important;width:310px!important;max-width:310px!important;padding:14px!important}#view-search .tv-search-keyboard{margin-right:18px!important}.view{padding-left:22px!important;padding-right:22px!important}footer{left:174px!important}}
 @media(max-height:820px){#view-search .tv-search-keyboard{padding:13px!important}#view-search .tv-keyboard-heading{font-size:18px!important;margin-bottom:10px!important}#view-search .tv-keyboard-keys{margin-bottom:0!important}#view-search .tv-key-row{margin-bottom:6px!important}#view-search .tv-key{height:39px!important;min-height:39px!important;line-height:39px!important;font-size:16px!important}#view-search .tv-keyboard-actions button{min-height:38px!important;font-size:13px!important}.view{padding-top:22px!important}}
+
+
+/* 0.30.0 — buscador QWERTY abierto, letras uniformes y navegación lateral coherente. */
+#main-nav .nav-item{font-size:18px!important;min-height:56px!important;padding:14px 13px!important}
+#main-nav .nav-item[data-view="search"]{margin-top:0!important}
+.quick-search{display:none!important}
+#view-search .tv-search-keyboard{flex:0 0 440px!important;-webkit-flex:0 0 440px!important;width:440px!important;max-width:440px!important;padding:22px 24px!important;margin-right:28px!important}
+#view-search .tv-keyboard-heading{font-size:23px!important;margin:0 0 18px!important}
+#view-search .tv-keyboard-keys{display:flex!important;display:-webkit-flex!important;flex-direction:column!important;-webkit-flex-direction:column!important}
+#view-search .tv-key-row{display:flex!important;display:-webkit-flex!important;align-items:center!important;justify-content:center!important;flex-wrap:nowrap!important;-webkit-flex-wrap:nowrap!important;width:100%!important;margin:0 0 8px!important;padding:0!important}
+#view-search .tv-key-row-0{padding:0!important}
+#view-search .tv-key-row-1{padding:0 5%!important}
+#view-search .tv-key-row-2{padding:0 17%!important}
+#view-search .tv-key{box-sizing:border-box!important;display:block!important;flex:1 1 0!important;-webkit-flex:1 1 0!important;min-width:0!important;height:56px!important;min-height:56px!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;color:#edf8fc!important;font-size:25px!important;font-weight:600!important;line-height:56px!important;text-align:center!important;box-shadow:none!important}
+#view-search .tv-key:focus{border:0!important;border-radius:0!important;background:transparent!important;color:#31c5e8!important;outline:0!important;box-shadow:inset 0 -3px 0 #31c5e8!important;transform:scale(1.12)!important}
+#view-search .tv-keyboard-actions{display:flex!important;display:-webkit-flex!important;flex-wrap:wrap!important;-webkit-flex-wrap:wrap!important;margin:16px 0 0!important;padding:0!important}
+#view-search .tv-keyboard-actions button{min-height:48px!important;margin:0 8px 8px 0!important;padding:8px 12px!important;border:1px solid rgba(104,185,211,.2)!important;border-radius:7px!important;background:rgba(22,61,83,.68)!important;color:#e5f7fc!important;font-size:15px!important}
+#view-search .tv-keyboard-actions button[data-key-action="submit"]{background:#087fa5!important;border-color:#087fa5!important}
+#view-search #search-input{font-size:22px!important}
+#view-search .catalog-type-tabs .type-button{font-size:16px!important}
+#catalog-status{font-size:16px!important}
+.catalog-detail .catalog-meta{font-size:17px!important}
+.catalog-detail .catalog-overview{font-size:19px!important;line-height:1.6!important;max-width:calc(100% - 260px)!important}
+#view-search .catalog-detail h2{font-size:40px!important}
+#view-home .home-section-heading h2{font-size:31px!important}
+.home-poster-caption,.catalog-poster-caption{font-size:20px!important}
+.home-poster-meta,.catalog-poster-meta{font-size:16px!important}
+#view-settings .settings-card p,#view-settings .settings-card label{font-size:17px!important;line-height:1.55!important}
+#view-settings .settings-card h2{font-size:24px!important}
+#view-favorites h1,#view-settings h1{font-size:50px!important}
+footer{display:none!important}
+@media(max-width:1250px){
+ #view-search .tv-search-keyboard{flex:0 0 365px!important;-webkit-flex:0 0 365px!important;width:365px!important;max-width:365px!important;padding:16px!important;margin-right:18px!important}
+ #view-search .tv-key{height:48px!important;min-height:48px!important;line-height:48px!important;font-size:22px!important}
+ #view-search .tv-key-row-1{padding:0 4%!important}
+ #view-search .tv-key-row-2{padding:0 15%!important}
+}
+@media(max-height:820px){
+ #view-search .tv-search-keyboard{padding:12px 18px!important}
+ #view-search .tv-keyboard-heading{font-size:19px!important;margin-bottom:10px!important}
+ #view-search .tv-key-row{margin-bottom:4px!important}
+ #view-search .tv-key{height:42px!important;min-height:42px!important;line-height:42px!important;font-size:19px!important}
+ #view-search .tv-keyboard-actions{margin-top:8px!important}
+ #view-search .tv-keyboard-actions button{min-height:38px!important;margin-bottom:4px!important;font-size:13px!important}
+}

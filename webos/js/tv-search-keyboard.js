@@ -9,8 +9,8 @@ function init(){
  var root=byId("tv-keyboard-keys"),input=byId("search-input"),search=byId("search-button");
  if(!root||!input||root.getAttribute("data-ready")==="1")return;
  root.setAttribute("data-ready","1");
- var rows=["1234567890","QWERTYUIOP","ASDFGHJKL","ZXCVBNM"];
- rows.forEach(function(row){var line=d.createElement("div");line.className="tv-key-row";for(var i=0;i<row.length;i++){var value=row.charAt(i).toLowerCase(),b=d.createElement("button");b.type="button";b.className="tv-key";b.textContent=row.charAt(i);b.setAttribute("data-key-value",value);b.addEventListener("click",function(){input.value+=this.getAttribute("data-key-value");});line.appendChild(b);}root.appendChild(line);});
+ var rows=["QWERTYUIOP","ASDFGHJKL","ZXCVBNM"];
+ rows.forEach(function(row){var line=d.createElement("div");line.className="tv-key-row tv-key-row-"+root.children.length;for(var i=0;i<row.length;i++){var value=row.charAt(i).toLowerCase(),b=d.createElement("button");b.type="button";b.className="tv-key";b.textContent=row.charAt(i);b.setAttribute("data-key-value",value);b.addEventListener("click",function(){input.value+=this.getAttribute("data-key-value");});line.appendChild(b);}root.appendChild(line);});
  var actions=d.querySelectorAll("[data-key-action]");
  for(var j=0;j<actions.length;j++){(function(button){var action=button.getAttribute("data-key-action");if(action==="backspace"||action==="submit"){button.innerHTML=icon(action);}button.setAttribute("aria-label",action==="backspace"?"Borrar último carácter":action==="submit"?"Buscar":action==="clear"?"Borrar todo":"Espacio");button.addEventListener("click",function(){if(action==="space")input.value+=" ";else if(action==="backspace")input.value=input.value.substring(0,input.value.length-1);else if(action==="clear")input.value="";else if(action==="submit"&&search)search.click();});}(actions[j]));}
  input.addEventListener("keydown",function(e){if((e.keyCode||e.which)===13&&search){search.click();e.preventDefault();}});
