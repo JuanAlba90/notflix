@@ -309,6 +309,7 @@
         imdbRatingNode.textContent = !ratingError && rating && Number(rating) > 0 ? "★ IMDb " + Number(rating).toFixed(1) + "/10" : "IMDb: sin puntuación disponible";
       });
     });
+    else imdbRatingNode.textContent = "IMDb: no disponible sin TMDB.";
     status(apiKey() ? "Ficha de TMDB. Buscando fuentes automáticamente…" : "Ficha abierta con los datos disponibles. TMDB es opcional.");
     w.NotflixRemote.refresh();
     if (detailType !== "tv" && apiKey()) streamsButton.click();
