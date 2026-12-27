@@ -340,5 +340,5 @@
     }
     status("El complemento de este favorito ya no está instalado.");
   }
-  w.NotflixStremioCatalogs = { init: init, refresh: function () { renderCatalogList(true); }, renderHome: renderHome, openMeta: openMeta, openResume: openResume, openFavorite: openFavorite };
+  w.NotflixStremioCatalogs = { init: init, refresh: renderCatalogList, renderHome: renderHome, openMeta: openMeta, openResume: openResume, openFavorite: openFavorite };
 }(window, document));
