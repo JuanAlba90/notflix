@@ -1,0 +1,8 @@
+Notflix webOS 0.34.0
+
+- Rework the TV search keyboard to be narrower and add a numeric row above QWERTY.
+- Limit TMDB and Stremio Home previews to five posters per catalog.
+- Load Stremio Home shelves lazily as they approach the visible area, reducing simultaneous catalog requests and DOM nodes.
+- Add a dedicated full-catalog view from each Home shelf.
+- Add incremental "Cargar más" pagination for catalogs whose Stremio manifest declares the optional "skip" extra.
+- Add a clear green focus border to the selected poster and replace the blue accent palette with dark green/charcoal tones.
