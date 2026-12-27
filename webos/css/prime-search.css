@@ -291,3 +291,68 @@ button:focus,input:focus,select:focus,textarea:focus{outline-color:#69ce83!impor
 #view-watched .browse-header h1{color:#eff8fc!important}
 @media(max-width:1250px){#view-search .tv-search-keyboard{flex:0 0 420px!important;-webkit-flex:0 0 420px!important;width:420px!important;max-width:420px!important;margin-right:18px!important;padding:14px!important}#view-search .tv-key{height:39px!important;min-height:39px!important;line-height:39px!important;font-size:17px!important}}
 @media(max-height:820px){#view-search .tv-search-keyboard{padding:12px 16px!important}#view-search .tv-keyboard-heading{font-size:17px!important;margin-bottom:8px!important}#view-search .tv-key-row{margin-bottom:5px!important}#view-search .tv-key{height:36px!important;min-height:36px!important;line-height:36px!important;font-size:16px!important}#view-search .tv-keyboard-actions{margin-top:8px!important}#view-search .tv-keyboard-actions button{min-height:34px!important;font-size:12px!important}}
+
+
+/* Alphabetical 6x8 TV keyboard: transparent keys, white text only. */
+#view-search .tv-search-keyboard{
+ box-sizing:border-box!important;flex:0 0 420px!important;-webkit-flex:0 0 420px!important;
+ width:420px!important;max-width:420px!important;margin:0 22px 24px 0!important;
+ padding:0!important;border:0!important;border-radius:0!important;
+ background:transparent!important;box-shadow:none!important
+}
+#view-search .tv-keyboard-heading{margin:0 0 10px!important;color:#fff!important;font-size:18px!important}
+#view-search .tv-keyboard-keys{
+ display:flex!important;display:-webkit-flex!important;
+ flex-direction:column!important;-webkit-flex-direction:column!important;
+ width:100%!important;margin:0!important;padding:0!important
+}
+#view-search .tv-key-row{
+ display:flex!important;display:-webkit-flex!important;
+ flex-wrap:nowrap!important;-webkit-flex-wrap:nowrap!important;
+ align-items:center!important;width:100%!important;margin:0 0 4px!important;padding:0!important
+}
+#view-search .tv-key{
+ box-sizing:border-box!important;display:flex!important;display:-webkit-flex!important;
+ align-items:center!important;justify-content:center!important;
+ flex:1 1 0!important;-webkit-flex:1 1 0!important;
+ width:0!important;min-width:0!important;height:39px!important;min-height:39px!important;
+ margin:0!important;padding:0 1px!important;border:0!important;border-radius:0!important;
+ background:transparent!important;color:#fff!important;
+ font-size:19px!important;font-weight:500!important;line-height:1!important;
+ text-align:center!important;white-space:nowrap!important;box-shadow:none!important
+}
+#view-search .tv-key.tv-key-action{font-size:12px!important;font-weight:600!important}
+#view-search .tv-key.tv-key-empty{visibility:hidden!important;pointer-events:none!important}
+#view-search .tv-key:focus{
+ outline:0!important;border:0!important;border-radius:0!important;
+ background:transparent!important;color:#fff!important;
+ box-shadow:inset 0 -2px 0 #fff!important;transform:none!important
+}
+#view-search .tv-keyboard-actions{display:none!important}
+@media(max-width:1250px){
+ #view-search .tv-search-keyboard{flex:0 0 350px!important;-webkit-flex:0 0 350px!important;width:350px!important;max-width:350px!important;margin-right:18px!important}
+ #view-search .tv-key{height:36px!important;min-height:36px!important;font-size:16px!important}
+ #view-search .tv-key.tv-key-action{font-size:10px!important}
+}
+@media(max-height:820px){
+ #view-search .tv-keyboard-heading{font-size:16px!important;margin-bottom:7px!important}
+ #view-search .tv-key-row{margin-bottom:3px!important}
+ #view-search .tv-key{height:34px!important;min-height:34px!important;font-size:15px!important}
+ #view-search .tv-key.tv-key-action{font-size:10px!important}
+}
+
+
+/* Square 6-column keys: dimensions stay proportional at every breakpoint. */
+#view-search .tv-search-keyboard{
+ flex:0 0 330px!important;-webkit-flex:0 0 330px!important;
+ width:330px!important;max-width:330px!important
+}
+#view-search .tv-key{height:55px!important;min-height:55px!important}
+@media(max-width:1250px){
+ #view-search .tv-search-keyboard{flex:0 0 300px!important;-webkit-flex:0 0 300px!important;width:300px!important;max-width:300px!important}
+ #view-search .tv-key{height:50px!important;min-height:50px!important}
+}
+@media(max-height:820px){
+ #view-search .tv-search-keyboard{flex:0 0 264px!important;-webkit-flex:0 0 264px!important;width:264px!important;max-width:264px!important}
+ #view-search .tv-key{height:44px!important;min-height:44px!important}
+}
