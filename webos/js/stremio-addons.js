@@ -98,7 +98,7 @@
         name.className = "repo-name"; name.textContent = item.name || item.url;
         meta.className = "repo-meta"; meta.textContent = "v" + (item.version || "?") + " · " + item.url;
         remove.className = "repo-remove"; remove.textContent = "Eliminar";
-        remove.addEventListener("click", function () { var list = read(); list.splice(index, 1); save(list); render(); w.NotflixRemote.refresh(); });
+        remove.addEventListener("click", function () { var list = read(); list.splice(index, 1); save(list); render(); if (w.NotflixStremioCatalogs) w.NotflixStremioCatalogs.renderHome(false); w.NotflixRemote.refresh(); });
         row.appendChild(name); row.appendChild(meta); row.appendChild(remove); node.appendChild(row);
       }(items[i], i));
     }
