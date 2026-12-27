@@ -65,3 +65,8 @@ Notflix no preinstala complementos de terceros. Los manifiestos se añaden desde
 
 
 [release-webos] Publish Notflix webOS 0.28.0
+
+## 0.28.1
+- Igualar las carátulas de «Seguir viendo» a las del resto de la app, sin deformarlas ni recortarlas de forma distinta, y fijar la barra de progreso encima de la imagen.
+- Rediseñar el teclado con márgenes explícitos entre teclas, filas y panel de búsqueda; los iconos SVG quedan limitados a 20×20 px.
+- Sustituir `gap` flex por márgenes compatibles con Chromium 53 de webOS.
