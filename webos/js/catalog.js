@@ -192,6 +192,7 @@
       streamsButton.textContent = "Buscar fuentes del episodio";
     }
     streamsButton.addEventListener("click", function () {
+      var automaticRetry = streamsButton.getAttribute("data-auto-retry") !== "done";
       var resourceType = detailType === "tv" ? "tv" : "movie";
       if (detailType === "tv") { selectedSeason = Number(seasonSelect.value) || 1; selectedEpisode = Number(episodeSelect.value) || 1; }
       streamsButton.disabled = true;
@@ -213,7 +214,8 @@
         var watchMedia = { provider:"tmdb", type:detailType, id:String(item.id), tmdbId:String(item.id), imdbId:external.imdb_id, season:selectedSeason, episode:selectedEpisode, title:(item.title || item.name || "Sin título") + episodeLabelText, poster:item.poster_path ? "https://image.tmdb.org/t/p/w342" + item.poster_path : "" };
         w.NotflixStremio.getStreams(resourceType, external.imdb_id, selectedSeason, selectedEpisode, function (streamError, streams, warnings) {
           streamsOutput.innerHTML = "";
-          if (streamError) streamsOutput.textContent = streamError.message;
+          if (streamError && automaticRetry) { streamsButton.setAttribute("data-auto-retry", "done"); streamsOutput.textContent = "La primera consulta falló. Reintentando automáticamente…"; w.setTimeout(function () { streamsButton.click(); }, 1800); }
+          else if (streamError) streamsOutput.textContent = streamError.message;
           else if (!streams.length) streamsOutput.textContent = "Los complementos no han devuelto fuentes para este episodio.";
           else {
             var heading = d.createElement("p"); heading.className = "catalog-meta";
