@@ -295,3 +295,9 @@ button:focus{filter:brightness(1.16)}
 @media(max-width:900px){.catalog-detail-layout{display:block}.catalog-detail-layout>.catalog-detail{width:100%!important;margin-right:0!important}.catalog-related{width:100%;max-height:280px;border-left:0;border-top:1px solid rgba(255,255,255,.10);padding:16px 0 0;display:block}.related-poster{width:48%;display:inline-flex;vertical-align:top;margin-right:1%}}
 #view-search #catalog-results.catalog-detail-mode .catalog-detail-layout>.catalog-detail{width:auto!important;flex:1 1 auto!important;-webkit-flex:1 1 auto!important;min-width:0!important;max-width:none!important}
 #view-search #stremio-catalog-results .catalog-detail-layout>.catalog-detail{width:auto!important;flex:1 1 auto!important;-webkit-flex:1 1 auto!important;min-width:0!important;max-width:none!important}
+
+
+/* Detail layout safety: keep the selected title visible on webOS Chromium. */
+#view-search.resume-detail-active .catalog-detail-layout{display:block!important;width:100%!important;overflow:visible!important}
+#view-search.resume-detail-active .catalog-detail-layout>.catalog-detail{display:block!important;box-sizing:border-box!important;width:100%!important;min-width:0!important;max-width:none!important;min-height:370px!important;flex:none!important;-webkit-flex:none!important;margin:0 0 24px!important}
+#view-search.resume-detail-active .catalog-detail-layout>.catalog-related{display:block!important;box-sizing:border-box!important;width:100%!important;max-height:320px!important;overflow-y:auto!important;border-left:0!important;border-top:1px solid rgba(255,255,255,.10)!important;padding:18px 0 16px!important}
