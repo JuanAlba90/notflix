@@ -1,0 +1,3 @@
+Notflix webOS 0.35.1
+
+- Increase Home cover previews from five to seven items per catalog shelf, for both TMDB and Stremio catalogs.

@@ -191,7 +191,7 @@
       if (error) { rail.appendChild(node("p", "home-rail-status", error.message)); return; }
       var count = 0;
       (metas || []).forEach(function (meta) {
-        if (!meta || !meta.poster || count >= 5) return;
+        if (!meta || !meta.poster || count >= 7) return;
         rail.appendChild(posterButton(meta, entry, function () { if (w.NotflixApp) w.NotflixApp.showView("home", true); }));
         count++;
       });
