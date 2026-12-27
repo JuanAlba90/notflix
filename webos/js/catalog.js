@@ -6,6 +6,8 @@
   var lastResults = [];
   var searchSequence = 0;
   var lastFocusedIndex = 0;
+  var MAX_SEARCH_RESULTS = 30;
+  var MAX_SEARCH_ADDONS = 6;
   function byId(id) { return d.getElementById(id); }
   function clean(value) { return String(value || "").replace(/^\s+|\s+$/g, ""); }
   function status(message) { byId("catalog-status").textContent = message; }
@@ -294,8 +296,9 @@
     if (panel) panel.style.display = "none";
     if (list) list.style.display = "none";
     for (i = 0; i < entries.length; i++) {
-      if (entries[i].catalog && entries[i].catalog.type === catalogType) eligible.push(entries[i]);
+      if (entries[i].catalog && entries[i].catalog.type === catalogType && supportsSearch(entries[i])) eligible.push(entries[i]);
     }
+    eligible = eligible.slice(0, MAX_SEARCH_ADDONS);
     pending = eligible.length + (key ? 1 : 0);
     if (!pending) {
       status("No hay fuentes de búsqueda configuradas. Añade un complemento Stremio desde Ajustes o configura la API key de TMDB.");
@@ -312,8 +315,11 @@
         id = item._stremioEntry ? "s:" + item._stremioEntry.addon.id + ":" + item.id : "t:" + item.id;
         if (!seen[id]) { seen[id] = true; unique.push(item); }
       }
+      var totalUnique = unique.length;
+      if (totalUnique > MAX_SEARCH_RESULTS) unique = unique.slice(0, MAX_SEARCH_RESULTS);
       render(unique);
       if (errors.length) status(unique.length + " resultado(s). Algunos catálogos dieron error: " + errors.slice(0, 3).join(" · "));
+      else if (totalUnique > MAX_SEARCH_RESULTS) status("Mostrando los primeros " + MAX_SEARCH_RESULTS + " resultados. Afina la búsqueda para concretar.");
       else if (!unique.length) status("No hay coincidencias para «" + query + "». Prueba con el título original o revisa los catálogos instalados.");
     }
     eligible.forEach(function (entry) {
@@ -345,7 +351,7 @@
     byId("search-tv").className = type === "tv" ? "type-button selected" : "type-button";
     byId("browse-title").textContent = type === "movie" ? "Películas" : "Series";
     byId("search-input").placeholder = type === "movie" ? "Buscar películas…" : "Buscar series…";
-    status(type === "movie" ? "Busca películas por título o elige un catálogo." : "Busca series por título o elige un catálogo.");
+    status("Escribe un título para buscar " + (type === "movie" ? "películas" : "series") + ".");
   }
   function openResume(media) {
     var id = media && (media.tmdbId || media.id), mediaType = media && media.type === "tv" ? "tv" : "movie";
@@ -377,8 +383,8 @@
       if (!clean(byId("search-input").value)) {
         var section = byId("search-results-section"), panel = byId("stremio-catalog-panel"), list = byId("stremio-catalog-list");
         if (section) section.style.display = "none";
-        if (panel) panel.style.display = "block";
-        if (list) list.style.display = "block";
+        if (panel) panel.style.display = "none";
+        if (list) list.style.display = "none";
         byId("catalog-results").innerHTML = "";
         byId("stremio-catalog-results").innerHTML = "";
       }
