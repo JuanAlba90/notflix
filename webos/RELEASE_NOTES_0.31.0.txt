@@ -1,0 +1,8 @@
+Notflix webOS 0.31.0
+
+- Rebuilt the search layout around a full-width search field above the keyboard and catalog results.
+- Repositioned the QWERTY keyboard below the search field, with the keyboard on the left and results on the right, using Prime Video-inspired spacing and action shortcuts.
+- Removed the contradictory legacy keyboard sizing from the effective layout with a final Chromium 53-compatible layout override.
+- Unified Continue Watching poster dimensions, margins, image crop, and title treatment with the standard home catalog posters.
+- Kept the playback progress indicator as the only visual addition to Continue Watching cards.
+- Synchronized webOS app and native service versions.
