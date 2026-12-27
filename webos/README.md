@@ -35,7 +35,7 @@ Notflix no preinstala complementos de terceros. Los manifiestos se añaden desde
 ## 0.25.0
 
 - Back del mando LG cierra el reproductor y vuelve a la pantalla anterior.
-- Selección de temporada y episodio antes de buscar fuentes de series en complementos Stremio.
+- Selección de temporada y episodio antes de buscar fuentes en complementos Stremio.
 - La consulta de fuentes usa el identificador de episodio `IMDb:temporada:episodio`.
 
 
@@ -49,3 +49,8 @@ Notflix no preinstala complementos de terceros. Los manifiestos se añaden desde
 - Añade teclado de búsqueda alfabético y numérico adaptado al mando, con resultados en un panel independiente.
 - Mejora la gestión global de la tecla BACK.
 - Muestra todos los catálogos compatibles disponibles.
+
+## 0.27.1
+
+- Oculta el teclado alfabético al entrar en la ficha de una película o serie.
+- Mantiene el teclado disponible únicamente en la vista de búsqueda y restaura su estado al volver a ella.
