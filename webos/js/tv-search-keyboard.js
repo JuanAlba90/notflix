@@ -7,7 +7,7 @@ function notifyInput(input){
  input.dispatchEvent(event);
 }
 function removeLastWord(value){
- return value.replace(/\\S+\\s*$/,"");
+ return value.replace(/\S+\s*$/,"");
 }
 function init(){
  var root=byId("tv-keyboard-keys"),input=byId("search-input"),search=byId("search-button");
