@@ -162,3 +162,20 @@ footer{display:none!important}
  #view-home #home-continue-rail .resume-item{flex-basis:185px!important;-webkit-flex-basis:185px!important;width:185px!important;min-width:185px!important;height:278px!important}
  #view-home #home-continue-rail .resume-poster{width:185px!important;height:278px!important;min-width:185px!important;min-height:278px!important;max-width:185px!important}
 }
+
+
+/* 0.32.0 — la sinopsis fluye alrededor del póster y ocupa el ancho restante,
+   continuando a ancho completo bajo él. Compatible con Chromium 53. */
+#view-search .catalog-detail{overflow:visible!important}
+#view-search .catalog-detail .detail-poster{position:relative!important;float:right!important;left:auto!important;right:auto!important;top:auto!important;display:block!important;box-sizing:border-box!important;width:238px!important;height:345px!important;margin:4px 0 18px 30px!important;object-fit:cover!important}
+#view-search .catalog-detail .catalog-overview{display:block!important;box-sizing:border-box!important;width:auto!important;max-width:none!important;margin:16px 0 22px!important;padding:0!important;font-size:20px!important;line-height:1.62!important;color:#e8ebf2!important;white-space:normal!important}
+#view-search .catalog-detail .favorite-toggle{clear:both!important}
+#view-search .catalog-detail .catalog-stream-results{clear:both!important}
+#stremio-catalog-results .catalog-detail{overflow:visible!important}
+#stremio-catalog-results .catalog-detail .detail-poster{position:relative!important;float:right!important;left:auto!important;right:auto!important;top:auto!important;display:block!important;box-sizing:border-box!important;width:238px!important;height:345px!important;margin:4px 0 18px 30px!important;object-fit:cover!important}
+#stremio-catalog-results .catalog-detail .catalog-overview{display:block!important;box-sizing:border-box!important;width:auto!important;max-width:none!important;margin:16px 0 22px!important;padding:0!important;font-size:20px!important;line-height:1.62!important;color:#e8ebf2!important;white-space:normal!important}
+#stremio-catalog-results .catalog-detail .catalog-stream-results{clear:both!important}
+@media(max-width:1050px){
+ #view-search .catalog-detail .detail-poster,#stremio-catalog-results .catalog-detail .detail-poster{width:190px!important;height:285px!important;margin-left:20px!important}
+ #view-search .catalog-detail .catalog-overview,#stremio-catalog-results .catalog-detail .catalog-overview{font-size:19px!important}
+}

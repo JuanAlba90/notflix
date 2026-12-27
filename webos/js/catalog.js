@@ -132,7 +132,7 @@
       favoriteButton.onclick = function () { if (w.NotflixFavorites) w.NotflixFavorites.toggle(favoriteMedia); refreshFavoriteButton(); };
     }
     refreshFavoriteButton();
-    card.appendChild(title); card.appendChild(meta); card.appendChild(imdbRatingNode); card.appendChild(overview); card.appendChild(favoriteButton);
+    card.appendChild(title); card.appendChild(meta); card.appendChild(imdbRatingNode);
     if (item.poster_path) {
       var poster = d.createElement("img");
       poster.className = "detail-poster";
@@ -140,6 +140,7 @@
       poster.alt = "";
       card.appendChild(poster);
     }
+    card.appendChild(overview); card.appendChild(favoriteButton);
     var streamsButton = d.createElement("button");
     var streamsOutput = d.createElement("div");
     var seasonSelect = null, episodeSelect = null, selectedSeason = 1, selectedEpisode = 1;
