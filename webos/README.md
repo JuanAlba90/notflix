@@ -50,7 +50,11 @@ Notflix no preinstala complementos de terceros. Los manifiestos se añaden desde
 - Mejora la gestión global de la tecla BACK.
 - Muestra todos los catálogos compatibles disponibles.
 
-## 0.27.1
+## 0.28.0
+- Teclado de TV ampliado y espaciado para pantallas 4K, con iconos SVG de borrar y buscar.
+- El teclado se oculta en todas las fichas de películas y series.
+- Carátulas de «Seguir viendo» completas y barra de progreso visible.
+- Reintento automático de una consulta de fuentes Stremio si falla la primera petición.
+- Refuerzo de captura del botón BACK del mando LG.
 
-- Oculta el teclado alfabético al entrar en la ficha de una película o serie.
-- Mantiene el teclado disponible únicamente en la vista de búsqueda y restaura su estado al volver a ella.
+
