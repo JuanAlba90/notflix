@@ -6,3 +6,5 @@ Notflix webOS 0.29.0
 - Search opens with focus on the first keyboard key.
 - Kept the app and Luna service package versions synchronized.
 - CSS avoids flex gap and CSS Grid for compatibility with webOS 4.x Chromium 53.
+
+This build is published through the Homebrew Channel repository.
