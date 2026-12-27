@@ -1,0 +1,7 @@
+Notflix webOS 0.32.0
+
+- Detail synopsis now uses the full available content width, flowing alongside the poster and continuing below it.
+- Increased synopsis typography to 20px with a more comfortable 1.62 line height.
+- Reordered the TMDB detail DOM so the poster participates in the text flow instead of overlapping the synopsis.
+- Applied the same synopsis and poster flow treatment to Stremio catalog detail cards.
+- Synchronized webOS app and native service versions.
