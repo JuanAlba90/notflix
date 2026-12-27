@@ -37,7 +37,7 @@
     });
     return button;
   }
-  function renderCatalogList() {
+  function renderCatalogList(force) {
     var root = byId("stremio-catalog-list"), all = w.NotflixStremio.getCatalogs();
     var tabs = node("div", "catalog-type-tabs"), movies = node("button", selectedType === "movie" ? "type-button selected" : "type-button", "Películas");
     var series = node("button", selectedType === "series" ? "type-button selected" : "type-button", "Series");
@@ -45,10 +45,10 @@
     root.innerHTML = "";
     root.style.display = "block";
     byId("stremio-catalog-results").innerHTML = "";
-    movies.addEventListener("click", function () { if (selectedType !== "movie") { selectedType = "movie"; renderCatalogList(); } });
-    series.addEventListener("click", function () { if (selectedType !== "series") { selectedType = "series"; renderCatalogList(); } });
+    movies.addEventListener("click", function () { if (selectedType !== "movie") { selectedType = "movie"; renderCatalogList(false); } });
+    series.addEventListener("click", function () { if (selectedType !== "series") { selectedType = "series"; renderCatalogList(false); } });
     tabs.appendChild(movies); tabs.appendChild(series); root.appendChild(tabs);
-    for (i = 0; i < all.length; i += 1) {
+    for (i = 0; i < all.length; i++) {
       entry = all[i];
       if (entry.catalog && entry.catalog.type === selectedType) entries.push(entry);
     }
@@ -63,9 +63,7 @@
       var shelf = node("section", "catalog-shelf");
       var heading = node("h2", "catalog-shelf-title", translateCatalogName(catalogEntry.catalog.name || "Catálogo"));
       var rail = node("div", "catalog-rail");
-      shelf.appendChild(heading);
-      shelf.appendChild(rail);
-      root.appendChild(shelf);
+      shelf.appendChild(heading); shelf.appendChild(rail); root.appendChild(shelf);
       w.NotflixStremio.getCatalog(catalogEntry, {}, function (error, metas) {
         var count = 0;
         if (error) {
@@ -73,14 +71,14 @@
           return;
         }
         metas = metas || [];
-        for (var j = 0; j < metas.length && count < 24; j += 1) {
+        for (var j = 0; j < metas.length && count < 24; j++) {
           if (!metas[j] || !metas[j].poster) continue;
           rail.appendChild(posterButton(metas[j], catalogEntry));
-          count += 1;
+          count++;
         }
         if (!count) rail.appendChild(node("p", "muted", "Este catálogo no tiene carátulas disponibles."));
         if (w.NotflixRemote) w.NotflixRemote.refresh();
-      });
+      }, !!force);
     });
     status(entries.length + " catálogos disponibles. Se muestran todos.");
     w.NotflixRemote.refresh();
@@ -110,7 +108,7 @@
       if (w.NotflixRemote) w.NotflixRemote.refresh();
     });
   }
-  function renderHome() {
+  function renderHome(force) {
     var root = byId("home-addon-shelves"), all = w.NotflixStremio.getCatalogs();
     if (!root) return;
     root.innerHTML = "";
@@ -118,7 +116,7 @@
       root.appendChild(node("p", "home-rail-status", "No hay catálogos Stremio instalados. Añade un complemento desde Ajustes."));
       return;
     }
-    all.slice(0, 12).forEach(function (entry) {
+    all.forEach(function (entry) {
       var shelf = node("section", "catalog-shelf");
       var heading = node("h2", "catalog-shelf-title", translateCatalogName(entry.catalog.name || "Catálogo") + " · " + (entry.catalog.type === "series" ? "Series" : "Películas"));
       var rail = node("div", "catalog-rail");
@@ -128,11 +126,12 @@
         if (error) { rail.appendChild(node("p", "home-rail-status", error.message)); return; }
         (metas || []).forEach(function (meta) {
           if (!meta || !meta.poster || count >= 18) return;
-          rail.appendChild(posterButton(meta, entry, function () { if (w.NotflixApp) w.NotflixApp.showView("home", true); })); count += 1;
+          rail.appendChild(posterButton(meta, entry, function () { if (w.NotflixApp) w.NotflixApp.showView("home", true); }));
+          count++;
         });
         if (!count) rail.appendChild(node("p", "home-rail-status", "Este catálogo no tiene carteles disponibles."));
         if (w.NotflixRemote) w.NotflixRemote.refresh();
-      });
+      }, !!force);
     });
   }
   function resolveImdb(meta, done) {
@@ -326,7 +325,7 @@
   function openMeta(entry, meta, backCallback) { current = entry; currentExtra = {}; lastMetas = [meta]; byId("stremio-catalog-list").style.display = "none"; currentBack = backCallback || renderCatalogList; if (w.NotflixApp) w.NotflixApp.pushBack(currentBack); showMeta(meta); }
   function init() {
     renderCatalogList();
-    byId("stremio-catalog-refresh").addEventListener("click", renderCatalogList);
+    byId("stremio-catalog-refresh").addEventListener("click", function () { renderCatalogList(true); });
   }
   function openFavorite(media) {
     var entries = w.NotflixStremio && w.NotflixStremio.getCatalogs ? w.NotflixStremio.getCatalogs() : [];
@@ -341,5 +340,5 @@
     }
     status("El complemento de este favorito ya no está instalado.");
   }
-  w.NotflixStremioCatalogs = { init: init, refresh: renderCatalogList, renderHome: renderHome, openMeta: openMeta, openResume: openResume, openFavorite: openFavorite };
+  w.NotflixStremioCatalogs = { init: init, refresh: function () { renderCatalogList(true); }, renderHome: renderHome, openMeta: openMeta, openResume: openResume, openFavorite: openFavorite };
 }(window, document));
