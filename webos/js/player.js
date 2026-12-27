@@ -36,7 +36,7 @@
     if (!activeMedia || !restoreDone || resumeTarget !== null || !video || !w.NotflixWatchProgress || !isFinite(video.duration) || video.duration <= 0) return;
     var now = Date.now();
     var mediaKind = String(activeMedia.type || "movie").toLowerCase();
-    if (mediaKind !== "tv" && mediaKind !== "series" && video.currentTime / video.duration >= 0.95) {
+    if (mediaKind !== "tv" && mediaKind !== "series" && mediaKind !== "episode" && video.currentTime / video.duration >= 0.95) {
       lastProgressSave = now;
       w.NotflixWatchProgress.complete(activeMedia, video.currentTime, video.duration);
       return;
@@ -323,6 +323,7 @@
     video.addEventListener("play", updatePlayButton);
     video.addEventListener("pause", function () { saveWatchProgress(true); updatePlayButton(); if (video && !video.ended && torrentActive) showStats(); });
     video.addEventListener("ended", function () {
+      saveWatchProgress(true);
       clearTimers(); stopTorrent(); if (activeMedia && w.NotflixWatchProgress) w.NotflixWatchProgress.remove(activeMedia);
       activeMedia = null; resumeTarget = null; restoreDone = true; updatePlayButton(); status("Reproducción finalizada.");
     });
