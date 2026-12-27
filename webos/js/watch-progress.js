@@ -13,7 +13,7 @@
   }
   function mediaType(media) {
     var type = String(media && media.type || "movie").toLowerCase();
-    return type === "tv" || type === "series" ? "tv" : "movie";
+    return type === "tv" || type === "series" || type === "episode" || type === "show" ? "tv" : "movie";
   }
   function identity(media) {
     if (!media) return "";
