@@ -1,0 +1,6 @@
+Notflix webOS 0.33.0
+
+- Add an Update button to Home. It reloads TMDB shelves, refreshes the installed Stremio addon manifests, and then reloads Stremio catalog shelves with cache-busting requests.
+- Refreshing manifests synchronizes saved catalog definitions, so catalog changes saved in AIOMetadata can be picked up without manually removing and re-adding the addon.
+- Show all installed Stremio catalog shelves on Home instead of limiting the home screen to the first 12.
+- Keep the manual refresh control in Browse and make it reload catalog contents rather than reusing cached responses.
