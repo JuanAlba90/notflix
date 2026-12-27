@@ -20,11 +20,11 @@
         "iconUri": "https://raw.githubusercontent.com/JuanAlba90/notflix/main/webos/icon.png",
         "sourceUrl": "https://github.com/JuanAlba90/notflix",
         "rootRequired": false,
-        "ipkUrl": "https://github.com/JuanAlba90/notflix/releases/download/webos-140/com.juanalba.notflixwebos_0.36.2_all.ipk",
+        "ipkUrl": "https://github.com/JuanAlba90/notflix/releases/download/webos-142/com.juanalba.notflixwebos_0.36.2_all.ipk",
         "ipkHash": {
-          "sha256": "443f74b8213fff99639cc3379fbe4a92ea44e630c6618824a6db0896ebadc97b"
+          "sha256": "b0d1360f18b8b6657f7d8aa75347b2ee14d9b451b5afec5c35f399536b2d0555"
         },
-        "ipkSize": 1785818
+        "ipkSize": 1785932
       }
     }
   ]
