@@ -293,3 +293,5 @@ button:focus{filter:brightness(1.16)}
 @media(max-width:1150px){.catalog-related{flex-basis:260px;-webkit-flex-basis:260px;width:260px;padding-left:12px}.related-poster img{flex-basis:62px;-webkit-flex-basis:62px;width:62px;height:93px}.related-poster span{font-size:15px}}
 @media(max-height:850px){.catalog-related{max-height:calc(100vh - 145px)}}
 @media(max-width:900px){.catalog-detail-layout{display:block}.catalog-detail-layout>.catalog-detail{width:100%!important;margin-right:0!important}.catalog-related{width:100%;max-height:280px;border-left:0;border-top:1px solid rgba(255,255,255,.10);padding:16px 0 0;display:block}.related-poster{width:48%;display:inline-flex;vertical-align:top;margin-right:1%}}
+#view-search #catalog-results.catalog-detail-mode .catalog-detail-layout>.catalog-detail{width:auto!important;flex:1 1 auto!important;-webkit-flex:1 1 auto!important;min-width:0!important;max-width:none!important}
+#view-search #stremio-catalog-results .catalog-detail-layout>.catalog-detail{width:auto!important;flex:1 1 auto!important;-webkit-flex:1 1 auto!important;min-width:0!important;max-width:none!important}
