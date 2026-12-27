@@ -287,7 +287,7 @@
     var entries = w.NotflixStremio ? w.NotflixStremio.getCatalogs() : [];
     var eligible = [], results = [], errors = [], pending, i;
     var catalogType = type === "tv" ? "series" : "movie";
-    if (!query) { status("Escribe un título para buscar."); return; }
+    if (!query) { byId("catalog-results").innerHTML = ""; byId("stremio-catalog-results").innerHTML = ""; byId("search-results-section").style.display = "none"; byId("stremio-catalog-panel").style.display = "none"; status("Escribe un título para buscar."); return; }
     if (request && request.abort) request.abort();
     byId("catalog-results").innerHTML = "";
     byId("catalog-results").className = "catalog-poster-grid";
@@ -380,14 +380,16 @@
     });
     byId("search-button").addEventListener("click", search);
     byId("search-input").addEventListener("input", function () {
-      if (!clean(byId("search-input").value)) {
-        var section = byId("search-results-section"), panel = byId("stremio-catalog-panel"), list = byId("stremio-catalog-list");
-        if (section) section.style.display = "none";
-        if (panel) panel.style.display = "none";
-        if (list) list.style.display = "none";
-        byId("catalog-results").innerHTML = "";
-        byId("stremio-catalog-results").innerHTML = "";
-      }
+      searchSequence += 1;
+      if (request && request.abort) request.abort();
+      request = null;
+      var section = byId("search-results-section"), panel = byId("stremio-catalog-panel"), list = byId("stremio-catalog-list");
+      if (section) section.style.display = "none";
+      if (panel) panel.style.display = "none";
+      if (list) list.style.display = "none";
+      byId("catalog-results").innerHTML = "";
+      byId("stremio-catalog-results").innerHTML = "";
+      status(clean(byId("search-input").value) ? "Pulsa Buscar para ver los resultados." : "Escribe un título para buscar.");
     });
     byId("search-input").addEventListener("keydown", function (event) {
       if ((event.keyCode || event.which) === 13) { search(); event.preventDefault(); }
