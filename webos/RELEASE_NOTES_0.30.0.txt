@@ -1,0 +1,9 @@
+Notflix webOS 0.30.0
+
+- Reworked the TV search keyboard to three staggered QWERTY rows.
+- Letter keys now have uniform typography without individual key boxes.
+- Widened the keyboard panel for easier remote navigation.
+- Moved Buscar into the left navigation directly below Inicio, matching the other menu items.
+- Removed the bottom community-project footer.
+- Increased synopsis text and selected interface typography modestly.
+- Kept webOS app and native service versions synchronized.
