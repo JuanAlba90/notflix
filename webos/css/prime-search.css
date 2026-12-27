@@ -179,3 +179,79 @@ footer{display:none!important}
  #view-search .catalog-detail .detail-poster,#stremio-catalog-results .catalog-detail .detail-poster{width:190px!important;height:285px!important;margin-left:20px!important}
  #view-search .catalog-detail .catalog-overview,#stremio-catalog-results .catalog-detail .catalog-overview{font-size:19px!important}
 }
+
+
+/* 0.34.0 — compact Prime-style keyboard, green visual identity and catalog browsing. */
+#view-search .tv-search-keyboard{
+  flex:0 0 360px!important;-webkit-flex:0 0 360px!important;
+  width:360px!important;max-width:360px!important;
+  margin:0 28px 24px 0!important;padding:18px 16px!important;
+  border:1px solid rgba(104,177,125,.24)!important;
+  border-radius:12px!important;
+  background:linear-gradient(160deg,#17291e,#101d16)!important;
+  box-shadow:0 12px 28px rgba(0,0,0,.28)!important
+}
+#view-search .tv-keyboard-heading{color:#eaf5ec!important;font-size:20px!important;margin-bottom:12px!important}
+#view-search .tv-key-row{margin-bottom:5px!important;padding:0!important}
+#view-search .tv-key-row-1{padding:0!important}
+#view-search .tv-key-row-2{padding:0 4%!important}
+#view-search .tv-key-row-3{padding:0 14%!important}
+#view-search .tv-key{height:39px!important;min-height:39px!important;line-height:39px!important;font-size:17px!important;color:#e9f2ea!important}
+#view-search .tv-key-row-0 .tv-key{font-size:15px!important;color:#a9d8b2!important}
+#view-search .tv-key:focus{color:#fff!important;box-shadow:inset 0 -3px 0 #65c982!important}
+#view-search .tv-keyboard-actions{margin-top:11px!important}
+#view-search .tv-keyboard-actions button{min-height:40px!important;margin-right:5px!important;padding:6px!important;border-color:rgba(112,183,130,.22)!important;background:#243d2b!important;color:#eaf5ec!important;font-size:13px!important}
+#view-search .tv-keyboard-actions button[data-key-action="space"]{background:#315c3b!important;border-color:#477f54!important}
+#view-search .tv-keyboard-actions button[data-key-action="backspace"]{background:#59402d!important;border-color:#826044!important}
+#view-search .tv-keyboard-actions button[data-key-action="submit"]{background:#39834e!important;border-color:#39834e!important}
+#view-search .search-workspace{align-items:flex-start!important}
+#view-search .search-main{min-width:0!important}
+#view-search .catalog-page-header{display:flex!important;display:-webkit-flex!important;align-items:center!important;margin:0 0 20px!important;padding:0 0 14px!important;border-bottom:1px solid rgba(115,170,125,.2)!important}
+#view-search .catalog-page-header .catalog-page-title{margin:0 0 0 22px!important;font-size:30px!important;color:#edf6ee!important}
+#view-search .catalog-page-grid{display:flex!important;display:-webkit-flex!important;flex-wrap:wrap!important;-webkit-flex-wrap:wrap!important;align-items:flex-start!important;gap:22px!important}
+#view-search .catalog-page-grid .catalog-poster{flex:0 0 170px!important;-webkit-flex:0 0 170px!important;width:170px!important;margin:0 8px 18px 0!important}
+#view-search .catalog-load-more{display:block!important;min-width:210px!important;margin:24px auto!important;background:#39834e!important;border:1px solid #4d9d62!important;color:#fff!important}
+#view-home .catalog-home-heading{display:flex!important;display:-webkit-flex!important;align-items:center!important;justify-content:space-between!important;margin:0 0 12px!important}
+#view-home .catalog-home-heading .catalog-shelf-title{margin:0!important}
+#view-home .catalog-open-button{min-height:38px!important;padding:7px 16px!important;border:1px solid rgba(105,185,124,.35)!important;border-radius:7px!important;background:#1b3523!important;color:#bce8c4!important;font-size:14px!important;font-weight:700!important}
+#view-home .catalog-open-button:focus{background:#347a45!important;color:#fff!important}
+.home-poster,.catalog-poster,#home-continue-rail .resume-poster{border:2px solid transparent!important;box-sizing:border-box!important}
+.home-poster:focus,.catalog-poster:focus,#home-continue-rail .resume-poster:focus{
+  outline:0!important;border:3px solid #68d486!important;
+  box-shadow:0 0 0 2px rgba(104,212,134,.35),0 10px 24px rgba(0,0,0,.55)!important;
+  transform:scale(1.035)!important
+}
+/* Green charcoal palette replaces the former blue accent throughout the app. */
+html,body{background:#0b130e!important;color:#edf4ee!important}
+#app{background:linear-gradient(115deg,#0b130e 0%,#101b13 55%,#0b130e 100%)!important}
+.topbar{background:rgba(8,17,11,.98)!important;border-right-color:rgba(117,166,124,.18)!important}
+.brand{color:#69c982!important}
+.nav-item{color:#a7b9aa!important}
+.nav-item.focused,.nav-item:focus{border-left-color:#62c77d!important;background:linear-gradient(90deg,rgba(71,151,87,.24),rgba(71,151,87,.04))!important}
+button:focus,input:focus,select:focus,textarea:focus{outline-color:#69ce83!important;box-shadow:0 0 0 4px rgba(105,206,131,.2)!important}
+#view-search .browse-header .eyebrow,#view-search .browse-header .eyebrow{color:#82d397!important}
+#view-search .browse-header h1,#view-home .home-section-heading h2,#view-favorites h1,#view-settings h1{color:#edf6ee!important}
+#stremio-catalog-refresh,#view-search .search-main .search-bar{background:#17251a!important;border-color:rgba(110,174,120,.25)!important;color:#e8f4e9!important}
+#view-search>.search-bar-top{background:#17251a!important;border-color:rgba(110,174,120,.25)!important}
+#view-search>.search-bar-top #search-input,#view-search #search-input{background:#0d180f!important;color:#f3f8f3!important}
+#view-search #search-button,#view-search #search-button:focus{background:#3a8b50!important;color:#fff!important}
+#view-search .catalog-type-tabs .type-button{background:#1b2b1f!important;border-color:rgba(114,178,124,.22)!important;color:#c2d5c5!important}
+#view-search .catalog-type-tabs .type-button.selected{border-color:#65bd79!important;background:#326e40!important;color:#fff!important}
+#catalog-status{color:#a9bdaa!important}
+#view-search .catalog-shelf-title{color:#edf6ee!important}
+#view-search .catalog-detail{border-color:rgba(113,177,123,.25)!important;background:linear-gradient(115deg,#19291d,#101b14)!important}
+#view-home .home-section-heading .text-action{color:#8bd59a!important}
+#view-settings .settings-card{border-color:rgba(113,177,123,.2)!important;background:#152319!important}
+#view-settings .settings-card h2{color:#eaf5eb!important}
+#view-settings .settings-card input{background:#0c170f!important;color:#fff!important}
+#view-settings .primary-button{background:#39834e!important;border-color:#4b9d61!important}
+#view-search .catalog-poster:focus{box-shadow:0 0 0 3px #68d486,0 12px 26px rgba(0,0,0,.55)!important}
+@media(max-width:1250px){
+ #view-search .tv-search-keyboard{flex:0 0 330px!important;-webkit-flex:0 0 330px!important;width:330px!important;max-width:330px!important;margin-right:20px!important;padding:14px!important}
+ #view-search .tv-key{height:36px!important;min-height:36px!important;line-height:36px!important;font-size:15px!important}
+}
+@media(max-height:820px){
+ #view-search .tv-search-keyboard{padding:12px!important}
+ #view-search .tv-key{height:32px!important;min-height:32px!important;line-height:32px!important;font-size:14px!important}
+ #view-search .tv-keyboard-actions button{min-height:34px!important}
+}
