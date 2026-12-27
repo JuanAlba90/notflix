@@ -62,3 +62,6 @@ Notflix no preinstala complementos de terceros. Los manifiestos se añaden desde
 
 ## Release trigger
 [release-webos] Publish Notflix webOS 0.28.0
+
+
+[release-webos] Publish Notflix webOS 0.28.0
