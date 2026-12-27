@@ -1,0 +1,8 @@
+Notflix webOS 0.29.0
+
+- Prime Video-inspired search screen with a persistent left navigation rail.
+- Navy and turquoise visual theme for search, keyboard, and catalog controls.
+- On-screen QWERTY keyboard designed for LG TV remote navigation.
+- Search opens with focus on the first keyboard key.
+- Kept the app and Luna service package versions synchronized.
+- CSS avoids flex gap and CSS Grid for compatibility with webOS 4.x Chromium 53.
