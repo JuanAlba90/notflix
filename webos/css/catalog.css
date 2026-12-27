@@ -206,3 +206,7 @@ button:focus{filter:brightness(1.16)}
 #view-search #search-input{cursor:default;}
 #view-search .catalog-shelf{margin-bottom:26px!important;}
 @media(max-width:1050px){#view-search .search-workspace{gap:14px}#view-search .tv-search-keyboard{flex-basis:285px;width:285px;padding:12px}.tv-key{height:39px;font-size:15px}}
+
+/* 0.27.1 — el teclado solo aparece al navegar por búsqueda, nunca en la ficha. */
+#view-search.resume-detail-active #tv-search-keyboard{display:none!important;}
+#view-search.resume-detail-active .search-workspace{display:block!important;}
