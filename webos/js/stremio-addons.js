@@ -98,7 +98,7 @@
         name.className = "repo-name"; name.textContent = item.name || item.url;
         meta.className = "repo-meta"; meta.textContent = "v" + (item.version || "?") + " · " + item.url;
         remove.className = "repo-remove"; remove.textContent = "Eliminar";
-        remove.addEventListener("click", function () { var list = read(); list.splice(index, 1); save(list); render(); w.NotflixRemote.refresh(); });
+        remove.addEventListener("click", function () { var list = read(); list.splice(index, 1); save(list); render(); if (w.NotflixStremioCatalogs) w.NotflixStremioCatalogs.renderHome(false); w.NotflixRemote.refresh(); });
         row.appendChild(name); row.appendChild(meta); row.appendChild(remove); node.appendChild(row);
       }(items[i], i));
     }
@@ -126,6 +126,7 @@
       if (typeof rawOverride !== "string") { input.value = ""; }
       render();
       status.textContent = "Instalado: " + manifest.name + ".";
+      if (w.NotflixStremioCatalogs) w.NotflixStremioCatalogs.renderHome(false);
     });
   }
   function encodePath(value) {
@@ -195,8 +196,10 @@
     }
     return url + (pairs.length ? "/" + pairs.join("&") + ".json" : ".json");
   }
-  function getCatalog(entry, extra, done) {
-    request(catalogUrl(entry.addon, entry.catalog, extra), function (error, payload) {
+  function getCatalog(entry, extra, done, force) {
+    var url = catalogUrl(entry.addon, entry.catalog, extra);
+    if (force) url += (url.indexOf("?") >= 0 ? "&" : "?") + "_notflix_refresh=" + String(new Date().getTime());
+    request(url, function (error, payload) {
       if (error) { done(error); return; }
       var metas = payload && payload.metas;
       if (Object.prototype.toString.call(metas) !== "[object Array]") {
@@ -206,5 +209,39 @@
       done(null, metas);
     });
   }
-  w.NotflixStremio = { init: init, render: render, getStreams: getStreams, getCatalogs: getCatalogs, getCatalog: getCatalog };
+  function refreshManifests(done) {
+    var addons = read(), pending = addons.length, refreshed = 0, failed = 0;
+    if (!pending) { if (done) done(null, 0, 0); return; }
+    addons.forEach(function (addon) {
+      var url = addon.url + (addon.url.indexOf("?") >= 0 ? "&" : "?") + "_notflix_refresh=" + String(new Date().getTime());
+      request(url, function (error, manifest) {
+        var valid = manifest && manifest.id && manifest.name && manifest.version &&
+          (resourceEntry({ resources: manifest.resources || [] }, "catalog") || resourceEntry({ resources: manifest.resources || [] }, "stream")) &&
+          manifestSupportsMedia(manifest);
+        if (error || !valid) {
+          failed += 1;
+        } else {
+          var list = read(), i;
+          for (i = 0; i < list.length; i++) {
+            if (list[i].url === addon.url) {
+              list[i] = {
+                url: addon.url, id: manifest.id, name: manifest.name, version: manifest.version,
+                types: manifest.types || [], idPrefixes: manifest.idPrefixes || [],
+                resources: manifest.resources || [], catalogs: manifest.catalogs || []
+              };
+              refreshed += 1;
+              break;
+            }
+          }
+          save(list);
+        }
+        pending -= 1;
+        if (!pending) {
+          render();
+          if (done) done(failed ? new Error("Uno o más manifiestos no respondieron.") : null, refreshed, failed);
+        }
+      });
+    });
+  }
+  w.NotflixStremio = { init: init, render: render, getStreams: getStreams, getCatalogs: getCatalogs, getCatalog: getCatalog, refreshManifests: refreshManifests };
 }(window, document));
