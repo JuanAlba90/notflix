@@ -126,6 +126,7 @@
       if (typeof rawOverride !== "string") { input.value = ""; }
       render();
       status.textContent = "Instalado: " + manifest.name + ".";
+      if (w.NotflixStremioCatalogs) w.NotflixStremioCatalogs.renderHome(false);
     });
   }
   function encodePath(value) {
