@@ -1,0 +1,6 @@
+Notflix webOS 0.35.2
+
+- Reworked the TV search keyboard as a compact, uniform QWERTY layout inspired by Prime Video.
+- Removed colored action buttons and the inconsistent alphabetic/numeric rows.
+- Added a persistent Vistas list for movies that reach at least 95% playback.
+- Automatically removes completed movies from Seguir viendo and migrates existing progress records over the threshold.
