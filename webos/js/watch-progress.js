@@ -61,8 +61,14 @@
     catch (e) { return false; }
   }
   function complete(media, currentTime, duration) {
-    var key = identity(media), items = read(), watched = readWatched(), i, record;
-    if (!key || !media || mediaType(media) !== "movie" || !(duration > 0) || currentTime / duration < 0.95) return false;
+    var key = identity(media), items = read(), watched = readWatched(), i, record, alreadyWatched = false, removedProgress = false;
+    if (!key || !media || mediaType(media) !== "movie" || !(currentTime > 0) || !(duration > 0) || currentTime / duration < 0.95) return false;
+    for (i = 0; i < watched.length; i++) if (watched[i].key === key || matches(watched[i], media)) { alreadyWatched = true; break; }
+    if (alreadyWatched) {
+      for (i = items.length - 1; i >= 0; i--) if (items[i].key === key || matches(items[i], media)) { items.splice(i, 1); removedProgress = true; }
+      if (removedProgress) { write(items); renderHome(); }
+      return true;
+    }
     record = { key:key, media:media, currentTime:Math.floor(currentTime), duration:Math.floor(duration), watchedAt:Date.now() };
     for (i = watched.length - 1; i >= 0; i--) if (watched[i].key === key || matches(watched[i], media)) watched.splice(i, 1);
     watched.unshift(record);
