@@ -104,3 +104,61 @@ footer{display:none!important}
  #view-search .tv-keyboard-actions{margin-top:8px!important}
  #view-search .tv-keyboard-actions button{min-height:38px!important;margin-bottom:4px!important;font-size:13px!important}
 }
+
+
+/* 0.31.0 — buscador reorganizado como Prime Video: campo superior a todo el ancho,
+   teclado QWERTY debajo a la izquierda y resultados a su derecha. */
+#view-search>.search-bar-top{box-sizing:border-box!important;display:flex!important;display:-webkit-flex!important;align-items:center!important;width:100%!important;max-width:none!important;margin:0 0 24px!important;padding:9px!important;border:1px solid rgba(99,177,207,.2)!important;border-radius:12px!important;background:#0d2639!important;box-shadow:0 8px 22px rgba(0,0,0,.2)!important}
+#view-search>.search-bar-top #search-input{box-sizing:border-box!important;flex:1 1 auto!important;-webkit-flex:1 1 auto!important;width:auto!important;min-width:0!important;min-height:58px!important;margin:0 10px 0 0!important;padding:10px 18px!important;border:0!important;border-radius:8px!important;background:#071b2b!important;color:#f3fbff!important;font-size:23px!important}
+#view-search>.search-bar-top #search-button{box-sizing:border-box!important;flex:0 0 142px!important;-webkit-flex:0 0 142px!important;width:142px!important;min-width:142px!important;min-height:58px!important;margin:0!important;border-radius:8px!important}
+#view-search .search-workspace{display:flex!important;display:-webkit-flex!important;align-items:flex-start!important;width:100%!important;gap:0!important}
+#view-search .tv-search-keyboard{box-sizing:border-box!important;display:block!important;position:relative!important;top:auto!important;flex:0 0 610px!important;-webkit-flex:0 0 610px!important;width:610px!important;max-width:610px!important;margin:0 34px 24px 0!important;padding:22px 24px!important;border:1px solid rgba(76,166,200,.22)!important;border-radius:14px!important;background:linear-gradient(160deg,#102b40,#0b2032)!important;box-shadow:0 14px 32px rgba(0,0,0,.24)!important}
+#view-search .tv-keyboard-heading{font-size:22px!important;margin:0 0 17px!important}
+#view-search .tv-keyboard-keys{display:flex!important;display:-webkit-flex!important;flex-direction:column!important;-webkit-flex-direction:column!important;width:100%!important;margin:0!important;padding:0!important}
+#view-search .tv-key-row{display:flex!important;display:-webkit-flex!important;align-items:center!important;justify-content:center!important;flex-wrap:nowrap!important;-webkit-flex-wrap:nowrap!important;width:100%!important;margin:0 0 7px!important;padding:0!important}
+#view-search .tv-key-row-0{padding:0!important}
+#view-search .tv-key-row-1{padding:0 5%!important}
+#view-search .tv-key-row-2{padding:0 17%!important}
+#view-search .tv-key{box-sizing:border-box!important;display:block!important;flex:1 1 0!important;-webkit-flex:1 1 0!important;width:auto!important;min-width:0!important;height:58px!important;min-height:58px!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;color:#edf8fc!important;font-size:25px!important;font-weight:600!important;line-height:58px!important;text-align:center!important;box-shadow:none!important}
+#view-search .tv-key:focus{border:0!important;border-radius:0!important;background:transparent!important;color:#31c5e8!important;outline:0!important;box-shadow:inset 0 -3px 0 #31c5e8!important;transform:none!important}
+#view-search .tv-keyboard-actions{display:flex!important;display:-webkit-flex!important;flex-wrap:nowrap!important;-webkit-flex-wrap:nowrap!important;align-items:center!important;margin:16px 0 0!important;padding:0!important}
+#view-search .tv-keyboard-actions button{box-sizing:border-box!important;display:flex!important;display:-webkit-flex!important;align-items:center!important;justify-content:center!important;flex:1 1 0!important;-webkit-flex:1 1 0!important;min-width:0!important;min-height:48px!important;margin:0 8px 0 0!important;padding:8px 10px!important;border:1px solid rgba(104,185,211,.2)!important;border-radius:7px!important;background:rgba(22,61,83,.68)!important;color:#e5f7fc!important;font-size:15px!important;font-weight:700!important}
+#view-search .tv-keyboard-actions button:last-child{margin-right:0!important}
+#view-search .tv-keyboard-actions button[data-key-action="space"]{background:#087fa5!important;border-color:#087fa5!important}
+#view-search .tv-keyboard-actions button[data-key-action="backspace"]{background:#9b3044!important;border-color:#9b3044!important}
+#view-search .search-main{box-sizing:border-box!important;display:block!important;flex:1 1 auto!important;-webkit-flex:1 1 auto!important;min-width:0!important;margin:0!important;padding:0!important}
+#view-search .search-main .catalog-type-tabs{margin:0 0 14px!important}
+#view-search .search-main #catalog-status{margin:8px 0 16px!important}
+@media(max-width:1500px){
+ #view-search .tv-search-keyboard{flex-basis:500px!important;-webkit-flex-basis:500px!important;width:500px!important;max-width:500px!important;margin-right:24px!important;padding:18px!important}
+ #view-search .tv-key{height:52px!important;min-height:52px!important;line-height:52px!important;font-size:22px!important}
+}
+@media(max-width:1250px){
+ #view-search .tv-search-keyboard{flex-basis:430px!important;-webkit-flex-basis:430px!important;width:430px!important;max-width:430px!important;margin-right:18px!important;padding:14px!important}
+ #view-search .tv-key{height:46px!important;min-height:46px!important;line-height:46px!important;font-size:19px!important}
+ #view-search .tv-keyboard-actions button{font-size:13px!important;padding:6px 4px!important}
+ #view-search>.search-bar-top #search-input{font-size:19px!important;min-height:50px!important}
+ #view-search>.search-bar-top #search-button{min-height:50px!important;flex-basis:112px!important;-webkit-flex-basis:112px!important;width:112px!important;min-width:112px!important}
+}
+@media(max-height:820px){
+ #view-search .tv-search-keyboard{padding:12px 18px!important}
+ #view-search .tv-keyboard-heading{font-size:19px!important;margin-bottom:9px!important}
+ #view-search .tv-key-row{margin-bottom:3px!important}
+ #view-search .tv-key{height:40px!important;min-height:40px!important;line-height:40px!important;font-size:18px!important}
+ #view-search .tv-keyboard-actions{margin-top:7px!important}
+ #view-search .tv-keyboard-actions button{min-height:35px!important;font-size:12px!important}
+ #view-search>.search-bar-top{margin-bottom:16px!important}
+}
+/* Seguir viendo comparte exactamente el tamaño, el margen y el estilo base de home-poster. */
+#view-home #home-continue-rail{display:flex!important;display:-webkit-flex!important;flex-wrap:nowrap!important;-webkit-flex-wrap:nowrap!important;align-items:flex-start!important;overflow-x:auto!important;overflow-y:hidden!important;white-space:nowrap!important;padding:10px 8px 22px!important}
+#view-home #home-continue-rail .resume-item{box-sizing:border-box!important;display:block!important;position:relative!important;flex:0 0 210px!important;-webkit-flex:0 0 210px!important;width:210px!important;min-width:210px!important;height:315px!important;margin:0 24px 0 0!important;padding:0!important;overflow:visible!important}
+#view-home #home-continue-rail .resume-poster{box-sizing:border-box!important;display:block!important;position:relative!important;width:210px!important;height:315px!important;min-width:210px!important;min-height:315px!important;max-width:210px!important;margin:0!important;padding:0!important;overflow:hidden!important;border:0!important;border-radius:13px!important;background:rgba(255,255,255,.07)!important;text-align:left!important}
+#view-home #home-continue-rail .resume-poster img{display:block!important;position:absolute!important;left:0!important;top:0!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;margin:0!important;padding:0!important;object-fit:cover!important;object-position:center center!important;border:0!important;border-radius:13px!important}
+#view-home #home-continue-rail .resume-poster .resume-title{box-sizing:border-box!important;display:block!important;position:absolute!important;z-index:2!important;left:0!important;right:0!important;bottom:0!important;width:100%!important;max-height:none!important;margin:0!important;padding:42px 13px 28px!important;overflow:hidden!important;color:#fff!important;font-size:18px!important;line-height:1.25!important;font-weight:800!important;white-space:normal!important;text-align:left!important;text-shadow:0 2px 5px #000!important;background:linear-gradient(0deg,rgba(5,7,12,.94),rgba(5,7,12,.62) 42%,transparent)!important}
+#view-home #home-continue-rail .resume-poster .resume-progress{box-sizing:border-box!important;display:block!important;position:absolute!important;z-index:4!important;left:0!important;right:0!important;bottom:0!important;width:100%!important;height:5px!important;margin:0!important;padding:0!important;overflow:hidden!important;background:rgba(255,255,255,.45)!important;border-radius:0 0 13px 13px!important}
+#view-home #home-continue-rail .resume-poster .resume-progress-fill{display:block!important;position:absolute!important;left:0!important;top:0!important;height:5px!important;min-height:5px!important;margin:0!important;padding:0!important;background:#e50914!important}
+#view-home #home-continue-rail .resume-poster:focus{transform:none!important;outline:2px solid #fff!important;outline-offset:3px!important;box-shadow:0 0 0 2px #e50914!important}
+@media(max-height:800px){
+ #view-home #home-continue-rail .resume-item{flex-basis:185px!important;-webkit-flex-basis:185px!important;width:185px!important;min-width:185px!important;height:278px!important}
+ #view-home #home-continue-rail .resume-poster{width:185px!important;height:278px!important;min-width:185px!important;min-height:278px!important;max-width:185px!important}
+}
