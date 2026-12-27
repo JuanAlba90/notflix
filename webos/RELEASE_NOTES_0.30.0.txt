@@ -1,5 +1,7 @@
 Notflix webOS 0.30.0
 
+Published build for Homebrew Channel.
+
 - Reworked the TV search keyboard to three staggered QWERTY rows.
 - Letter keys now have uniform typography without individual key boxes.
 - Widened the keyboard panel for easier remote navigation.
