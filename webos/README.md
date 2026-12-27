@@ -58,3 +58,7 @@ Notflix no preinstala complementos de terceros. Los manifiestos se añaden desde
 - Refuerzo de captura del botón BACK del mando LG.
 
 
+
+
+## Release trigger
+[release-webos] Publish Notflix webOS 0.28.0
