@@ -268,6 +268,7 @@
   function showMeta(meta) {
     var root = byId("stremio-catalog-results"), layout = node("div", "catalog-detail-layout"), related = node("aside", "catalog-related"), card = node("div", "catalog-detail");
     related.appendChild(node("h3", "", "Relacionadas"));
+    var searchView = byId("view-search"); if (searchView) { searchView.classList.add("resume-detail-active"); searchView.classList.remove("catalog-browse-active"); }
     byId("stremio-catalog-list").style.display = "none";
     root.innerHTML = "";
     card.appendChild(node("h2", "", meta.name || "Sin título"));
@@ -436,6 +437,7 @@
   function resetSearch() {
     var panel = byId("stremio-catalog-panel"), list = byId("stremio-catalog-list"), results = byId("stremio-catalog-results"), section = byId("search-results-section"), input = byId("search-input");
     if (panel) panel.style.display = "none";
+    var searchView = byId("view-search"); if (searchView) { searchView.classList.remove("resume-detail-active"); searchView.classList.remove("catalog-browse-active"); }
     if (list) { list.innerHTML = ""; list.style.display = "none"; }
     if (results) results.innerHTML = "";
     if (section) section.style.display = "none";
