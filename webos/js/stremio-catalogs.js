@@ -437,6 +437,14 @@
     if (w.NotflixApp) w.NotflixApp.showView("home");
     status("El complemento que proporcionó este título ya no está instalado. Vuelve a instalarlo para continuar.");
   }
+  function openBrowse(type) {
+    selectedType = type === "tv" || type === "series" ? "series" : "movie";
+    var panel = byId("stremio-catalog-panel"), section = byId("search-results-section"), view = byId("view-search");
+    if (panel) panel.style.display = "block";
+    if (section) section.style.display = "none";
+    if (view) { view.classList.add("catalog-browse-active"); view.classList.remove("resume-detail-active"); }
+    renderCatalogList(false);
+  }
   function openMeta(entry, meta, backCallback) { current = entry; currentExtra = {}; lastMetas = [meta]; byId("stremio-catalog-list").style.display = "none"; currentBack = backCallback || resetSearch; if (w.NotflixApp) w.NotflixApp.pushBack(currentBack); showMeta(meta); }
   function resetSearch() {
     var panel = byId("stremio-catalog-panel"), list = byId("stremio-catalog-list"), results = byId("stremio-catalog-results"), section = byId("search-results-section"), input = byId("search-input");
@@ -463,5 +471,5 @@
     }
     status("El complemento de este favorito ya no está instalado.");
   }
-  w.NotflixStremioCatalogs = { init: init, refresh: resetSearch, renderHome: renderHome, openCatalog: openCatalog, openMeta: openMeta, openResume: openResume, openFavorite: openFavorite };
+  w.NotflixStremioCatalogs = { init: init, refresh: resetSearch, renderHome: renderHome, openCatalog: openCatalog, openBrowse: openBrowse, openMeta: openMeta, openResume: openResume, openFavorite: openFavorite };
 }(window, document));
