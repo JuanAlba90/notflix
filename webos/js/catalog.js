@@ -105,10 +105,10 @@
     root.innerHTML = "";
     root.appendChild(d.createElement("p")).textContent = "Buscando títulos relacionados…";
     if (!key) { root.innerHTML = ""; root.appendChild(d.createElement("p")).textContent = "Configura TMDB para ver recomendaciones."; return; }
-    function finish(results) {
+    function finish(results, priority) {
       var i, candidate, seen = {}, unique = [];
       if (results && results.length) for (i = 0; i < results.length; i++) { candidate = results[i]; if (!candidate || !candidate.id || !candidate.poster_path || String(candidate.id) === String(item.id)) continue; if (!seen[candidate.id]) { seen[candidate.id] = true; unique.push(candidate); } }
-      collected = collected.concat(unique); pending--; if (pending > 0 || finished) return; finished = true;
+      collected = priority ? unique.concat(collected) : collected.concat(unique); pending--; if (pending > 0 || finished) return; finished = true;
       var finalItems = [], ids = {};
       for (i = 0; i < collected.length && finalItems.length < 8; i++) { candidate = collected[i]; if (!ids[candidate.id]) { ids[candidate.id] = true; finalItems.push(candidate); } }
       root.innerHTML = "";
@@ -124,7 +124,7 @@
       if (w.NotflixRemote) w.NotflixRemote.refresh();
     }
     function requestList(path) { requestJson("https://api.themoviedb.org/3/" + detailType + "/" + item.id + "/" + path + "?api_key=" + encodeURIComponent(key) + "&language=es-ES&page=1", function (error, data) { finish(!error && data && data.results ? data.results : []); }); }
-    if (detailType === "movie" && item.belongs_to_collection && item.belongs_to_collection.id) { requestJson("https://api.themoviedb.org/3/collection/" + item.belongs_to_collection.id + "?api_key=" + encodeURIComponent(key) + "&language=es-ES", function (error, data) { finish(!error && data && data.parts ? data.parts : []); }); }
+    if (detailType === "movie" && item.belongs_to_collection && item.belongs_to_collection.id) { requestJson("https://api.themoviedb.org/3/collection/" + item.belongs_to_collection.id + "?api_key=" + encodeURIComponent(key) + "&language=es-ES", function (error, data) { finish(!error && data && data.parts ? data.parts : [], true); }); }
     requestList("recommendations"); requestList("similar");
   }
   function loadRelatedByImdb(imdb, mediaType, root) {
@@ -420,6 +420,7 @@
     request = requestJson("https://api.themoviedb.org/3/" + endpoint + "?api_key=" + encodeURIComponent(key) + "&language=es-ES&page=1", function (error, data) {
       if (sequence !== searchSequence || !browseMode) return; if (error) { status(error.message); return; }
       var items = (data.results || []).slice(0, MAX_BROWSE_ITEMS); render(items);
+      var firstPoster = byId("catalog-results").querySelector(".catalog-poster"); if (firstPoster) firstPoster.focus();
       status("Mostrando " + items.length + " títulos. Catálogo limitado a " + MAX_BROWSE_ITEMS + " para mantener ágil la navegación.");
     });
   }
