@@ -35,6 +35,12 @@
   function saveWatchProgress(force) {
     if (!activeMedia || !restoreDone || resumeTarget !== null || !video || !w.NotflixWatchProgress || !isFinite(video.duration) || video.duration <= 0) return;
     var now = Date.now();
+    var mediaKind = String(activeMedia.type || "movie").toLowerCase();
+    if (mediaKind !== "tv" && mediaKind !== "series" && video.currentTime / video.duration >= 0.95) {
+      lastProgressSave = now;
+      w.NotflixWatchProgress.complete(activeMedia, video.currentTime, video.duration);
+      return;
+    }
     if (!force && now - lastProgressSave < 4000) return;
     if (video.currentTime < 5 || video.currentTime >= video.duration - 15) return;
     lastProgressSave = now;
