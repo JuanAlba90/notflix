@@ -154,3 +154,63 @@ button:focus,input:focus,select:focus,textarea:focus{outline:2px solid #fff!impo
  #view-search .search-workspace .tv-search-keyboard{flex-basis:270px!important;-webkit-flex-basis:270px!important;width:270px!important;max-width:270px!important}
  #view-search .tv-key{font-size:16px!important}
 }
+
+
+/* 0.36.14 — Amazon-style keyboard sequence and white search action. */
+#app #view-search #tv-search-keyboard,
+#app #view-search #tv-search-keyboard.tv-search-keyboard{
+ width:300px!important;max-width:300px!important;min-width:300px!important;
+ flex:0 0 300px!important;-webkit-flex:0 0 300px!important;
+ padding:0!important;margin:0 22px 0 0!important;
+ background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;
+}
+#app #view-search #tv-keyboard-keys,
+#app #view-search #tv-keyboard-keys .tv-key-row{
+ display:flex!important;display:-webkit-flex!important;
+ flex-direction:row!important;-webkit-flex-direction:row!important;
+ flex-wrap:nowrap!important;-webkit-flex-wrap:nowrap!important;
+ justify-content:space-between!important;align-items:center!important;
+ width:100%!important;padding:0!important;margin:0 0 4px!important;
+ background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;
+}
+#app #view-search #tv-keyboard-keys .tv-key{
+ flex:1 1 0!important;-webkit-flex:1 1 0!important;
+ width:auto!important;min-width:0!important;height:39px!important;min-height:39px!important;
+ margin:0!important;padding:0!important;line-height:39px!important;
+ background:transparent!important;border:0!important;border-radius:0!important;
+ color:#fff!important;font-size:21px!important;font-weight:500!important;
+ box-shadow:none!important;text-shadow:0 0 1px rgba(255,255,255,.25)!important;
+}
+#app #view-search #tv-keyboard-keys .tv-key:focus{
+ background:transparent!important;border:0!important;color:#fff!important;
+ outline:0!important;box-shadow:none!important;text-decoration:underline!important;
+}
+#app #view-search #tv-keyboard-keys .tv-key-row-final{justify-content:space-around!important}
+#app #view-search #tv-keyboard-keys .tv-key-row-final .tv-key{flex:1 1 0!important;-webkit-flex:1 1 0!important}
+#app #view-search #tv-keyboard-keys .tv-key-row-final .tv-key-inline-action{
+ flex:2 1 0!important;-webkit-flex:2 1 0!important;
+ display:flex!important;display:-webkit-flex!important;align-items:center!important;justify-content:center!important;
+ height:39px!important;min-height:39px!important;margin:0!important;padding:0 8px!important;
+ background:transparent!important;border:0!important;border-radius:0!important;
+ color:#fff!important;font-size:15px!important;box-shadow:none!important;
+}
+#app #view-search #tv-keyboard-keys .tv-key-row-final .tv-key-inline-action svg{width:24px!important;height:24px!important}
+#app #view-search #tv-keyboard-keys .tv-key-row-final .tv-key-inline-action:focus{background:transparent!important;color:#fff!important;outline:0!important;text-decoration:underline!important;box-shadow:none!important}
+#app #view-search .tv-keyboard-actions{
+ display:block!important;width:100%!important;margin:10px 0 0!important;padding:0!important;
+ background:transparent!important;border:0!important;box-shadow:none!important;
+}
+#app #view-search .tv-keyboard-actions button[data-key-action="submit"]{
+ display:block!important;width:100%!important;height:42px!important;min-height:42px!important;
+ margin:0!important;padding:0 16px!important;
+ background:#fff!important;border:0!important;border-radius:5px!important;
+ color:#000!important;font-size:16px!important;font-weight:600!important;
+ box-shadow:none!important;
+}
+#app #view-search .tv-keyboard-actions button[data-key-action="submit"]:focus{
+ background:#e8e8e8!important;border:0!important;color:#000!important;outline:2px solid #fff!important;box-shadow:none!important;
+}
+@media(max-height:820px){
+ #app #view-search #tv-keyboard-keys .tv-key{height:34px!important;min-height:34px!important;line-height:34px!important}
+ #app #view-search #tv-keyboard-keys .tv-key-row-final .tv-key-inline-action{height:34px!important;min-height:34px!important}
+}
