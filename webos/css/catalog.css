@@ -337,3 +337,34 @@ button:focus{filter:brightness(1.16)}
   background:#247a4b!important;
   border-color:#35b875!important;
 }
+
+
+/* 0.36.8 — render full Stremio catalog pages as a poster grid. */
+#view-catalog .catalog-page-grid {
+  display:flex!important;
+  display:-webkit-box!important;
+  display:-webkit-flex!important;
+  flex-direction:row!important;
+  -webkit-flex-direction:row!important;
+  flex-wrap:wrap!important;
+  -webkit-flex-wrap:wrap!important;
+  align-items:flex-start!important;
+  align-content:flex-start!important;
+  width:100%!important;
+  overflow:visible!important;
+  white-space:normal!important;
+  padding:5px 0 18px!important;
+  box-sizing:border-box!important;
+}
+#view-catalog .catalog-page-grid > .catalog-poster {
+  display:block!important;
+  flex:0 0 155px!important;
+  -webkit-flex:0 0 155px!important;
+  width:155px!important;
+  height:232px!important;
+  margin:0 17px 24px 0!important;
+}
+#view-catalog .catalog-page-grid > .catalog-load-more {
+  flex:0 0 auto!important;
+  -webkit-flex:0 0 auto!important;
+}

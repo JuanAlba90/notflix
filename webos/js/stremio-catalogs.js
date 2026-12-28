@@ -59,7 +59,7 @@
       var shelf = node("section", "catalog-shelf");
       var heading = node("div", "catalog-home-heading");
       var title = node("h2", "catalog-shelf-title", translateCatalogName(catalogEntry.catalog.name || "Catálogo"));
-      var open = node("button", "catalog-open-button", "Ver catálogo");
+      var open = node("button", "text-action", "Ver catálogo ›");
       var rail = node("div", "catalog-rail");
       open.type = "button";
       shelf.appendChild(heading);
@@ -229,7 +229,7 @@
       var shelf = node("section", "catalog-shelf");
       var heading = node("div", "catalog-home-heading");
       var title = node("h2", "catalog-shelf-title", translateCatalogName(entry.catalog.name || "Catálogo") + " · " + (entry.catalog.type === "series" ? "Series" : "Películas"));
-      var open = node("button", "catalog-open-button", "Ver catálogo");
+      var open = node("button", "text-action", "Ver catálogo ›");
       var rail = node("div", "catalog-rail");
       shelf._entry = entry;
       shelf._rail = rail;
