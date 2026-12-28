@@ -12,7 +12,7 @@
   var browseMode = false;
   function byId(id) { return d.getElementById(id); }
   function clean(value) { return String(value || "").replace(/^\s+|\s+$/g, ""); }
-  function status(message) { byId("catalog-status").textContent = message; }
+  function status(message) { var a=byId("catalog-status"),b=byId("catalog-browse-status"); if(a)a.textContent=message; if(b)b.textContent=message; }
   function apiKey() { return clean(w.localStorage.getItem(KEY)); }
   function requestJson(url, done) {
     var xhr = new XMLHttpRequest();
@@ -39,10 +39,10 @@
   }
   function escapeText(value) { return String(value || ""); }
   function render(items) {
-    var node = byId("catalog-results"), i;
+    var node = byId(browseMode ? "browse-results" : "catalog-results"), i;
     node.innerHTML = "";
     node.className = "catalog-poster-grid";
-    var resultSection = byId("search-results-section");
+    var resultSection = byId(browseMode ? "browse-results-section" : "search-results-section");
     if (resultSection) resultSection.style.display = "block";
     lastResults = items.slice(0);
     if (!items.length) {
@@ -75,6 +75,7 @@
             if (panel) panel.style.display = "block";
             if (resultSection) resultSection.style.display = "none";
             w.NotflixStremioCatalogs.openMeta(item._stremioEntry, item, function () {
+              if (w.NotflixApp) w.NotflixApp.showView("search", true);
               var listNode = byId("stremio-catalog-list"), panelNode = byId("stremio-catalog-panel"), resultNode = byId("search-results-section");
               if (listNode) listNode.style.display = "none";
               if (panelNode) panelNode.style.display = "none";
@@ -136,13 +137,8 @@
     });
   }
   function showDetail(item, detailType, onBack) {
-    var searchView = byId("view-search");
-    if (searchView) { searchView.classList.add("resume-detail-active"); searchView.classList.remove("catalog-browse-active"); searchView.scrollTop = 0; }
-    var resultSection = byId("search-results-section"), stremioPanel = byId("stremio-catalog-panel"), stremioList = byId("stremio-catalog-list");
-    if (resultSection) resultSection.style.display = "block";
-    if (stremioPanel) stremioPanel.style.display = "none";
-    if (stremioList) stremioList.style.display = "none";
-    var node = byId("catalog-results");
+    if (w.NotflixApp) w.NotflixApp.showView("detail", true);
+    var node = byId("detail-content");
     var layout = d.createElement("div");
     var related = d.createElement("aside");
     var card = d.createElement("div");
@@ -168,8 +164,8 @@
     overview.textContent = item.overview || "Sin sinopsis disponible.";
     overview.className = "catalog-overview";
     back.className = "catalog-select";
-    back.textContent = "Volver a resultados";
-    function restoreResults() { var resultsNode = byId("catalog-results"); if (resultsNode) resultsNode.className = "catalog-poster-grid"; var searchView = byId("view-search"); if (searchView) { searchView.classList.remove("resume-detail-active"); if (browseMode) searchView.classList.add("catalog-browse-active"); } render(lastResults); var posters = resultsNode ? resultsNode.querySelectorAll(".catalog-poster") : []; if (posters.length) posters[Math.min(lastFocusedIndex, posters.length - 1)].focus(); }
+    back.textContent = browseMode ? "Volver al catálogo" : "Volver a resultados";
+    function restoreResults() { var resultsNode = byId(browseMode ? "browse-results" : "catalog-results"); if (resultsNode) resultsNode.className = "catalog-poster-grid"; if (w.NotflixApp) w.NotflixApp.showView(browseMode ? "catalog" : "search", true); render(lastResults); var posters = resultsNode ? resultsNode.querySelectorAll(".catalog-poster") : []; if (posters.length) posters[Math.min(lastFocusedIndex, posters.length - 1)].focus(); }
     back.addEventListener("click", function () { if (w.NotflixApp) w.NotflixApp.handleBack(); else restoreResults(); });
     if (w.NotflixApp) w.NotflixApp.pushBack(onBack || restoreResults);
     var favoriteButton = d.createElement("button");
@@ -344,7 +340,7 @@
     var entries = w.NotflixStremio ? w.NotflixStremio.getCatalogs() : [];
     var eligible = [], results = [], errors = [], pending, i;
     var catalogType = type === "tv" ? "series" : "movie";
-    if (!query) { byId("catalog-results").innerHTML = ""; byId("stremio-catalog-results").innerHTML = ""; byId("search-results-section").style.display = "none"; byId("stremio-catalog-panel").style.display = "none"; status("Escribe un título para buscar."); return; }
+    if (!query) { byId("catalog-results").innerHTML = ""; byId("detail-content").innerHTML = ""; byId("search-results-section").style.display = "none"; byId("stremio-catalog-panel").style.display = "none"; status("Escribe un título para buscar."); return; }
     if (request && request.abort) request.abort();
     byId("catalog-results").innerHTML = "";
     byId("catalog-results").className = "catalog-poster-grid";
@@ -411,8 +407,7 @@
     status("Escribe un título para buscar " + (type === "movie" ? "películas" : "series") + ".");
   }
   function openSearch() {
-    browseMode = false; var view = byId("view-search");
-    if (view) { view.classList.remove("catalog-browse-active"); view.classList.remove("resume-detail-active"); }
+    browseMode = false;
     byId("search-results-section").style.display = "none"; byId("stremio-catalog-panel").style.display = "none"; byId("search-input").value = "";
     if (w.NotflixStremioCatalogs) w.NotflixStremioCatalogs.refresh();
     var key = d.querySelector("#tv-keyboard-keys .tv-key"); if (key) key.focus();
@@ -420,27 +415,28 @@
   function openBrowse(nextType) {
     browseMode = true; setType(nextType);
     if (!apiKey()) {
-      var panel = byId("stremio-catalog-panel"), results = byId("search-results-section");
+      var panel = byId("stremio-catalog-panel"), results = byId("browse-results-section");
       if (panel) panel.style.display = "block";
       if (results) results.style.display = "none";
       if (w.NotflixStremioCatalogs && w.NotflixStremioCatalogs.openBrowse) { w.NotflixStremioCatalogs.openBrowse(nextType); return; }
       status("TMDB no está configurado y no hay un catálogo alternativo disponible."); return;
     }
-    var view = byId("view-search");
-    if (view) { view.classList.add("catalog-browse-active"); view.classList.remove("resume-detail-active"); }
-    byId("search-input").value = ""; byId("search-results-section").style.display = "block";
-    byId("search-results-section").querySelector("h2").textContent = nextType === "movie" ? "Películas populares" : "Series populares";
+    if (w.NotflixApp) w.NotflixApp.showView("catalog", true);
+    var view = byId("view-catalog"); if (view) view.classList.add("catalog-browse-active");
+    byId("catalog-browse-title").textContent = nextType === "movie" ? "Películas" : "Series";
+    byId("browse-results-section").style.display = "block";
+    byId("browse-results-title").textContent = nextType === "movie" ? "Películas populares" : "Series populares";
     byId("stremio-catalog-panel").style.display = "none"; status("Cargando catálogo…"); loadCatalog(nextType);
   }
   function loadCatalog(nextType) {
     type = nextType === "tv" ? "tv" : "movie"; var key = apiKey(), sequence = ++searchSequence;
     if (request && request.abort) request.abort();
-    if (!key) { byId("catalog-results").innerHTML = ""; byId("catalog-results").appendChild(d.createElement("p")).textContent = "Configura tu API key de TMDB en Ajustes para cargar este catálogo."; status("TMDB necesita una API key válida."); return; }
+    if (!key) { byId("browse-results").innerHTML = ""; byId("browse-results").appendChild(d.createElement("p")).textContent = "Configura tu API key de TMDB en Ajustes para cargar este catálogo."; status("TMDB necesita una API key válida."); return; }
     var endpoint = type === "tv" ? "tv/popular" : "movie/popular";
     request = requestJson("https://api.themoviedb.org/3/" + endpoint + "?api_key=" + encodeURIComponent(key) + "&language=es-ES&page=1", function (error, data) {
       if (sequence !== searchSequence || !browseMode) return; if (error) { status(error.message); return; }
       var items = (data.results || []).slice(0, MAX_BROWSE_ITEMS); render(items);
-      var firstPoster = byId("catalog-results").querySelector(".catalog-poster"); if (firstPoster) firstPoster.focus();
+      var firstPoster = byId("browse-results").querySelector(".catalog-poster"); if (firstPoster) firstPoster.focus();
       status("Mostrando " + items.length + " títulos. Catálogo limitado a " + MAX_BROWSE_ITEMS + " para mantener ágil la navegación.");
     });
   }
@@ -448,13 +444,7 @@
     var id = media && (media.tmdbId || media.id), mediaType = media && media.type === "tv" ? "tv" : "movie";
     browseMode = false;
     if (!id) { status("No se puede abrir este título: falta su identificador."); return; }
-    if (w.NotflixApp) w.NotflixApp.showView("search", true);
-    var resumeResults = byId("search-results-section"), resumePanel = byId("stremio-catalog-panel"), resumeList = byId("stremio-catalog-list");
-    if (resumeResults) resumeResults.style.display = "block";
-    if (resumePanel) resumePanel.style.display = "none";
-    if (resumeList) resumeList.style.display = "none";
-    var searchView = byId("view-search");
-    if (searchView) searchView.classList.add("resume-detail-active");
+    if (w.NotflixApp) { w.NotflixApp.showView("detail", true); byId("detail-content").textContent = "Cargando ficha…"; }
     setType(mediaType);
     var backHome = function () { if (w.NotflixApp) w.NotflixApp.showView("home", true); };
     if (!apiKey()) {
@@ -487,7 +477,7 @@
       if (panel) panel.style.display = "none";
       if (list) list.style.display = "none";
       byId("catalog-results").innerHTML = "";
-      byId("stremio-catalog-results").innerHTML = "";
+      byId("detail-content").innerHTML = "";
       status(clean(byId("search-input").value) ? "Pulsa Buscar para ver los resultados." : "Escribe un título para buscar.");
     });
     byId("search-input").addEventListener("keydown", function (event) {
@@ -509,10 +499,10 @@
   function openFavorite(media) {
     var mediaType = media && media.type === "tv" ? "tv" : "movie", id = media && (media.tmdbId || media.id);
     if (!id || !apiKey()) { status("Configura la API key de TMDB para abrir este favorito."); return; }
-    type = mediaType; browseMode = false; if (w.NotflixApp) w.NotflixApp.showView("search", true);
+    type = mediaType; browseMode = false; if (w.NotflixApp) { w.NotflixApp.showView("detail", true); byId("detail-content").textContent = "Cargando ficha…"; }
     requestJson("https://api.themoviedb.org/3/" + mediaType + "/" + encodeURIComponent(id) + "?api_key=" + encodeURIComponent(apiKey()) + "&language=es-ES", function (error, detail) {
       if (error) { status(error.message); return; }
-      byId("search-results-section").style.display = "block"; byId("stremio-catalog-panel").style.display = "none"; showDetail(detail, mediaType, function () { if (w.NotflixApp) w.NotflixApp.showView("favorites", true); });
+      showDetail(detail, mediaType, function () { if (w.NotflixApp) w.NotflixApp.showView("favorites", true); });
     });
   }
   w.NotflixCatalog = { init: init, search: search, setType: setType, getType: function () { return type; }, openSearch: openSearch, openBrowse: openBrowse, loadRelatedByImdb: loadRelatedByImdb, openResume: openResume, openFavorite: openFavorite };

@@ -263,6 +263,22 @@ button:focus{filter:brightness(1.16)}
 #view-home #home-continue-rail .resume-remove{display:none!important}
 @media(max-height:900px){#view-search .tv-search-keyboard{flex-basis:320px!important;-webkit-flex-basis:320px!important;width:320px!important;max-width:320px!important;padding:14px!important}#view-search .search-workspace{gap:0!important}#view-search .tv-key{height:42px!important;min-height:42px!important;line-height:42px!important;font-size:17px!important}#view-home #home-continue-rail .resume-item,#view-home #home-continue-rail .resume-poster{width:210px!important;height:315px!important;min-height:315px!important;flex-basis:210px!important;-webkit-flex-basis:210px!important}}
 
+/* 0.36.6 — separate search, catalog and title-detail routes. */
+#view-detail .catalog-detail-layout{display:block!important;width:100%!important;overflow:visible!important}
+#view-detail .catalog-detail-layout>.catalog-detail{display:block!important;box-sizing:border-box!important;width:100%!important;min-width:0!important;max-width:none!important;min-height:370px!important;flex:none!important;-webkit-flex:none!important;margin:0 0 24px!important}
+#view-detail .catalog-detail-layout>.catalog-related{display:block!important;box-sizing:border-box!important;width:100%!important;max-height:320px!important;overflow-y:auto!important;border-left:0!important;border-top:1px solid rgba(255,255,255,.10)!important;padding:18px 0 16px!important}
+#view-detail .catalog-meta{font-size:20px!important;line-height:1.45!important}
+#view-detail .catalog-overview{font-size:21px!important;line-height:1.55!important}
+#view-catalog.catalog-browse-active .browse-header{margin:0 0 18px!important}
+#view-catalog.catalog-browse-active #browse-results-section{display:block!important}
+#view-catalog.catalog-browse-active #browse-results-section>h2{font-size:29px!important}
+#view-catalog.catalog-browse-active #catalog-browse-status{display:none!important}
+#view-catalog.catalog-browse-active #browse-results.catalog-poster-grid{display:flex!important;display:-webkit-flex!important;flex-wrap:wrap!important;-webkit-flex-wrap:wrap!important;overflow:visible!important}
+#view-catalog.catalog-browse-active #browse-results.catalog-poster-grid .catalog-poster{margin:0 22px 26px 0!important}
+#browse-results{max-width:100%;margin-top:24px;display:flex;display:-webkit-flex;flex-wrap:wrap;-webkit-flex-wrap:wrap;align-items:flex-start}
+#browse-results .catalog-poster{margin:0 22px 26px 0!important}
+#view-catalog .stremio-catalog-panel{margin-top:0}
+
 /* 0.36.0 — detail layout with related titles column; compatible with Chromium 53. */
 .catalog-detail-layout{display:flex;display:-webkit-flex;align-items:flex-start;width:100%;overflow:visible}
 .catalog-detail-layout>.catalog-detail{flex:1 1 auto;-webkit-flex:1 1 auto;width:auto!important;min-width:0!important;max-width:none!important;margin:0 24px 22px 0!important}

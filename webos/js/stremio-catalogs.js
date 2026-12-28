@@ -9,7 +9,7 @@
     if (typeof value !== "undefined") el.textContent = value;
     return el;
   }
-  function status(value) { var target = byId("catalog-status"); if (target) target.textContent = value; }
+  function status(value) { var target = byId("catalog-status"), browse = byId("catalog-browse-status"); if (target) target.textContent = value; if (browse) browse.textContent = value; }
   function mediaLabel(type) { return type === "series" ? "Series" : "Películas"; }
   function translateCatalogName(value) {
     var name = clean(value), key = name.toLowerCase().replace(/[_-]+/g, " ").replace(/\s+/g, " ");
@@ -31,8 +31,9 @@
       current = entry;
       currentExtra = {};
       lastMetas = [meta];
-      currentBack = backCallback || resetSearch;
-      if (w.NotflixApp) { w.NotflixApp.showView("search", !!backCallback); w.NotflixApp.pushBack(currentBack); }
+      var origin = w.NotflixApp && w.NotflixApp.getCurrentView ? w.NotflixApp.getCurrentView() : "home";
+      currentBack = backCallback || function () { if (w.NotflixApp) w.NotflixApp.showView(origin, true); };
+      if (w.NotflixApp) { w.NotflixApp.showView("detail", true); w.NotflixApp.pushBack(currentBack); }
       showMeta(meta);
     });
     return button;
@@ -44,7 +45,7 @@
     var entries = [], i, entry;
     root.innerHTML = "";
     root.style.display = "block";
-    byId("stremio-catalog-results").innerHTML = "";
+    byId("detail-content").innerHTML = "";
     movies.addEventListener("click", function () { if (selectedType !== "movie") { selectedType = "movie"; renderCatalogList(false); } });
     series.addEventListener("click", function () { if (selectedType !== "series") { selectedType = "series"; renderCatalogList(false); } });
     tabs.appendChild(movies); tabs.appendChild(series); root.appendChild(tabs);
@@ -118,30 +119,30 @@
   function openCatalog(entry, backCallback) {
     var state = { entry: entry, items: [], skip: 0, hasMore: supportsSkip(entry), back: backCallback || function () { if (w.NotflixApp) w.NotflixApp.showView("home", true); } };
     activeCatalogPage = state;
-    var panel = byId("stremio-catalog-panel"), searchResults = byId("search-results-section");
+    var panel = byId("stremio-catalog-panel"), resultsSection = byId("browse-results-section");
     if (panel) panel.style.display = "block";
-    if (searchResults) searchResults.style.display = "none";
+    if (resultsSection) resultsSection.style.display = "none";
     if (w.NotflixApp) {
-      w.NotflixApp.showView("search", true);
+      w.NotflixApp.showView("catalog", true);
       w.NotflixApp.pushBack(state.back);
     }
     renderCatalogPage(state, true);
   }
   function renderCatalogPage(state, loadFirst) {
-    var root = byId("stremio-catalog-list"), results = byId("stremio-catalog-results");
+    var root = byId("stremio-catalog-list"), results = byId("detail-content");
     var header = node("div", "catalog-page-header"), back = node("button", "catalog-select", "‹ Inicio");
     var title = node("h2", "catalog-page-title", translateCatalogName(state.entry.catalog.name || "Catálogo"));
     var grid = node("div", "catalog-page-grid"), more = node("button", "primary-button catalog-load-more", "Cargar más");
-    var panel = byId("stremio-catalog-panel"), searchResults = byId("search-results-section");
+    var panel = byId("stremio-catalog-panel"), resultsSection = byId("browse-results-section");
     if (panel) panel.style.display = "block";
-    if (searchResults) searchResults.style.display = "none";
+    if (resultsSection) resultsSection.style.display = "none";
     root.innerHTML = "";
     root.style.display = "block";
     results.innerHTML = "";
     back.addEventListener("click", function () { if (w.NotflixApp) w.NotflixApp.handleBack(); else state.back(); });
     header.appendChild(back); header.appendChild(title); root.appendChild(header);
     root.appendChild(grid);
-    state.items.forEach(function (meta) { grid.appendChild(posterButton(meta, state.entry, function () { renderCatalogPage(state, false); })); });
+    state.items.forEach(function (meta) { grid.appendChild(posterButton(meta, state.entry, function () { if (w.NotflixApp) w.NotflixApp.showView("catalog", true); renderCatalogPage(state, false); })); });
     if (state.hasMore) {
       more.addEventListener("click", function () {
         if (more.disabled) return;
@@ -266,14 +267,8 @@
     return !!(stream.infoHash || stream.info_hash || stream.infohash || (stream.url && /^magnet:/i.test(stream.url)));
   }
   function showMeta(meta) {
-    var root = byId("stremio-catalog-results"), layout = node("div", "catalog-detail-layout"), related = node("aside", "catalog-related"), card = node("div", "catalog-detail");
-    related.appendChild(node("h3", "", "Relacionadas"));
-    var searchView = byId("view-search");
-    var panel = byId("stremio-catalog-panel"), searchResults = byId("search-results-section"), list = byId("stremio-catalog-list");
-    if (searchView) { searchView.classList.add("resume-detail-active"); searchView.classList.remove("catalog-browse-active"); searchView.scrollTop = 0; }
-    if (panel) panel.style.display = "block";
-    if (searchResults) searchResults.style.display = "none";
-    if (list) list.style.display = "none";
+    var root = byId("detail-content"), layout = node("div", "catalog-detail-layout"), related = node("aside", "catalog-related"), card = node("div", "catalog-detail");
+    root.className = "catalog-detail-mode";
     root.style.display = "block";
     root.innerHTML = "";
     card.appendChild(node("h2", "", meta.name || "Sin título"));
@@ -421,7 +416,7 @@
     }
     status("Ficha del catálogo. Buscando fuentes automáticamente…");
     w.NotflixRemote.refresh();
-    w.setTimeout(function () { var activeView = byId("view-search"); if (activeView && activeView.classList.contains("active") && current.catalog.type !== "series") sources.click(); }, 1200);
+    w.setTimeout(function () { var activeView = byId("view-detail"); if (activeView && activeView.classList.contains("active") && current.catalog.type !== "series") sources.click(); }, 1200);
   }
   function openResume(media) {
     var entries = w.NotflixStremio && w.NotflixStremio.getCatalogs ? w.NotflixStremio.getCatalogs() : [], i, entry;
@@ -430,11 +425,7 @@
       if (entry.addon && entry.catalog && entry.addon.id === media.addonId && entry.catalog.id === media.catalogId && entry.catalog.type === media.catalogType) {
         var resumeMeta = media.meta || { id:media.id, name:media.title, poster:media.poster };
         if (media.imdbId) resumeMeta.imdb_id = media.imdbId;
-        if (w.NotflixApp) w.NotflixApp.showView("search", true);
-        var panel = byId("stremio-catalog-panel"), list = byId("stremio-catalog-list"), searchResults = byId("search-results-section");
-        if (panel) panel.style.display = "block";
-        if (list) list.style.display = "none";
-        if (searchResults) searchResults.style.display = "none";
+        
         openMeta(entry, resumeMeta, function () { if (w.NotflixApp) w.NotflixApp.showView("home", true); });
         return;
       }
@@ -444,17 +435,19 @@
   }
   function openBrowse(type) {
     selectedType = type === "tv" || type === "series" ? "series" : "movie";
-    var panel = byId("stremio-catalog-panel"), section = byId("search-results-section"), view = byId("view-search");
+    var panel = byId("stremio-catalog-panel"), view = byId("view-catalog"), resultsSection = byId("browse-results-section");
+    if (w.NotflixApp) w.NotflixApp.showView("catalog", true);
     if (panel) panel.style.display = "block";
-    if (section) section.style.display = "none";
-    if (view) { view.classList.add("catalog-browse-active"); view.classList.remove("resume-detail-active"); }
+    if (resultsSection) resultsSection.style.display = "none";
+    if (view) view.classList.add("catalog-browse-active");
+    byId("catalog-browse-title").textContent = selectedType === "movie" ? "Películas" : "Series";
     renderCatalogList(false);
   }
-  function openMeta(entry, meta, backCallback) { current = entry; currentExtra = {}; lastMetas = [meta]; byId("stremio-catalog-list").style.display = "none"; currentBack = backCallback || resetSearch; if (w.NotflixApp) w.NotflixApp.pushBack(currentBack); showMeta(meta); }
+  function openMeta(entry, meta, backCallback) { current = entry; currentExtra = {}; lastMetas = [meta]; currentBack = backCallback || function () { if (w.NotflixApp) w.NotflixApp.showView("catalog", true); }; if (w.NotflixApp) { w.NotflixApp.showView("detail", true); w.NotflixApp.pushBack(currentBack); } showMeta(meta); }
   function resetSearch() {
-    var panel = byId("stremio-catalog-panel"), list = byId("stremio-catalog-list"), results = byId("stremio-catalog-results"), section = byId("search-results-section"), input = byId("search-input");
+    var panel = byId("stremio-catalog-panel"), list = byId("stremio-catalog-list"), results = byId("detail-content"), section = byId("browse-results-section"), input = byId("search-input");
     if (panel) panel.style.display = "none";
-    var searchView = byId("view-search"); if (searchView) { searchView.classList.remove("resume-detail-active"); searchView.classList.remove("catalog-browse-active"); }
+    var catalogView = byId("view-catalog"); if (catalogView) catalogView.classList.remove("catalog-browse-active");
     if (list) { list.innerHTML = ""; list.style.display = "none"; }
     if (results) results.innerHTML = "";
     if (section) section.style.display = "none";
@@ -468,8 +461,6 @@
     for (var i = 0; i < entries.length; i++) {
       var entry = entries[i];
       if (entry.addon && entry.catalog && entry.addon.id === media.addonId && entry.catalog.id === media.catalogId && entry.catalog.type === media.catalogType) {
-        if (w.NotflixApp) w.NotflixApp.showView("search", true);
-        byId("stremio-catalog-panel").style.display = "block"; byId("search-results-section").style.display = "none";
         openMeta(entry, media.meta || { id:media.id, name:media.title, poster:media.poster, imdb_id:media.imdbId }, function () { if (w.NotflixApp) w.NotflixApp.showView("favorites", true); });
         return;
       }
