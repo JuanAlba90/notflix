@@ -1,0 +1,72 @@
+/* Notflix 0.36.9 — neutral black-and-white visual system.
+   Keep the stylesheet last so legacy theme declarations cannot reintroduce color accents.
+   CSS uses flexbox only for webOS 4.x / Chromium 53 compatibility. */
+html,body,#app{background:#080808!important;color:#f5f5f5!important}
+#app{background:#080808!important}
+.topbar{background:#090909!important;border-color:#292929!important;box-shadow:none!important}
+.brand,.brand .brand-word{color:#fff!important}
+.brand .brand-mark{background:#fff!important;color:#000!important;box-shadow:none!important}
+.nav-item{color:#aaa!important;background:transparent!important;border-color:transparent!important;box-shadow:none!important}
+.nav-item.focused,.nav-item:focus{color:#fff!important;background:#242424!important;border-color:#333!important}
+button:focus,input:focus,select:focus,textarea:focus{outline:2px solid #fff!important;outline-offset:3px!important;box-shadow:0 0 0 3px rgba(255,255,255,.16)!important}
+.primary-button,#search-button{background:#fff!important;border:1px solid #fff!important;color:#000!important;box-shadow:none!important}
+.primary-button:focus,#search-button:focus{background:#dcdcdc!important;color:#000!important}
+.secondary-button,.quick-search,.mobile-keyboard-nav,.type-button,.catalog-select{background:#222!important;border:1px solid #444!important;color:#f5f5f5!important;box-shadow:none!important}
+.type-button.selected,.type-button:focus,.catalog-select:focus{background:#fff!important;border-color:#fff!important;color:#000!important}
+.text-action,.home-section-heading .text-action{color:#fff!important}
+.eyebrow,.hero .eyebrow,.catalog-browse-heading .eyebrow{color:#bbb!important}
+.intro,.muted,.catalog-meta,.repo-meta,.settings-card p,.settings-card label{color:#bdbdbd!important}
+.hero{background-color:#111!important;border:1px solid #292929!important;box-shadow:none!important}
+.hero:after{background:linear-gradient(90deg,rgba(0,0,0,.96) 0%,rgba(0,0,0,.78) 48%,rgba(0,0,0,.18) 100%),linear-gradient(0deg,#080808 0%,transparent 42%)!important}
+.settings-card,.empty-state,.mobile-keyboard-card,.stremio-catalog-panel,.catalog-detail,.catalog-stream,.catalog-card,.repo-list li,.runtime-panel{background:#111!important;border:1px solid #303030!important;border-radius:8px!important;box-shadow:none!important}
+.catalog-detail:before{background:linear-gradient(90deg,#fff,rgba(255,255,255,0))!important}
+.catalog-detail select.catalog-select{background:#222!important;border-color:#444!important;color:#fff!important}
+.catalog-detail .catalog-select:focus,.catalog-detail .primary-button:focus{background:#fff!important;border-color:#fff!important;color:#000!important}
+.catalog-open-button,.catalog-open-button:focus{background:#222!important;border:1px solid #555!important;color:#fff!important}
+.catalog-open-button:focus{background:#fff!important;color:#000!important;border-color:#fff!important}
+.favorite-toggle{background:#222!important;border:1px solid #555!important;color:#fff!important}
+.status-dot,.runtime-ok,.runtime-no{background:#aaa!important;color:#ddd!important}
+#view-search .browse-header,#view-search .search-bar,#view-search>.search-bar-top{background:#111!important;border-color:#303030!important;box-shadow:none!important}
+#view-search #search-input,#search-input,#repo-url,#tmdb-key,#stremio-addon-url,#media-url{background:#181818!important;border:1px solid #3b3b3b!important;color:#fff!important}
+#view-search #search-input::placeholder{color:#888!important}
+#view-search .catalog-type-tabs .type-button{background:#222!important;border-color:#444!important;color:#ddd!important}
+#view-search .catalog-type-tabs .type-button.selected{background:#fff!important;border-color:#fff!important;color:#000!important}
+#view-search .tv-search-keyboard{background:#111!important;border:1px solid #333!important;border-radius:9px!important;box-shadow:none!important}
+#view-search .tv-keyboard-heading{color:#fff!important}
+#view-search .tv-keyboard-keys{display:flex!important;display:-webkit-flex!important;flex-direction:column!important;-webkit-flex-direction:column!important;width:100%!important}
+#view-search .tv-key-row{display:flex!important;display:-webkit-flex!important;align-items:center!important;justify-content:center!important;flex-wrap:nowrap!important;-webkit-flex-wrap:nowrap!important;width:100%!important;margin:0 0 6px!important;padding:0!important}
+#view-search .tv-key-row-4{width:50%!important;margin-left:auto!important;margin-right:auto!important}
+#view-search .tv-key-row-6{width:66.6667%!important;margin-left:auto!important;margin-right:auto!important}
+#view-search .tv-key{box-sizing:border-box!important;display:block!important;flex:1 1 0!important;-webkit-flex:1 1 0!important;width:auto!important;min-width:0!important;height:43px!important;min-height:43px!important;line-height:43px!important;margin:0 3px!important;padding:0!important;border:1px solid #3d3d3d!important;border-radius:5px!important;background:#242424!important;color:#fff!important;font-size:20px!important;font-weight:600!important;text-align:center!important;box-shadow:none!important}
+#view-search .tv-key:focus{border-color:#fff!important;background:#fff!important;color:#000!important;outline:2px solid #fff!important;outline-offset:1px!important;box-shadow:none!important;transform:none!important}
+#view-search .tv-keyboard-actions{display:flex!important;display:-webkit-flex!important;flex-wrap:nowrap!important;-webkit-flex-wrap:nowrap!important;align-items:center!important;margin:10px 0 0!important;padding:0!important}
+#view-search .tv-keyboard-actions button{box-sizing:border-box!important;display:flex!important;display:-webkit-flex!important;align-items:center!important;justify-content:center!important;flex:1 1 0!important;-webkit-flex:1 1 0!important;width:0!important;min-width:0!important;height:43px!important;min-height:43px!important;margin:0 6px 0 0!important;padding:6px 8px!important;border:1px solid #444!important;border-radius:5px!important;background:#242424!important;color:#fff!important;font-size:14px!important;font-weight:700!important;box-shadow:none!important}
+#view-search .tv-keyboard-actions button:last-child{margin-right:0!important}
+#view-search .tv-keyboard-actions button[data-key-action="backspace"] svg{display:block;width:21px;height:21px}
+#view-search .tv-keyboard-actions button[data-key-action="submit"]{background:#fff!important;border-color:#fff!important;color:#000!important}
+#view-search .tv-keyboard-actions button:focus{outline:2px solid #fff!important;outline-offset:1px!important;background:#fff!important;color:#000!important;box-shadow:none!important}
+#view-search .tv-keyboard-actions button[data-key-action="submit"]:focus{background:#ddd!important;color:#000!important}
+#view-home .home-section-heading h2,#view-search .catalog-shelf-title{color:#fff!important}
+#view-home .home-section-heading .text-action{color:#fff!important}
+#view-settings .settings-card{background:#111!important;border-color:#303030!important}
+#view-settings .settings-card h2,#view-favorites h1,#view-settings h1,#view-watched h1{color:#fff!important}
+#view-settings .settings-card input{background:#181818!important;color:#fff!important;border-color:#444!important}
+#view-settings .primary-button{background:#fff!important;color:#000!important}
+#view-player .player-control,#view-player .player-back{background:rgba(25,25,25,.82)!important;border:1px solid rgba(255,255,255,.24)!important;color:#fff!important}
+#view-player .player-play{background:#fff!important;border-color:#fff!important;color:#000!important}
+#view-player .player-play svg{color:#000!important}
+#view-player .player-range{accent-color:#fff!important}
+#view-player .player-range::-webkit-slider-thumb{background:#fff!important}
+#view-player .player-extra-controls select{background:#181818!important;border:1px solid #555!important;color:#fff!important}
+#view-player .player-control:focus,#view-player .player-back:focus{outline:2px solid #fff!important;box-shadow:none!important}
+#view-player #player-time,#view-player #player-status{color:#fff!important}
+@media(max-height:820px){
+ #view-search .tv-key{height:36px!important;min-height:36px!important;line-height:36px!important;font-size:17px!important}
+ #view-search .tv-key-row{margin-bottom:4px!important}
+ #view-search .tv-keyboard-actions{margin-top:7px!important}
+ #view-search .tv-keyboard-actions button{height:36px!important;min-height:36px!important;font-size:12px!important}
+}
+@media(max-width:1250px){
+ #view-search .tv-search-keyboard{padding:14px!important}
+ #view-search .tv-key{font-size:18px!important}
+}
