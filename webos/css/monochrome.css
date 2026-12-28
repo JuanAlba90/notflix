@@ -70,3 +70,16 @@ button:focus,input:focus,select:focus,textarea:focus{outline:2px solid #fff!impo
  #view-search .tv-search-keyboard{padding:14px!important}
  #view-search .tv-key{font-size:18px!important}
 }
+
+/* 0.36.10 — neutralize legacy high-specificity color rules on detail and focus states. */
+#view-detail .catalog-detail{background:#111!important;border:1px solid #303030!important;box-shadow:none!important}
+#view-detail .catalog-detail:before{background:linear-gradient(90deg,#fff,rgba(255,255,255,0))!important}
+#view-detail .catalog-detail select.catalog-select{background:#222!important;border:1px solid #444!important;color:#fff!important}
+#view-detail .catalog-detail .catalog-select:focus,#view-detail .catalog-detail .primary-button:focus{background:#fff!important;border-color:#fff!important;color:#000!important}
+#view-search .catalog-detail{background:#111!important;border:1px solid #303030!important;box-shadow:none!important}
+#view-search .catalog-detail:before{background:linear-gradient(90deg,#fff,rgba(255,255,255,0))!important}
+#view-search .catalog-detail select.catalog-select{background:#222!important;border:1px solid #444!important;color:#fff!important}
+#view-search .catalog-detail .catalog-select:focus,#view-search .catalog-detail .primary-button:focus{background:#fff!important;border-color:#fff!important;color:#000!important}
+#view-home .hero .eyebrow{color:#fff!important}
+#view-home .home-poster:focus,#view-search .catalog-poster:focus{outline:2px solid #fff!important;outline-offset:3px!important;box-shadow:0 0 0 2px #fff,0 12px 30px rgba(0,0,0,.7)!important}
+#view-search .search-main .search-bar{background:#111!important;border-color:#303030!important;box-shadow:none!important}
