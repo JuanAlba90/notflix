@@ -137,7 +137,11 @@
   }
   function showDetail(item, detailType, onBack) {
     var searchView = byId("view-search");
-    if (searchView) { searchView.classList.add("resume-detail-active"); searchView.classList.remove("catalog-browse-active"); }
+    if (searchView) { searchView.classList.add("resume-detail-active"); searchView.classList.remove("catalog-browse-active"); searchView.scrollTop = 0; }
+    var resultSection = byId("search-results-section"), stremioPanel = byId("stremio-catalog-panel"), stremioList = byId("stremio-catalog-list");
+    if (resultSection) resultSection.style.display = "block";
+    if (stremioPanel) stremioPanel.style.display = "none";
+    if (stremioList) stremioList.style.display = "none";
     var node = byId("catalog-results");
     var layout = d.createElement("div");
     var related = d.createElement("aside");
