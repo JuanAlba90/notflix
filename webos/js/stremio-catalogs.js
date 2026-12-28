@@ -268,8 +268,13 @@
   function showMeta(meta) {
     var root = byId("stremio-catalog-results"), layout = node("div", "catalog-detail-layout"), related = node("aside", "catalog-related"), card = node("div", "catalog-detail");
     related.appendChild(node("h3", "", "Relacionadas"));
-    var searchView = byId("view-search"); if (searchView) { searchView.classList.add("resume-detail-active"); searchView.classList.remove("catalog-browse-active"); }
-    byId("stremio-catalog-list").style.display = "none";
+    var searchView = byId("view-search");
+    var panel = byId("stremio-catalog-panel"), searchResults = byId("search-results-section"), list = byId("stremio-catalog-list");
+    if (searchView) { searchView.classList.add("resume-detail-active"); searchView.classList.remove("catalog-browse-active"); searchView.scrollTop = 0; }
+    if (panel) panel.style.display = "block";
+    if (searchResults) searchResults.style.display = "none";
+    if (list) list.style.display = "none";
+    root.style.display = "block";
     root.innerHTML = "";
     card.appendChild(node("h2", "", meta.name || "Sin título"));
     var ratingLine = node("p", "catalog-meta", (current.catalog.type === "series" ? "Serie" : "Película") +
