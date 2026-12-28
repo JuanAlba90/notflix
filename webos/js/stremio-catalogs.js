@@ -40,15 +40,10 @@
   }
   function renderCatalogList(force) {
     var root = byId("stremio-catalog-list"), all = w.NotflixStremio.getCatalogs();
-    var tabs = node("div", "catalog-type-tabs"), movies = node("button", selectedType === "movie" ? "type-button selected" : "type-button", "Películas");
-    var series = node("button", selectedType === "series" ? "type-button selected" : "type-button", "Series");
     var entries = [], i, entry;
     root.innerHTML = "";
     root.style.display = "block";
     byId("detail-content").innerHTML = "";
-    movies.addEventListener("click", function () { if (selectedType !== "movie") { selectedType = "movie"; renderCatalogList(false); } });
-    series.addEventListener("click", function () { if (selectedType !== "series") { selectedType = "series"; renderCatalogList(false); } });
-    tabs.appendChild(movies); tabs.appendChild(series); root.appendChild(tabs);
     for (i = 0; i < all.length; i++) {
       entry = all[i];
       if (entry.catalog && entry.catalog.type === selectedType) entries.push(entry);
@@ -59,29 +54,41 @@
       w.NotflixRemote.refresh();
       return;
     }
-    status("Cargando catálogos de " + mediaLabel(selectedType).toLowerCase() + "…");
+    status("Cargando " + entries.length + " catálogos de " + mediaLabel(selectedType).toLowerCase() + "…");
     entries.forEach(function (catalogEntry) {
       var shelf = node("section", "catalog-shelf");
-      var heading = node("h2", "catalog-shelf-title", translateCatalogName(catalogEntry.catalog.name || "Catálogo"));
+      var heading = node("div", "catalog-home-heading");
+      var title = node("h2", "catalog-shelf-title", translateCatalogName(catalogEntry.catalog.name || "Catálogo"));
+      var open = node("button", "catalog-open-button", "Ver catálogo");
       var rail = node("div", "catalog-rail");
-      shelf.appendChild(heading); shelf.appendChild(rail); root.appendChild(shelf);
+      open.type = "button";
+      shelf.appendChild(heading);
+      heading.appendChild(title);
+      heading.appendChild(open);
+      shelf.appendChild(rail);
+      root.appendChild(shelf);
+      open.addEventListener("click", function () {
+        openCatalog(catalogEntry, function () {
+          if (w.NotflixApp) w.NotflixApp.showView("catalog", true);
+          renderCatalogList(false);
+        });
+      });
       w.NotflixStremio.getCatalog(catalogEntry, {}, function (error, metas) {
-        var count = 0;
         if (error) {
           rail.appendChild(node("p", "muted", "No se pudo cargar este catálogo: " + error.message));
           return;
         }
-        metas = metas || [];
-        for (var j = 0; j < metas.length && count < 24; j++) {
-          if (!metas[j] || !metas[j].poster) continue;
-          rail.appendChild(posterButton(metas[j], catalogEntry));
+        var count = 0;
+        (metas || []).forEach(function (meta) {
+          if (!meta || !meta.poster || count >= 7) return;
+          rail.appendChild(posterButton(meta, catalogEntry));
           count++;
-        }
+        });
         if (!count) rail.appendChild(node("p", "muted", "Este catálogo no tiene carátulas disponibles."));
         if (w.NotflixRemote) w.NotflixRemote.refresh();
       }, !!force);
     });
-    status(entries.length + " catálogos disponibles. Se muestran todos.");
+    status(entries.length + " catálogos disponibles. Se muestran hasta 7 títulos por catálogo.");
     w.NotflixRemote.refresh();
   }
   function renderHomeRail(id, type) {

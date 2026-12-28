@@ -317,3 +317,23 @@ button:focus{filter:brightness(1.16)}
 #view-search.resume-detail-active .catalog-detail-layout{display:block!important;width:100%!important;overflow:visible!important}
 #view-search.resume-detail-active .catalog-detail-layout>.catalog-detail{display:block!important;box-sizing:border-box!important;width:100%!important;min-width:0!important;max-width:none!important;min-height:370px!important;flex:none!important;-webkit-flex:none!important;margin:0 0 24px!important}
 #view-search.resume-detail-active .catalog-detail-layout>.catalog-related{display:block!important;box-sizing:border-box!important;width:100%!important;max-height:320px!important;overflow-y:auto!important;border-left:0!important;border-top:1px solid rgba(255,255,255,.10)!important;padding:18px 0 16px!important}
+
+
+/* 0.36.7 — green detail-card theme to match the application palette. */
+#view-detail .catalog-detail {
+  background:linear-gradient(110deg,rgba(18,48,34,.98),rgba(10,24,19,.97))!important;
+  border:1px solid rgba(75,190,125,.22)!important;
+  box-shadow:0 18px 48px rgba(0,0,0,.35)!important;
+}
+#view-detail .catalog-detail:before {
+  background:linear-gradient(90deg,#35b875,rgba(53,184,117,0))!important;
+}
+#view-detail .catalog-detail select.catalog-select {
+  background:#173b2a!important;
+  border:1px solid rgba(75,190,125,.3)!important;
+}
+#view-detail .catalog-detail .catalog-select:focus,
+#view-detail .catalog-detail .primary-button:focus {
+  background:#247a4b!important;
+  border-color:#35b875!important;
+}
