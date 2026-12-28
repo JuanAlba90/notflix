@@ -1,0 +1,41 @@
+/* 0.36.17 — final monochrome pass: remove legacy green accents and double focus rings. */
+:root{accent-color:#fff!important}
+html,body,#app{background:#080808!important;color:#f2f2f2!important}
+.topbar{background:#090909!important;border-color:#292929!important}
+.brand,.nav-item,.nav-item.focused,.nav-item:focus{color:#fff!important}
+.nav-item.focused,.nav-item:focus{background:#242424!important;border-left-color:#fff!important}
+#view-search .browse-header .eyebrow,.catalog-browse-heading .eyebrow{color:#bbb!important}
+#view-search .search-bar,#view-search .search-bar-top,#view-search>.search-bar-top,#stremio-catalog-refresh{background:#111!important;border-color:#303030!important;color:#fff!important}
+#view-search #search-input{background:#181818!important;color:#fff!important}
+#view-search #search-button,#view-search #search-button:focus{background:#fff!important;border-color:#fff!important;color:#000!important}
+#view-search .catalog-type-tabs .type-button{background:#222!important;border-color:#444!important;color:#ddd!important}
+#view-search .catalog-type-tabs .type-button.selected{background:#fff!important;border-color:#fff!important;color:#000!important}
+#view-search .catalog-detail,#view-detail .catalog-detail{background:#111!important;border-color:#303030!important}
+.catalog-detail:before,#view-search .catalog-detail:before,#view-detail .catalog-detail:before{background:linear-gradient(90deg,#fff,rgba(255,255,255,0))!important}
+#view-search .catalog-select,#view-detail .catalog-select{background:#222!important;border-color:#444!important;color:#fff!important}
+#view-search .catalog-select:focus,#view-detail .catalog-select:focus{background:#fff!important;border-color:#fff!important;color:#000!important}
+#view-home .home-section-heading .text-action,#view-search .home-section-heading .text-action{color:#fff!important}
+#view-home .catalog-open-button,#view-home .catalog-open-button:focus{background:#222!important;border-color:#777!important;color:#fff!important}
+#view-settings .settings-card{background:#111!important;border-color:#303030!important}
+#view-settings .settings-card h2,#view-settings .settings-card label{color:#fff!important}
+#view-settings .primary-button{background:#fff!important;border-color:#fff!important;color:#000!important}
+#view-search .catalog-load-more{background:#222!important;border-color:#777!important;color:#fff!important}
+#view-search .catalog-page-header{border-bottom-color:#333!important}
+#view-search .catalog-page-title{color:#fff!important}
+#view-search .catalog-poster:focus,#view-catalog .catalog-poster:focus,.catalog-page-grid .catalog-poster:focus,
+#view-home .home-poster:focus,#view-home #home-continue-rail .resume-poster:focus,
+#view-home .resume-poster:focus,.catalog-poster:focus,.home-poster:focus{
+ outline:3px solid #fff!important;outline-offset:3px!important;
+ border:0!important;
+ box-shadow:0 10px 26px rgba(0,0,0,.65)!important;
+}
+#view-search .catalog-poster:focus{box-shadow:0 10px 26px rgba(0,0,0,.65)!important}
+#view-home .home-poster:focus{box-shadow:0 10px 26px rgba(0,0,0,.65)!important}
+#view-home #home-continue-rail .resume-poster:focus{box-shadow:0 10px 26px rgba(0,0,0,.65)!important}
+#view-search .catalog-poster,#view-home .home-poster,#view-home .resume-poster{border:0!important}
+#view-player .player-play,#view-player .player-control:focus,#view-player .player-back:focus{border-color:#fff!important}
+#view-player .player-range{accent-color:#fff!important}
+#view-player .player-range::-webkit-slider-thumb{background:#fff!important;box-shadow:none!important}
+#view-player .player-control:focus,#view-player .player-back:focus{outline:2px solid #fff!important;outline-offset:3px!important;box-shadow:none!important}
+#app button:focus,#app input:focus,#app select:focus,#app textarea:focus{outline-color:#fff!important;box-shadow:none!important}
+#app .catalog-poster:focus,#app .home-poster:focus,#app .resume-poster:focus{outline:3px solid #fff!important;outline-offset:3px!important;border:0!important}
