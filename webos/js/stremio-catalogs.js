@@ -22,7 +22,7 @@
     button.type = "button";
     button.setAttribute("aria-label", meta.name || "Abrir título");
     button.setAttribute("title", meta.name || "");
-    if (meta.poster) { img.src = meta.poster; img.alt = ""; }
+    if (meta.poster) { img.alt = ""; if (w.NotflixPerformance) w.NotflixPerformance.lazyImage(img, meta.poster); else img.src = meta.poster; }
     else { img.className = "poster-missing"; img.alt = "Sin cartel"; }
     button.appendChild(img);
     var caption = node("span", "catalog-poster-caption", meta.name || "Ver título");

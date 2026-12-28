@@ -130,7 +130,7 @@
       button.type = "button";
       button.setAttribute("aria-label", "Continuar " + (media.title || "película") + " desde " + formatTime(record.currentTime));
       img = node("img"); img.alt = "";
-      img.src = media.poster || "";
+      if (window.NotflixPerformance) window.NotflixPerformance.lazyImage(img, media.poster || ""); else img.src = media.poster || "";
       button.appendChild(img);
       caption = node("span", "home-poster-caption resume-title", media.title || "Continuar viendo");
       button.appendChild(caption);
@@ -168,7 +168,7 @@
       button = node("button", "home-poster resume-poster");
       button.type = "button";
       button.setAttribute("aria-label", "Ver de nuevo " + (media.title || "película"));
-      img = node("img"); img.alt = ""; img.src = media.poster || "";
+      img = node("img"); img.alt = ""; if (window.NotflixPerformance) window.NotflixPerformance.lazyImage(img, media.poster || ""); else img.src = media.poster || "";
       button.appendChild(img);
       caption = node("span", "home-poster-caption resume-title", media.title || "Película vista");
       button.appendChild(caption);

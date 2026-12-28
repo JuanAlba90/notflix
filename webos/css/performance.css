@@ -1,0 +1,3 @@
+/* Lightweight image placeholders for webOS 4.x. */
+img[data-notflix-src]:not([src]),img[data-notflix-loading="1"]{background:rgba(255,255,255,.025)}
+.catalog-poster img,.home-poster img,.related-poster img{-webkit-backface-visibility:hidden;backface-visibility:hidden}

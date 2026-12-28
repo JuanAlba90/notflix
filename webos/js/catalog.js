@@ -58,7 +58,7 @@
         var posterUrl = item.poster_path ? "https://image.tmdb.org/t/p/w342" + item.poster_path : item.poster || "";
         button.className = "catalog-poster"; button.type = "button";
         button.setAttribute("aria-label", title); button.setAttribute("title", title);
-        if (posterUrl) { poster.src = posterUrl; poster.alt = ""; }
+        if (posterUrl) { poster.alt = ""; if (w.NotflixPerformance) w.NotflixPerformance.lazyImage(poster, posterUrl); else poster.src = posterUrl; }
         else { poster.className = "poster-missing"; poster.alt = "Sin cartel"; }
         button.appendChild(poster);
         var caption = d.createElement("span"); caption.className = "catalog-poster-caption"; caption.textContent = title;
@@ -117,7 +117,7 @@
       finalItems.forEach(function (relatedItem) {
         var button = d.createElement("button"), img = d.createElement("img"), label = d.createElement("span");
         button.className = "related-poster"; button.type = "button"; button.setAttribute("aria-label", relatedItem.title || relatedItem.name || "Abrir título relacionado");
-        img.src = "https://image.tmdb.org/t/p/w342" + relatedItem.poster_path; img.alt = ""; label.textContent = relatedItem.title || relatedItem.name || "Ver título";
+        img.alt = ""; if (w.NotflixPerformance) w.NotflixPerformance.lazyImage(img, "https://image.tmdb.org/t/p/w342" + relatedItem.poster_path); else img.src = "https://image.tmdb.org/t/p/w342" + relatedItem.poster_path; label.textContent = relatedItem.title || relatedItem.name || "Ver título";
         button.appendChild(img); button.appendChild(label);
         button.addEventListener("click", function () { var url = "https://api.themoviedb.org/3/" + detailType + "/" + relatedItem.id + "?api_key=" + encodeURIComponent(apiKey()) + "&language=es-ES"; requestJson(url, function (error, detail) { if (!error) showDetail(detail, detailType); }); });
         root.appendChild(button);
