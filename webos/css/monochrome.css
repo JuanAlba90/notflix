@@ -111,3 +111,46 @@ button:focus,input:focus,select:focus,textarea:focus{outline:2px solid #fff!impo
 #app #stremio-catalog-panel{padding:0!important}
 #app .catalog-page-grid{padding:0!important;margin:12px 0 0!important}
 #app #view-detail .catalog-detail .resume-remove-detail{display:inline-block!important}
+
+
+/* 0.36.13 — compact, unboxed TV keyboard. Keep the agreed key order and rows. */
+#view-search .search-workspace .tv-search-keyboard{
+ box-sizing:border-box!important;flex:0 0 300px!important;-webkit-flex:0 0 300px!important;
+ width:300px!important;max-width:300px!important;min-width:0!important;
+ margin:0 22px 0 0!important;padding:0!important;
+ background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;
+}
+#view-search .tv-keyboard-heading{margin:0 0 10px!important;padding:0!important;background:transparent!important}
+#view-search .tv-keyboard-keys{width:100%!important;padding:0!important;margin:0!important;background:transparent!important;border:0!important;box-shadow:none!important}
+#view-search .tv-key-row{width:100%!important;margin:0 0 3px!important;padding:0!important;background:transparent!important;border:0!important}
+#view-search .tv-key{
+ height:35px!important;min-height:35px!important;line-height:35px!important;
+ margin:0 1px!important;padding:0!important;
+ background:transparent!important;border:0!important;border-radius:0!important;
+ color:#fff!important;font-size:18px!important;box-shadow:none!important;
+}
+#view-search .tv-key:focus{
+ background:transparent!important;color:#fff!important;border:0!important;
+ outline:0!important;outline-offset:0!important;box-shadow:none!important;
+ text-decoration:underline!important;text-decoration-color:#fff!important;
+}
+#view-search .tv-keyboard-actions{margin:8px 0 0!important;padding:0!important;background:transparent!important;border:0!important}
+#view-search .tv-keyboard-actions button{
+ height:35px!important;min-height:35px!important;margin:0 5px 0 0!important;padding:0 4px!important;
+ background:transparent!important;border:0!important;border-radius:0!important;
+ color:#fff!important;box-shadow:none!important;font-size:13px!important;
+}
+#view-search .tv-keyboard-actions button[data-key-action="submit"]{background:transparent!important;border:0!important;color:#fff!important}
+#view-search .tv-keyboard-actions button:focus,#view-search .tv-keyboard-actions button[data-key-action="submit"]:focus{
+ background:transparent!important;border:0!important;color:#fff!important;outline:0!important;
+ box-shadow:none!important;text-decoration:underline!important;
+}
+@media(max-height:820px){
+ #view-search .search-workspace .tv-search-keyboard{flex-basis:280px!important;-webkit-flex-basis:280px!important;width:280px!important;max-width:280px!important}
+ #view-search .tv-key{height:31px!important;min-height:31px!important;line-height:31px!important}
+ #view-search .tv-keyboard-actions button{height:31px!important;min-height:31px!important}
+}
+@media(max-width:1250px){
+ #view-search .search-workspace .tv-search-keyboard{flex-basis:270px!important;-webkit-flex-basis:270px!important;width:270px!important;max-width:270px!important}
+ #view-search .tv-key{font-size:16px!important}
+}
