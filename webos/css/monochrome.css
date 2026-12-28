@@ -214,3 +214,26 @@ button:focus,input:focus,select:focus,textarea:focus{outline:2px solid #fff!impo
  #app #view-search #tv-keyboard-keys .tv-key{height:34px!important;min-height:34px!important;line-height:34px!important}
  #app #view-search #tv-keyboard-keys .tv-key-row-final .tv-key-inline-action{height:34px!important;min-height:34px!important}
 }
+
+
+/* 0.36.15 — critical layout fix: stack row containers vertically. */
+#app #view-search #tv-keyboard-keys{
+ display:flex!important;display:-webkit-flex!important;
+ flex-direction:column!important;-webkit-flex-direction:column!important;
+ flex-wrap:nowrap!important;-webkit-flex-wrap:nowrap!important;
+ align-items:stretch!important;justify-content:flex-start!important;
+ width:100%!important;height:auto!important;min-height:0!important;
+}
+#app #view-search #tv-keyboard-keys .tv-key-row{
+ display:flex!important;display:-webkit-flex!important;
+ flex-direction:row!important;-webkit-flex-direction:row!important;
+ flex-wrap:nowrap!important;-webkit-flex-wrap:nowrap!important;
+ align-items:center!important;justify-content:space-between!important;
+ flex:0 0 auto!important;-webkit-flex:0 0 auto!important;
+ width:100%!important;height:auto!important;min-height:39px!important;
+ margin:0 0 4px!important;padding:0!important;
+}
+#app #view-search #tv-keyboard-keys .tv-key-row-final{margin-bottom:0!important}
+@media(max-height:820px){
+ #app #view-search #tv-keyboard-keys .tv-key-row{min-height:34px!important}
+}
