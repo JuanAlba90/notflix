@@ -185,6 +185,21 @@
       card.appendChild(poster);
     }
     card.appendChild(overview); card.appendChild(favoriteButton);
+    if (detailType !== "tv" && w.NotflixWatchProgress) {
+      var progressMedia = { provider:"tmdb", type:detailType, id:String(item.id), tmdbId:String(item.id), title:item.title || item.name || "Sin título", poster:item.poster_path ? "https://image.tmdb.org/t/p/w342" + item.poster_path : "" };
+      if (w.NotflixWatchProgress.get(progressMedia)) {
+        var removeResumeButton = d.createElement("button");
+        removeResumeButton.className = "catalog-select resume-remove-detail";
+        removeResumeButton.type = "button";
+        removeResumeButton.textContent = "Quitar de Seguir viendo";
+        removeResumeButton.addEventListener("click", function () {
+          w.NotflixWatchProgress.remove(progressMedia);
+          removeResumeButton.textContent = "Quitada de Seguir viendo";
+          removeResumeButton.disabled = true;
+        });
+        card.appendChild(removeResumeButton);
+      }
+    }
     var streamsButton = d.createElement("button");
     var streamsOutput = d.createElement("div");
     var seasonSelect = null, episodeSelect = null, selectedSeason = 1, selectedEpisode = 1;

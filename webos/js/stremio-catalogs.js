@@ -59,7 +59,7 @@
       var shelf = node("section", "catalog-shelf");
       var heading = node("div", "catalog-home-heading");
       var title = node("h2", "catalog-shelf-title", translateCatalogName(catalogEntry.catalog.name || "Catálogo"));
-      var open = node("button", "text-action", "Ver catálogo ›");
+      var open = node("button", "text-action", "Ver catálogo");
       var rail = node("div", "catalog-rail");
       open.type = "button";
       shelf.appendChild(heading);
@@ -229,7 +229,7 @@
       var shelf = node("section", "catalog-shelf");
       var heading = node("div", "catalog-home-heading");
       var title = node("h2", "catalog-shelf-title", translateCatalogName(entry.catalog.name || "Catálogo") + " · " + (entry.catalog.type === "series" ? "Series" : "Películas"));
-      var open = node("button", "text-action", "Ver catálogo ›");
+      var open = node("button", "text-action", "Ver catálogo");
       var rail = node("div", "catalog-rail");
       shelf._entry = entry;
       shelf._rail = rail;
@@ -413,7 +413,18 @@
     function refreshFavoriteButton() { favoriteButton.textContent = w.NotflixFavorites && w.NotflixFavorites.has(favoriteMedia) ? "♥ Quitar de favoritos" : "♡ Añadir a favoritos"; }
     refreshFavoriteButton();
     favoriteButton.addEventListener("click", function () { if (w.NotflixFavorites) w.NotflixFavorites.toggle(favoriteMedia); refreshFavoriteButton(); });
-    card.appendChild(favoriteButton); card.appendChild(sources); card.appendChild(sourceBox); card.appendChild(back);
+    card.appendChild(favoriteButton);
+    if (current.catalog.type !== "series" && w.NotflixWatchProgress && w.NotflixWatchProgress.get(favoriteMedia)) {
+      var removeResumeButton = node("button", "catalog-select resume-remove-detail", "Quitar de Seguir viendo");
+      removeResumeButton.type = "button";
+      removeResumeButton.addEventListener("click", function () {
+        w.NotflixWatchProgress.remove(favoriteMedia);
+        removeResumeButton.textContent = "Quitada de Seguir viendo";
+        removeResumeButton.disabled = true;
+      });
+      card.appendChild(removeResumeButton);
+    }
+    card.appendChild(sources); card.appendChild(sourceBox); card.appendChild(back);
     layout.appendChild(card); layout.appendChild(related); root.appendChild(layout);
     if (w.NotflixCatalog && w.NotflixCatalog.loadRelatedByImdb) {
       resolveImdb(meta, function (relatedError, relatedImdb) {
