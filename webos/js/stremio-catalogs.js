@@ -396,7 +396,7 @@
         sourceBox.textContent="Consultando complementos para "+imdb+episodeTag+"…";
         var type=current.catalog.type==="series"?"tv":"movie";
         var watchMedia={provider:"stremio",type:type,id:String(meta.id||imdb),imdbId:imdb,season:selectedSeason,episode:selectedEpisode,title:(meta.name||"Sin título")+episodeTag,poster:meta.poster||"",addonId:current.addon.id,catalogId:current.catalog.id,catalogType:current.catalog.type,meta:meta};
-        w.NotflixStremio.getStreams(type,imdb,selectedSeason,selectedEpisode,function(error,streams,warnings){
+        function renderStreams(error,streams,warnings){
           sourceBox.innerHTML="";
           if(error)sourceBox.textContent=error.message;
           else if(!streams.length)sourceBox.textContent="Los complementos no han devuelto fuentes para este episodio.";
@@ -476,7 +476,24 @@
             if(warnings&&warnings.length)sourceBox.appendChild(node("p","catalog-overview","Avisos: "+warnings.join(" | ")));
           }
           sources.disabled=false; if(w.NotflixRemote)w.NotflixRemote.refresh();
-        });
+        }
+        if(current.catalog.type==="series"){
+          var pendingQueries=2,combinedStreams=[],queryWarnings=[];
+          function mergeQuery(error,streams,warnings){
+            if(error)queryWarnings.push(error.message);
+            if(streams&&streams.length)combinedStreams=combinedStreams.concat(streams);
+            if(warnings&&warnings.length)queryWarnings=queryWarnings.concat(warnings);
+            pendingQueries--;
+            if(!pendingQueries){
+              renderStreams(!combinedStreams.length&&queryWarnings.length?new Error(queryWarnings.join(" | ")):null,combinedStreams,queryWarnings);
+            }
+          }
+          // Streailer only returns trailer/recap items for episode 1 of a season.
+          w.NotflixStremio.getStreams(type,imdb,selectedSeason,selectedEpisode,mergeQuery,{exclude:["org.streailer.trailer"]});
+          w.NotflixStremio.getStreams(type,imdb,selectedSeason,1,mergeQuery,{only:"org.streailer.trailer"});
+        }else{
+          w.NotflixStremio.getStreams(type,imdb,selectedSeason,selectedEpisode,renderStreams);
+        }
       });
     });
     var favoriteMedia = { provider:"stremio", type:current.catalog.type === "series" ? "tv" : "movie", id:String(meta.id || ""), imdbId:meta.imdb_id || (/^tt\\d+$/.test(meta.id || "") ? meta.id : ""), title:meta.name || "Sin título", poster:meta.poster || "", addonId:current.addon.id, catalogId:current.catalog.id, catalogType:current.catalog.type, meta:meta };
