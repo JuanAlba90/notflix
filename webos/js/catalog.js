@@ -294,7 +294,7 @@
               var resolution = "unknown";
               if (/(^|[^a-z0-9])(4k|2160p?|uhd|ultra[ -]?hd)([^a-z0-9]|$)/i.test(text)) resolution = "4k";
               else if (/(^|[^a-z0-9])(1080p?|1080i|full[ -]?hd|fhd)([^a-z0-9]|$)/i.test(text)) resolution = "1080p";
-              else if (/(^|[^a-z0-9])(720p?|720i|hd)([^a-z0-9]|$)/i.test(text)) resolution = "720p";
+              else if (/(^|[^a-z0-9])(720p?|720i)([^a-z0-9]|$)/i.test(text)) resolution = "720p";
               else if (/(^|[^a-z0-9])(1440p?|576p?|576i|480p?|480i|360p?|240p?|sd|dvd)([^a-z0-9]|$)/i.test(text)) resolution = "other";
               stream._notflixResolution = resolution;
               buckets[resolution].push(stream);
@@ -336,12 +336,6 @@
                 var all = tabs.querySelectorAll("button"), i;
                 for (i = 0; i < all.length; i++) all[i].className = all[i] === tab ? "source-resolution-tab selected" : "source-resolution-tab";
                 renderSourceTab();
-              });
-              if (resolution === activeTab) tab.className += " selected";
-              tabs.appendChild(tab);
-            });
-            streamsOutput.appendChild(tabs); streamsOutput.appendChild(summary); streamsOutput.appendChild(list);
-            renderSourceTab();
               });
               if (resolution === activeTab) tab.className += " selected";
               tabs.appendChild(tab);
