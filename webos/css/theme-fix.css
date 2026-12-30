@@ -76,3 +76,67 @@ html,body,#app{background:#080808!important;color:#f2f2f2!important}
 #app .home-poster:focus,#app .catalog-poster:focus,#app .resume-poster:focus{outline:0!important;outline-offset:0!important;border:0!important;border-radius:16px!important;box-shadow:0 0 0 4px #fff,0 10px 28px rgba(0,0,0,.72)!important;transform:scale(1.025)!important}
 #app .home-poster:focus img,#app .catalog-poster:focus img,#app .resume-poster:focus img{border-radius:12px!important}
 @media(max-height:820px){#view-search .catalog-poster,#view-catalog .catalog-poster,#view-search .catalog-rail .catalog-poster,#view-catalog .catalog-rail .catalog-poster{width:230px!important;height:345px!important;flex-basis:230px!important;-webkit-flex-basis:230px!important}}
+
+
+/* 0.36.22 — override the legacy 150px poster rules by their real result-container IDs. */
+#view-search #catalog-results.catalog-poster-grid .catalog-poster,
+#view-catalog #browse-results.catalog-poster-grid .catalog-poster,
+#view-catalog .catalog-page-grid > .catalog-poster {
+  display:block!important;
+  box-sizing:border-box!important;
+  flex:0 0 260px!important;
+  -webkit-flex:0 0 260px!important;
+  width:260px!important;
+  min-width:260px!important;
+  height:390px!important;
+  margin:0 22px 30px 0!important;
+  border:0!important;
+  border-radius:14px!important;
+  overflow:hidden!important;
+}
+#view-search #catalog-results.catalog-poster-grid,
+#view-catalog #browse-results.catalog-poster-grid,
+#view-catalog .catalog-page-grid {
+  display:flex!important;
+  display:-webkit-flex!important;
+  flex-direction:row!important;
+  -webkit-flex-direction:row!important;
+  flex-wrap:wrap!important;
+  -webkit-flex-wrap:wrap!important;
+  align-content:flex-start!important;
+  align-items:flex-start!important;
+  overflow:visible!important;
+  white-space:normal!important;
+}
+#view-search #catalog-results .catalog-poster img,
+#view-catalog #browse-results .catalog-poster img,
+#view-catalog .catalog-page-grid .catalog-poster img {
+  display:block!important;width:100%!important;height:100%!important;
+  object-fit:cover!important;border:0!important;border-radius:inherit!important;
+}
+#view-search #catalog-results .catalog-poster:focus,
+#view-catalog #browse-results .catalog-poster:focus,
+#view-catalog .catalog-page-grid .catalog-poster:focus,
+#app .home-poster:focus {
+  outline:4px solid #fff!important;
+  outline-offset:3px!important;
+  border:0!important;
+  border-radius:16px!important;
+  box-shadow:0 10px 28px rgba(0,0,0,.72)!important;
+  transform:scale(1.025)!important;
+}
+#view-search #catalog-results .catalog-poster-caption,
+#view-catalog #browse-results .catalog-poster-caption,
+#view-catalog .catalog-page-grid .catalog-poster-caption {
+  font-size:20px!important;line-height:1.25!important;padding:46px 12px 30px!important;
+}
+.source-resolution-tabs{display:flex!important;display:-webkit-flex!important;gap:12px!important;margin:20px 0 14px!important}
+.source-resolution-tab{min-width:190px!important;min-height:58px!important;border-radius:12px!important;border:1px solid #666!important;background:#202020!important;color:#fff!important;font-size:22px!important;font-weight:700!important}
+.source-resolution-tab.selected{background:#fff!important;color:#000!important;border-color:#fff!important}
+@media(max-height:820px){
+ #view-search #catalog-results.catalog-poster-grid .catalog-poster,
+ #view-catalog #browse-results.catalog-poster-grid .catalog-poster,
+ #view-catalog .catalog-page-grid > .catalog-poster{
+  flex-basis:230px!important;-webkit-flex-basis:230px!important;width:230px!important;min-width:230px!important;height:345px!important
+ }
+}

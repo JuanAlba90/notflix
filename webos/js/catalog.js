@@ -243,7 +243,7 @@
           }
           episodeSelect.disabled = false; streamsButton.disabled = false;
           selectedEpisode = Number(episodeSelect.value) || 1;
-          if (chooseFirst) streamsOutput.textContent = "Elige temporada y episodio y pulsa Buscar fuentes.";
+          if (chooseFirst) { streamsOutput.textContent = "Buscando fuentes del episodio seleccionado…"; streamsButton.click(); }
           w.NotflixRemote.refresh();
         });
       }
