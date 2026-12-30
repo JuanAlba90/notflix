@@ -439,8 +439,10 @@ button:focus{filter:brightness(1.16)}
   border:1px solid #555!important;border-radius:9px!important;background:#191919!important;color:#fff!important;
 }
 #view-detail .catalog-detail>label.catalog-meta{display:inline-block!important;margin:8px 10px 0 0!important;color:#ddd!important;font-size:17px!important}
-#view-detail .catalog-detail>button.catalog-select:not(.detail-actions .catalog-select){
+#view-detail .detail-source-search{
   min-height:50px!important;margin:0 0 18px!important;padding:0 22px!important;
+  border:1px solid #fff!important;border-radius:10px!important;
+  background:#fff!important;color:#111!important;font-size:17px!important;font-weight:700!important;
 }
 #view-detail .catalog-stream-results{
   clear:both!important;padding:20px 0 0!important;border-top:1px solid rgba(255,255,255,.16)!important;
