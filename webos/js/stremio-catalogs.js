@@ -419,14 +419,30 @@
                 var button=node("button","catalog-select detail-trailer-button",stream.title||stream.name||(current.catalog.type==="series"?"Tráiler / resumen "+(index+1):"Ver tráiler"));
                 button.addEventListener("click",function(){
                   trailerPanel.innerHTML="";
-                  var close=node("button","catalog-select","Cerrar tráiler");
+                  trailerPanel.style.display="block";
+                  var message=node("p","catalog-meta","Abriendo el tráiler en la aplicación YouTube del televisor…");
+                  var close=node("button","catalog-select detail-trailer-close","Cerrar");
                   close.addEventListener("click",function(){trailerPanel.style.display="none";trailerPanel.innerHTML="";});
-                  var frame=node("iframe","detail-trailer-frame");
-                  frame.setAttribute("allowfullscreen","allowfullscreen");
-                  frame.setAttribute("allow","autoplay; encrypted-media; picture-in-picture");
-                  frame.setAttribute("title","Reproductor de tráiler");
-                  frame.src="https://www.youtube.com/embed/"+encodeURIComponent(stream._notflixYoutubeId)+"?autoplay=1&playsinline=1&rel=0";
-                  trailerPanel.appendChild(close);trailerPanel.appendChild(frame);trailerPanel.style.display="block";
+                  trailerPanel.appendChild(message);
+                  trailerPanel.appendChild(close);
+                  if(w.webOS&&w.webOS.service&&typeof w.webOS.service.request==="function"){
+                    w.webOS.service.request("luna://com.webos.applicationManager/launch",{
+                      parameters:{id:"youtube.leanback.v4",params:{contentTarget:"v="+stream._notflixYoutubeId}},
+                      onSuccess:function(){},
+                      onFailure:function(error){
+                        message.textContent="No se ha podido abrir YouTube. Comprueba que la aplicación oficial está instalada en el televisor.";
+                        if(error&&error.errorText)message.textContent+=" "+error.errorText;
+                        var fallback=node("button","catalog-select detail-trailer-fallback","Abrir en navegador");
+                        fallback.addEventListener("click",function(){w.open("https://www.youtube.com/watch?v="+encodeURIComponent(stream._notflixYoutubeId),"_blank");});
+                        trailerPanel.insertBefore(fallback,close);
+                      }
+                    });
+                  }else{
+                    message.textContent="No está disponible el servicio de lanzamiento de aplicaciones de webOS.";
+                    var fallback=node("button","catalog-select detail-trailer-fallback","Abrir en navegador");
+                    fallback.addEventListener("click",function(){w.open("https://www.youtube.com/watch?v="+encodeURIComponent(stream._notflixYoutubeId),"_blank");});
+                    trailerPanel.insertBefore(fallback,close);
+                  }
                   if(w.NotflixRemote)w.NotflixRemote.refresh();
                 });
                 trailerButtons.appendChild(button);
