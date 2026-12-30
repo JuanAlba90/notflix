@@ -310,6 +310,14 @@
     if (activeView() !== "player") return;
     if (w.NotflixPlayerUI) w.NotflixPlayerUI.reveal();
     var key = event.keyCode || event.which, target = event.target || d.activeElement;
+    if (target && target.closest && target.closest(".player-audio-picker")) return;
+    if ((key === 37 || key === 39) && video && !video.paused && !video.ended) {
+      var durationForSeek = isFinite(video.duration) ? video.duration : 0;
+      video.currentTime = Math.max(0, Math.min(durationForSeek || Infinity, video.currentTime + (key === 37 ? -10 : 10)));
+      updateClock(); event.preventDefault(); event.stopPropagation();
+      if (event.stopImmediatePropagation) event.stopImmediatePropagation();
+      return;
+    }
     if (key === 415 || key === 10252 || key === 179 || key === 32) { togglePlay(); event.preventDefault(); event.stopPropagation(); return; }
     if (key === 19) { video.pause(); event.preventDefault(); event.stopPropagation(); return; }
     if (key === 412 || key === 417) {
