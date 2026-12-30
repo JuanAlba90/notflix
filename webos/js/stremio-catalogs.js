@@ -404,8 +404,8 @@
             var regular=[], trailers=[];
             function getYoutubeId(stream){
               var id=stream&&(stream.ytId||stream.yt_id||stream.youtubeId||stream.youtube_id), url=stream&&stream.url, match;
-              if(!id&&url&&/(youtube\\.com\\/(?:watch\\?v=|embed\\/)|youtu\\.be\\/)/i.test(url)){
-                match=url.match(/(?:[?&]v=|youtu\\.be\\/|youtube\\.com\\/embed\\/)([A-Za-z0-9_-]{6,})/i);
+              if(!id&&url&&/(youtube\.com\/(?:watch\?v=|embed\/)|youtu\.be\/)/i.test(url)){
+                match=url.match(/(?:[?&]v=|youtu\.be\/|youtube\.com\/embed\/)([A-Za-z0-9_-]{6,})/i);
                 if(match)id=match[1];
               }
               return id?String(id).replace(/[^A-Za-z0-9_-]/g,""):"";
