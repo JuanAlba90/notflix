@@ -1,0 +1,8 @@
+Notflix webOS 0.36.28
+
+- Removed the outer frame, border and shadow from Stremio detail pages in search and catalogue views.
+- Added an embedded YouTube trailer player inside the detail page, with an explicit YouTube fallback for webOS browser incompatibilities.
+- Replaced the native-looking audio selector with an in-player language picker.
+- Added 10-second left/right seeking while video is playing.
+- Centered the playback status in the top bar relative to the available space beside the Back button.
+- Removed visible focus rectangles and white borders around player controls.
