@@ -190,7 +190,7 @@
     if (!tracks || !count) {
       audioList = tracks; audioSelect.innerHTML = "";
       option = d.createElement("option"); option.value = "-1"; option.textContent = "Audio integrado en la fuente";
-      audioSelect.appendChild(option); audioSelect.disabled = true;
+      audioSelect.appendChild(option); audioSelect.disabled = true; renderAudioPicker();
       if (audioHint) audioHint.textContent = "El navegador del televisor no ha expuesto pistas de audio seleccionables para esta fuente.";
       if (w.NotflixRemote) w.NotflixRemote.refresh();
       return;
@@ -217,6 +217,7 @@
       if (selected >= 0) selectAudioTrack(selected, false);
     }
     if (selected >= 0) audioSelect.value = String(selected);
+    renderAudioPicker();
     var hasLanguageMetadata = false;
     for (i = 0; i < count; i++) if (trackLanguage(tracks[i]) && trackLanguage(tracks[i]) !== "und") { hasLanguageMetadata = true; break; }
     if (audioHint) audioHint.textContent = count < 2
@@ -234,6 +235,7 @@
       try { w.localStorage.setItem(AUDIO_INDEX_PREF, String(index)); if (language) w.localStorage.setItem(AUDIO_PREF, language); } catch (ignore2) {}
     }
     audioSelect.value = String(index);
+    renderAudioPicker();
     status("Pista de audio: " + (tracks[index].label || tracks[index].language || ("Pista " + (index + 1))) + ".");
   }
   function showStats() {
