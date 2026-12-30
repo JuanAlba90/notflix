@@ -141,12 +141,17 @@
     var addons = read(), eligible = [], i, pending, results = [], errors = [];
     var resourceType = type === "tv" ? "series" : "movie";
     filter = filter || {};
+    var filteredRequest = !!(filter.only || (filter.exclude && filter.exclude.length));
     for (i = 0; i < addons.length; i += 1) {
       if (filter.only && addons[i].id !== filter.only) { continue; }
       if (filter.exclude && filter.exclude.indexOf(addons[i].id) >= 0) { continue; }
       if (supports(addons[i], "stream", resourceType, imdbId)) { eligible.push(addons[i]); }
     }
-    if (!eligible.length) { done(null, [], []); return; }
+    if (!eligible.length) {
+      if (filteredRequest) { done(null, [], []); }
+      else { done(new Error("No hay complementos instalados compatibles con " + resourceType + ".")); }
+      return;
+    }
     pending = eligible.length;
     eligible.forEach(function (addon) {
       var mediaId = resourceType === "series" ? imdbId + ":" + (season || 1) + ":" + (episode || 1) : imdbId;
