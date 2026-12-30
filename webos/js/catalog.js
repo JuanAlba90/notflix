@@ -210,7 +210,7 @@
     var streamsButton = d.createElement("button");
     var streamsOutput = d.createElement("div");
     var seasonSelect = null, episodeSelect = null, selectedSeason = 1, selectedEpisode = 1;
-    streamsButton.className = "catalog-select";
+    streamsButton.className = "catalog-select detail-source-search";
     streamsButton.textContent = "Buscar fuentes en complementos";
     streamsOutput.className = "catalog-stream-results";
     if (detailType === "tv") {
