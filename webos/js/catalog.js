@@ -6,9 +6,9 @@
   var lastResults = [];
   var searchSequence = 0;
   var lastFocusedIndex = 0;
-  var MAX_SEARCH_RESULTS = 30;
+  var MAX_SEARCH_RESULTS = 12;
   var MAX_SEARCH_ADDONS = 6;
-  var MAX_BROWSE_ITEMS = 20;
+  var MAX_BROWSE_ITEMS = 12;
   var browseMode = false;
   function byId(id) { return d.getElementById(id); }
   function clean(value) { return String(value || "").replace(/^\s+|\s+$/g, ""); }
