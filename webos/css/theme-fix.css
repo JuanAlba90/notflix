@@ -39,3 +39,22 @@ html,body,#app{background:#080808!important;color:#f2f2f2!important}
 #view-player .player-control:focus,#view-player .player-back:focus{outline:2px solid #fff!important;outline-offset:3px!important;box-shadow:none!important}
 #app button:focus,#app input:focus,#app select:focus,#app textarea:focus{outline-color:#fff!important;box-shadow:none!important}
 #app .catalog-poster:focus,#app .home-poster:focus,#app .resume-poster:focus{outline:3px solid #fff!important;outline-offset:3px!important;border:0!important}
+
+/* 0.36.19 — larger TV posters, rounded focus, source resolution tabs. */
+#view-home .home-browse-header{min-height:0;margin:0 0 8px!important;padding:0!important}
+#view-home .home-browse-header h1{display:none!important}
+#view-home .home-poster{flex:0 0 215px!important;-webkit-flex:0 0 215px!important;width:215px!important;height:322px!important;margin-right:22px!important;border-radius:12px!important;overflow:hidden!important}
+#view-home .home-poster-more{display:flex!important;display:-webkit-flex!important;align-items:center!important;justify-content:center!important;background:#171717!important;border:1px solid #444!important;color:#fff!important;font-size:23px!important;font-weight:700!important}
+#view-home .home-poster:focus,#view-search .catalog-poster:focus,#view-catalog .catalog-poster:focus,#view-home .resume-poster:focus{outline:3px solid #fff!important;outline-offset:3px!important;border-radius:16px!important;box-shadow:0 8px 24px rgba(0,0,0,.7)!important}
+#view-search .catalog-poster,#view-catalog .catalog-poster{width:230px!important;height:345px!important;flex:0 0 230px!important;-webkit-flex:0 0 230px!important;border-radius:12px!important;margin:0 22px 28px 0!important;overflow:hidden!important}
+#view-search .catalog-poster-caption,#view-catalog .catalog-poster-caption{font-size:18px!important;line-height:1.25!important}
+#view-search .catalog-poster-meta,#view-catalog .catalog-poster-meta{font-size:15px!important}
+#view-search .catalog-poster-grid,#view-catalog .catalog-page-grid{padding:10px 4px 28px!important}
+.source-resolution-tabs{display:flex;display:-webkit-flex;flex-direction:row;align-items:center;margin:18px 0 12px}
+.source-resolution-tab{min-width:170px;min-height:54px;margin-right:12px;padding:12px 22px;border:1px solid #555;border-radius:12px;background:#202020;color:#fff;font-size:20px;font-weight:700}
+.source-resolution-tab.selected{background:#fff;color:#000;border-color:#fff}
+.source-resolution-list .catalog-stream{margin:0 0 14px;padding:18px;border-radius:12px}
+#catalog-status{font-size:21px!important;line-height:1.5!important}
+#view-home .home-section-heading h2{font-size:30px!important}
+#view-home .home-poster-caption{font-size:17px!important}
+#view-home .home-poster-meta{font-size:14px!important}

@@ -285,25 +285,53 @@
           else if (streamError) streamsOutput.textContent = streamError.message;
           else if (!streams.length) streamsOutput.textContent = "Los complementos no han devuelto fuentes para este episodio.";
           else {
-            var heading = d.createElement("p"); heading.className = "catalog-meta";
-            heading.textContent = streams.length + " fuente(s) recibidas" + episodeLabelText + ".";
-            streamsOutput.appendChild(heading);
+            var buckets = { "1080p": [], "4k": [] }, activeTab = "1080p";
             streams.forEach(function (stream) {
-              var row = d.createElement("div"), label = d.createElement("p"), details = d.createElement("p");
-              row.className = "catalog-stream"; label.className = "catalog-meta";
-              label.textContent = (stream.name || stream._addonName || "Fuente") + (stream.title ? " · " + stream.title : "");
-              details.className = "catalog-overview";
-              details.textContent = [stream.quality, stream.behaviorHints && stream.behaviorHints.notWebReady ? "No preparado para web" : "", stream.infoHash ? "Torrent BitTorrent" : ""].filter(Boolean).join(" · ");
-              row.appendChild(label); if (details.textContent) row.appendChild(details);
-              if (stream.url && /^https?:\/\//i.test(stream.url)) {
-                var play = d.createElement("button"); play.className = "catalog-select"; play.textContent = "Reproducir";
-                play.addEventListener("click", function () { w.NotflixPlayer.play(stream.url, undefined, watchMedia); }); row.appendChild(play);
-              } else if (stream.infoHash || stream.info_hash || stream.infohash || (stream.url && /^magnet:/i.test(stream.url))) {
-                var torrentPlay = d.createElement("button"); torrentPlay.className = "catalog-select"; torrentPlay.textContent = "Reproducir torrent";
-                torrentPlay.addEventListener("click", function () { w.NotflixPlayer.playTorrent(stream, watchMedia); }); row.appendChild(torrentPlay);
-              } else row.appendChild(d.createElement("p")).textContent = "Sin URL HTTP directa: el reproductor webOS no puede abrir esta fuente.";
-              streamsOutput.appendChild(row);
+              var text = [stream.name, stream.title, stream.description, stream.quality, stream.release, stream.filename,
+                stream.behaviorHints && stream.behaviorHints.filename, stream.behaviorHints && stream.behaviorHints.videoSize].join(" ").toLowerCase();
+              var is4k = /(^|[^a-z0-9])(4k|2160p|2160|uhd|ultra[ -]?hd)([^a-z0-9]|$)/i.test(text);
+              var is1080 = /(^|[^a-z0-9])(1080p|1080i|full[ -]?hd|fhd)([^a-z0-9]|$)/i.test(text);
+              buckets[is4k ? "4k" : "1080p"].push(stream);
+              if (!is4k && !is1080) stream._notflixUnclassified = true;
             });
+            var tabs = d.createElement("div"), list = d.createElement("div"), summary = d.createElement("p");
+            tabs.className = "source-resolution-tabs"; list.className = "source-resolution-list"; summary.className = "catalog-meta";
+            function renderSourceTab() {
+              list.innerHTML = "";
+              var selected = buckets[activeTab];
+              summary.textContent = selected.length + " fuente(s) en " + (activeTab === "4k" ? "4K" : "1080p") + (episodeLabelText || "") + ".";
+              if (!selected.length) { list.appendChild(d.createElement("p")).textContent = "No se han encontrado fuentes clasificadas en esta resolución."; return; }
+              selected.forEach(function (stream) {
+                var row = d.createElement("div"), label = d.createElement("p"), details = d.createElement("p");
+                row.className = "catalog-stream"; label.className = "catalog-meta";
+                label.textContent = (stream.name || stream._addonName || "Fuente") + (stream.title ? " · " + stream.title : "");
+                details.className = "catalog-overview";
+                details.textContent = [stream.quality, stream._notflixUnclassified ? "Resolución no indicada; agrupada en 1080p" : "", stream.behaviorHints && stream.behaviorHints.notWebReady ? "No preparado para web" : "", stream.infoHash ? "Torrent BitTorrent" : ""].filter(Boolean).join(" · ");
+                row.appendChild(label); if (details.textContent) row.appendChild(details);
+                if (stream.url && /^https?:\/\//i.test(stream.url)) {
+                  var play = d.createElement("button"); play.className = "catalog-select"; play.textContent = "Reproducir";
+                  play.addEventListener("click", function () { w.NotflixPlayer.play(stream.url, undefined, watchMedia); }); row.appendChild(play);
+                } else if (stream.infoHash || stream.info_hash || stream.infohash || (stream.url && /^magnet:/i.test(stream.url))) {
+                  var torrentPlay = d.createElement("button"); torrentPlay.className = "catalog-select"; torrentPlay.textContent = "Reproducir torrent";
+                  torrentPlay.addEventListener("click", function () { w.NotflixPlayer.playTorrent(stream, watchMedia); }); row.appendChild(torrentPlay);
+                } else row.appendChild(d.createElement("p")).textContent = "Sin URL HTTP directa: el reproductor webOS no puede abrir esta fuente.";
+                list.appendChild(row);
+              });
+            }
+            ["1080p", "4k"].forEach(function (resolution) {
+              var tab = d.createElement("button"); tab.type = "button"; tab.className = "source-resolution-tab";
+              tab.textContent = resolution === "4k" ? "4K (" + buckets["4k"].length + ")" : "1080p (" + buckets["1080p"].length + ")";
+              tab.addEventListener("click", function () {
+                activeTab = resolution;
+                var all = tabs.querySelectorAll("button"), i;
+                for (i = 0; i < all.length; i++) all[i].className = all[i] === tab ? "source-resolution-tab selected" : "source-resolution-tab";
+                renderSourceTab();
+              });
+              if (resolution === activeTab) tab.className += " selected";
+              tabs.appendChild(tab);
+            });
+            streamsOutput.appendChild(tabs); streamsOutput.appendChild(summary); streamsOutput.appendChild(list);
+            renderSourceTab();
             if (warnings && warnings.length) { var warning = d.createElement("p"); warning.className = "catalog-overview"; warning.textContent = "Avisos: " + warnings.join(" | "); streamsOutput.appendChild(warning); }
           }
           streamsButton.disabled = false; w.NotflixRemote.refresh();

@@ -30,7 +30,7 @@
         if(score<bestScore){bestScore=score;best=i;}
       }
     }
-    if(best<0){best=direction==="left"||direction==="up"?(this.index-1+this.items.length)%this.items.length:(this.index+1)%this.items.length;}
+    if(best<0){var rail=current&&current.closest?current.closest(".home-rail,.catalog-rail"):null;if(rail&&(direction==="left"||direction==="right")){return;}best=direction==="left"||direction==="up"?(this.index-1+this.items.length)%this.items.length:(this.index+1)%this.items.length;}
     this.index=best;this.focusCurrent();
   };
   RemoteNavigation.prototype.handleKey=function(event){
