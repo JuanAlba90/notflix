@@ -428,29 +428,21 @@
                 button.addEventListener("click",function(){
                   trailerPanel.innerHTML="";
                   trailerPanel.style.display="block";
-                  var message=node("p","catalog-meta","Enviando el vídeo "+stream._notflixYoutubeId+" a YouTube…");
-                  var close=node("button","catalog-select detail-trailer-close","Cerrar");
+                  var message=node("p","catalog-meta","Reproduciendo el tráiler dentro de Notflix. Si YouTube no es compatible con el navegador de webOS, usa Abrir en YouTube.");
+                  var close=node("button","catalog-select detail-trailer-close","Cerrar tráiler");
                   close.addEventListener("click",function(){trailerPanel.style.display="none";trailerPanel.innerHTML="";});
+                  var frame=node("iframe","detail-trailer-frame");
+                  frame.setAttribute("title","Tráiler de YouTube");
+                  frame.setAttribute("allow","autoplay; encrypted-media; picture-in-picture");
+                  frame.setAttribute("allowfullscreen","allowfullscreen");
+                  frame.setAttribute("referrerpolicy","no-referrer-when-downgrade");
+                  frame.src="https://www.youtube.com/embed/"+encodeURIComponent(stream._notflixYoutubeId)+"?autoplay=1&playsinline=1&rel=0";
+                  var fallback=node("button","catalog-select detail-trailer-fallback","Abrir en YouTube");
+                  fallback.addEventListener("click",function(){w.open("https://www.youtube.com/watch?v="+encodeURIComponent(stream._notflixYoutubeId),"_blank");});
                   trailerPanel.appendChild(message);
+                  trailerPanel.appendChild(frame);
+                  trailerPanel.appendChild(fallback);
                   trailerPanel.appendChild(close);
-                  if(w.webOS&&w.webOS.service&&typeof w.webOS.service.request==="function"){
-                    w.webOS.service.request("luna://com.webos.applicationManager/launch",{
-                      parameters:{id:"youtube.leanback.v4",params:{contentTarget:"v="+stream._notflixYoutubeId}},
-                      onSuccess:function(){message.textContent="Solicitud enviada a YouTube (ID "+stream._notflixYoutubeId+"). webOS no confirma que el vídeo exista ni que pueda reproducirse.";},
-                      onFailure:function(error){
-                        message.textContent="No se ha podido abrir YouTube. Comprueba que la aplicación oficial está instalada en el televisor.";
-                        if(error&&error.errorText)message.textContent+=" "+error.errorText;
-                        var fallback=node("button","catalog-select detail-trailer-fallback","Abrir en navegador");
-                        fallback.addEventListener("click",function(){w.open("https://www.youtube.com/watch?v="+encodeURIComponent(stream._notflixYoutubeId),"_blank");});
-                        trailerPanel.insertBefore(fallback,close);
-                      }
-                    });
-                  }else{
-                    message.textContent="No está disponible el servicio de lanzamiento de aplicaciones de webOS.";
-                    var fallback=node("button","catalog-select detail-trailer-fallback","Abrir en navegador");
-                    fallback.addEventListener("click",function(){w.open("https://www.youtube.com/watch?v="+encodeURIComponent(stream._notflixYoutubeId),"_blank");});
-                    trailerPanel.insertBefore(fallback,close);
-                  }
                   if(w.NotflixRemote)w.NotflixRemote.refresh();
                 });
                 trailerButtons.appendChild(button);
