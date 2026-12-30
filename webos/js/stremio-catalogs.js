@@ -317,7 +317,7 @@
     var sourceBox = node("div", "catalog-stream-results");
     backBar.appendChild(back);
     back.addEventListener("click", function () { if (w.NotflixApp) w.NotflixApp.handleBack(); else if (currentBack) currentBack(); else resetSearch(); });
-    var seasonSelect = null, episodeSelect = null, selectedSeason = 1, selectedEpisode = 1, seriesMeta = meta;
+    var seasonSelect = null, episodeSelect = null, episodeSelectors = null, selectedSeason = 1, selectedEpisode = 1, seriesMeta = meta;
     var sources = node("button", "catalog-select detail-source-search", current.catalog.type === "series" ? "Buscar fuentes del episodio" : "Buscar fuentes");
     sources.disabled = current.catalog.type === "series";
     if (current.catalog.type === "series") {
@@ -326,9 +326,8 @@
       seasonSelect.disabled = true; episodeSelect.disabled = true;
       seasonSelect.appendChild(node("option", "", "Cargando temporadas…"));
       episodeSelect.appendChild(node("option", "", "Cargando episodios…"));
-      var episodeSelectors = node("div", "detail-episode-selectors");
+      episodeSelectors = node("div", "detail-episode-selectors");
       episodeSelectors.appendChild(seasonLabel); episodeSelectors.appendChild(seasonSelect); episodeSelectors.appendChild(episodeLabel); episodeSelectors.appendChild(episodeSelect);
-      card.appendChild(episodeSelectors);
       sourceBox.textContent = "Obteniendo episodios desde Cinemeta…";
       function populateSeasons(fullMeta) {
         seriesMeta = fullMeta || meta;
@@ -497,7 +496,9 @@
       });
       actions.appendChild(removeResumeButton);
     }
-    card.appendChild(backBar); card.appendChild(hero); card.appendChild(actions); card.appendChild(sourceBox);
+    card.appendChild(backBar); card.appendChild(hero); card.appendChild(actions);
+    if (episodeSelectors) card.appendChild(episodeSelectors);
+    card.appendChild(sourceBox);
     layout.appendChild(card); layout.appendChild(related); root.appendChild(layout);
     if (w.NotflixCatalog && w.NotflixCatalog.loadRelatedByImdb) {
       resolveImdb(meta, function (relatedError, relatedImdb) {
