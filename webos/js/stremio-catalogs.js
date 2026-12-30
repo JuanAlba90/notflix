@@ -278,13 +278,17 @@
   }
   function showMeta(meta) {
     var root = byId("detail-content"), layout = node("div", "catalog-detail-layout"), related = node("aside", "catalog-related"), card = node("div", "catalog-detail");
+    var hero = node("section", "detail-hero"), heroInfo = node("div", "detail-hero-info"), actions = node("div", "detail-actions");
+    var backBar = node("div", "catalog-detail-backbar"), back = node("button", "catalog-select", "Volver al catálogo");
+    if (meta.background) hero.style.backgroundImage = "linear-gradient(90deg,rgba(8,10,14,.98) 0%,rgba(8,10,14,.82) 55%,rgba(8,10,14,.20) 100%),linear-gradient(0deg,rgba(8,10,14,.96),rgba(8,10,14,.08)),url(" + meta.background + ")";
     root.className = "catalog-detail-mode";
     root.style.display = "block";
     root.innerHTML = "";
-    card.appendChild(node("h2", "", meta.name || "Sin título"));
+    var title = node("h2", "", meta.name || "Sin título");
+    heroInfo.appendChild(title);
     var ratingLine = node("p", "catalog-meta", (current.catalog.type === "series" ? "Serie" : "Película") +
       (meta.releaseInfo ? " · " + meta.releaseInfo : "") + (meta.imdbRating ? " · ★ IMDb " + meta.imdbRating : " · IMDb: consultando…"));
-    card.appendChild(ratingLine);
+    heroInfo.appendChild(ratingLine);
     if (!meta.imdbRating) {
       resolveImdb(meta, function (idError, imdb) {
         if (idError) { ratingLine.textContent = ratingLine.textContent.replace("IMDb: consultando…", "IMDb: sin puntuación disponible"); return; }
@@ -305,14 +309,16 @@
         ratingRequest.send(null);
       });
     }
-    if (meta.poster) { var poster = node("img", "detail-poster"); poster.src = meta.poster; poster.alt = ""; card.appendChild(poster); }
-    card.appendChild(node("p", "catalog-overview", meta.description || meta.plot || "Sin sinopsis disponible."));
-    if (meta.genres && meta.genres.length) card.appendChild(node("p", "catalog-meta", "Géneros: " + meta.genres.join(", ")));
+    if (meta.poster) { var poster = node("img", "detail-poster"); poster.src = meta.poster; poster.alt = ""; hero.appendChild(poster); }
+    heroInfo.appendChild(node("p", "catalog-overview", meta.description || meta.plot || "Sin sinopsis disponible."));
+    var genreList = node("div", "detail-genres");
+    (meta.genres || []).forEach(function (genre) { genreList.appendChild(node("span", "detail-genre", genre)); });
+    heroInfo.appendChild(genreList); hero.appendChild(heroInfo);
     var sourceBox = node("div", "catalog-stream-results");
-    var back = node("button", "catalog-select", "Volver al catálogo");
+    backBar.appendChild(back);
     back.addEventListener("click", function () { if (w.NotflixApp) w.NotflixApp.handleBack(); else if (currentBack) currentBack(); else resetSearch(); });
-    var seasonSelect = null, episodeSelect = null, selectedSeason = 1, selectedEpisode = 1, seriesMeta = meta;
-    var sources = node("button", "primary-button", current.catalog.type === "series" ? "Buscar fuentes del episodio" : "Buscar fuentes");
+    var seasonSelect = null, episodeSelect = null, episodeSelectors = null, selectedSeason = 1, selectedEpisode = 1, seriesMeta = meta;
+    var sources = node("button", "catalog-select detail-source-search", current.catalog.type === "series" ? "Buscar fuentes del episodio" : "Buscar fuentes");
     sources.disabled = current.catalog.type === "series";
     if (current.catalog.type === "series") {
       var seasonLabel = node("p", "catalog-meta", "Temporada"), episodeLabel = node("p", "catalog-meta", "Episodio");
@@ -320,7 +326,8 @@
       seasonSelect.disabled = true; episodeSelect.disabled = true;
       seasonSelect.appendChild(node("option", "", "Cargando temporadas…"));
       episodeSelect.appendChild(node("option", "", "Cargando episodios…"));
-      card.appendChild(seasonLabel); card.appendChild(seasonSelect); card.appendChild(episodeLabel); card.appendChild(episodeSelect);
+      episodeSelectors = node("div", "detail-episode-selectors");
+      episodeSelectors.appendChild(seasonLabel); episodeSelectors.appendChild(seasonSelect); episodeSelectors.appendChild(episodeLabel); episodeSelectors.appendChild(episodeSelect);
       sourceBox.textContent = "Obteniendo episodios desde Cinemeta…";
       function populateSeasons(fullMeta) {
         seriesMeta = fullMeta || meta;
@@ -389,26 +396,104 @@
         sourceBox.textContent="Consultando complementos para "+imdb+episodeTag+"…";
         var type=current.catalog.type==="series"?"tv":"movie";
         var watchMedia={provider:"stremio",type:type,id:String(meta.id||imdb),imdbId:imdb,season:selectedSeason,episode:selectedEpisode,title:(meta.name||"Sin título")+episodeTag,poster:meta.poster||"",addonId:current.addon.id,catalogId:current.catalog.id,catalogType:current.catalog.type,meta:meta};
-        w.NotflixStremio.getStreams(type,imdb,selectedSeason,selectedEpisode,function(error,streams,warnings){
+        function renderStreams(error,streams,warnings){
           sourceBox.innerHTML="";
           if(error)sourceBox.textContent=error.message;
           else if(!streams.length)sourceBox.textContent="Los complementos no han devuelto fuentes para este episodio.";
           else{
-            sourceBox.appendChild(node("p","catalog-meta",streams.length+" fuente(s) recibidas"+episodeTag+"."));
-            streams.forEach(function(stream){
-              var row=node("div","catalog-stream");
-              row.appendChild(node("p","catalog-meta",(stream.name||stream._addonName||"Fuente")+(stream.title?" · "+stream.title:"")));
-              var details=[stream.quality,stream.behaviorHints&&stream.behaviorHints.notWebReady?"No preparado para web":"",isTorrent(stream)?"BitTorrent":"HTTP"].filter(Boolean).join(" · ");
-              if(details)row.appendChild(node("p","catalog-overview",details));
-              if(stream.url&&/^https?:\/\//i.test(stream.url)){var play=node("button","catalog-select","Reproducir");play.addEventListener("click",function(){w.NotflixPlayer.play(stream.url,undefined,watchMedia);});row.appendChild(play);}
-              else if(isTorrent(stream)){var torrentPlay=node("button","catalog-select","Reproducir torrent");torrentPlay.addEventListener("click",function(){w.NotflixPlayer.playTorrent(stream,watchMedia);});row.appendChild(torrentPlay);}
-              else row.appendChild(node("p","catalog-overview","Esta fuente no contiene una URL reproducible."));
-              sourceBox.appendChild(row);
+            var regular=[], trailers=[];
+            function getYoutubeId(stream){
+              var id=stream&&(stream.ytId||stream.yt_id||stream.youtubeId||stream.youtube_id), url=stream&&stream.url, match;
+              if(!id&&url&&/(youtube\.com\/(?:watch\?v=|embed\/)|youtu\.be\/)/i.test(url)){
+                match=url.match(/(?:[?&]v=|youtu\.be\/|youtube\.com\/embed\/)([A-Za-z0-9_-]{6,})/i);
+                if(match)id=match[1];
+              }
+              return id?String(id).replace(/[^A-Za-z0-9_-]/g,""):"";
+            }
+            streams.forEach(function(stream){var id=getYoutubeId(stream);if(id){stream._notflixYoutubeId=id;trailers.push(stream);}else regular.push(stream);});
+            if(trailers.length){
+              sourceBox.appendChild(node("h3","detail-section-title",current.catalog.type==="series"?"Tráilers y resúmenes":"Tráiler"));
+              var trailerButtons=node("div","detail-trailer-buttons"), trailerPanel=node("div","detail-trailer-panel");
+              trailerPanel.style.display="none";
+              trailers.forEach(function(stream,index){
+                var button=node("button","catalog-select detail-trailer-button",stream.title||stream.name||(current.catalog.type==="series"?"Tráiler / resumen "+(index+1):"Ver tráiler"));
+                button.addEventListener("click",function(){
+                  trailerPanel.innerHTML="";
+                  var close=node("button","catalog-select","Cerrar tráiler");
+                  close.addEventListener("click",function(){trailerPanel.style.display="none";trailerPanel.innerHTML="";});
+                  var frame=node("iframe","detail-trailer-frame");
+                  frame.setAttribute("allowfullscreen","allowfullscreen");
+                  frame.setAttribute("allow","autoplay; encrypted-media; picture-in-picture");
+                  frame.setAttribute("title","Reproductor de tráiler");
+                  frame.src="https://www.youtube.com/embed/"+encodeURIComponent(stream._notflixYoutubeId)+"?autoplay=1&playsinline=1&rel=0";
+                  trailerPanel.appendChild(close);trailerPanel.appendChild(frame);trailerPanel.style.display="block";
+                  if(w.NotflixRemote)w.NotflixRemote.refresh();
+                });
+                trailerButtons.appendChild(button);
+              });
+              sourceBox.appendChild(trailerButtons);sourceBox.appendChild(trailerPanel);
+            }
+            var buckets={"4k":[],"1080p":[],"720p":[],"other":[],"unknown":[]};
+            var labels={"4k":"4K","1080p":"1080p","720p":"720p","other":"Otras","unknown":"Sin identificar"};
+            regular.forEach(function(stream){
+              var text=[stream.name,stream.title,stream.description,stream.quality,stream.resolution,stream.release,stream.filename,stream.height,stream.behaviorHints&&stream.behaviorHints.filename].join(" ").toLowerCase();
+              var resolution="unknown";
+              if(/(^|[^a-z0-9])(4k|2160p?|uhd|ultra[ -]?hd)([^a-z0-9]|$)/i.test(text))resolution="4k";
+              else if(/(^|[^a-z0-9])(1080p?|1080i|full[ -]?hd|fhd)([^a-z0-9]|$)/i.test(text))resolution="1080p";
+              else if(/(^|[^a-z0-9])(720p?|720i)([^a-z0-9]|$)/i.test(text))resolution="720p";
+              else if(/(^|[^a-z0-9])(1440p?|576p?|576i|480p?|480i|360p?|240p?|sd|dvd)([^a-z0-9]|$)/i.test(text))resolution="other";
+              stream._notflixResolution=resolution;buckets[resolution].push(stream);
             });
+            sourceBox.appendChild(node("p","catalog-meta",regular.length+" fuente(s) recibidas"+episodeTag+"."));
+            var tabs=node("div","source-resolution-tabs"),list=node("div","source-resolution-list"),summary=node("p","catalog-meta");
+            var active=buckets["1080p"].length?"1080p":buckets["4k"].length?"4k":buckets["720p"].length?"720p":buckets.other.length?"other":"unknown";
+            function renderTab(){
+              list.innerHTML="";
+              var selected=buckets[active];summary.textContent=selected.length+" fuente(s) · "+labels[active]+episodeTag+".";
+              if(!selected.length){list.appendChild(node("p","catalog-overview","No hay fuentes en esta resolución."));return;}
+              selected.forEach(function(stream){
+                var row=node("div","catalog-stream");
+                row.appendChild(node("p","catalog-meta",(stream.name||stream._addonName||"Fuente")+(stream.title?" · "+stream.title:"")));
+                var details=[stream.quality,stream._notflixResolution==="unknown"?"Resolución no indicada":"",stream.behaviorHints&&stream.behaviorHints.notWebReady?"No preparado para web":"",isTorrent(stream)?"BitTorrent":"HTTP"].filter(Boolean).join(" · ");
+                if(details)row.appendChild(node("p","catalog-overview",details));
+                if(stream.url&&/^https?:\/\//i.test(stream.url)){var play=node("button","catalog-select","Reproducir");play.addEventListener("click",function(){w.NotflixPlayer.play(stream.url,undefined,watchMedia);});row.appendChild(play);}
+                else if(isTorrent(stream)){var torrentPlay=node("button","catalog-select","Reproducir torrent");torrentPlay.addEventListener("click",function(){w.NotflixPlayer.playTorrent(stream,watchMedia);});row.appendChild(torrentPlay);}
+                else row.appendChild(node("p","catalog-overview","Esta fuente no contiene una URL reproducible."));
+                list.appendChild(row);
+              });
+            }
+            ["4k","1080p","720p","other","unknown"].forEach(function(key){
+              var tab=node("button","source-resolution-tab",labels[key]+" ("+buckets[key].length+")");
+              tab.addEventListener("click",function(){
+                active=key;
+                var all=tabs.querySelectorAll("button"),i;
+                for(i=0;i<all.length;i++)all[i].className=all[i]===tab?"source-resolution-tab selected":"source-resolution-tab";
+                renderTab();
+              });
+              if(key===active)tab.className+=" selected";tabs.appendChild(tab);
+            });
+            sourceBox.appendChild(tabs);sourceBox.appendChild(summary);sourceBox.appendChild(list);renderTab();
             if(warnings&&warnings.length)sourceBox.appendChild(node("p","catalog-overview","Avisos: "+warnings.join(" | ")));
           }
           sources.disabled=false; if(w.NotflixRemote)w.NotflixRemote.refresh();
-        });
+        }
+        if(current.catalog.type==="series"){
+          var pendingQueries=2,combinedStreams=[],queryWarnings=[];
+          function mergeQuery(error,streams,warnings){
+            if(error)queryWarnings.push(error.message);
+            if(streams&&streams.length)combinedStreams=combinedStreams.concat(streams);
+            if(warnings&&warnings.length)queryWarnings=queryWarnings.concat(warnings);
+            pendingQueries--;
+            if(!pendingQueries){
+              renderStreams(!combinedStreams.length&&queryWarnings.length?new Error(queryWarnings.join(" | ")):null,combinedStreams,queryWarnings);
+            }
+          }
+          // Streailer only returns trailer/recap items for episode 1 of a season.
+          w.NotflixStremio.getStreams(type,imdb,selectedSeason,selectedEpisode,mergeQuery,{exclude:["org.streailer.trailer"]});
+          w.NotflixStremio.getStreams(type,imdb,selectedSeason,1,mergeQuery,{only:"org.streailer.trailer"});
+        }else{
+          w.NotflixStremio.getStreams(type,imdb,selectedSeason,selectedEpisode,renderStreams);
+        }
       });
     });
     var favoriteMedia = { provider:"stremio", type:current.catalog.type === "series" ? "tv" : "movie", id:String(meta.id || ""), imdbId:meta.imdb_id || (/^tt\\d+$/.test(meta.id || "") ? meta.id : ""), title:meta.name || "Sin título", poster:meta.poster || "", addonId:current.addon.id, catalogId:current.catalog.id, catalogType:current.catalog.type, meta:meta };
@@ -416,7 +501,8 @@
     function refreshFavoriteButton() { favoriteButton.textContent = w.NotflixFavorites && w.NotflixFavorites.has(favoriteMedia) ? "♥ Quitar de favoritos" : "♡ Añadir a favoritos"; }
     refreshFavoriteButton();
     favoriteButton.addEventListener("click", function () { if (w.NotflixFavorites) w.NotflixFavorites.toggle(favoriteMedia); refreshFavoriteButton(); });
-    card.appendChild(favoriteButton);
+    actions.appendChild(favoriteButton);
+    actions.appendChild(sources);
     if (current.catalog.type !== "series" && w.NotflixWatchProgress && w.NotflixWatchProgress.get(favoriteMedia)) {
       var removeResumeButton = node("button", "catalog-select resume-remove-detail", "Quitar de Seguir viendo");
       removeResumeButton.type = "button";
@@ -425,9 +511,11 @@
         removeResumeButton.textContent = "Quitada de Seguir viendo";
         removeResumeButton.disabled = true;
       });
-      card.appendChild(removeResumeButton);
+      actions.appendChild(removeResumeButton);
     }
-    card.appendChild(sources); card.appendChild(sourceBox); card.appendChild(back);
+    card.appendChild(backBar); card.appendChild(hero); card.appendChild(actions);
+    if (episodeSelectors) card.appendChild(episodeSelectors);
+    card.appendChild(sourceBox);
     layout.appendChild(card); layout.appendChild(related); root.appendChild(layout);
     if (w.NotflixCatalog && w.NotflixCatalog.loadRelatedByImdb) {
       resolveImdb(meta, function (relatedError, relatedImdb) {

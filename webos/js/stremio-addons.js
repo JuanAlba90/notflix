@@ -137,13 +137,21 @@
     var query = addon.url.indexOf("?") >= 0 ? addon.url.substring(addon.url.indexOf("?")) : "";
     return base + "/stream/" + type + "/" + encodePath(id) + ".json" + query;
   }
-  function getStreams(type, imdbId, season, episode, done) {
+  function getStreams(type, imdbId, season, episode, done, filter) {
     var addons = read(), eligible = [], i, pending, results = [], errors = [];
     var resourceType = type === "tv" ? "series" : "movie";
+    filter = filter || {};
+    var filteredRequest = !!(filter.only || (filter.exclude && filter.exclude.length));
     for (i = 0; i < addons.length; i += 1) {
+      if (filter.only && addons[i].id !== filter.only) { continue; }
+      if (filter.exclude && filter.exclude.indexOf(addons[i].id) >= 0) { continue; }
       if (supports(addons[i], "stream", resourceType, imdbId)) { eligible.push(addons[i]); }
     }
-    if (!eligible.length) { done(new Error("No hay complementos instalados compatibles con " + resourceType + ".")); return; }
+    if (!eligible.length) {
+      if (filteredRequest) { done(null, [], []); }
+      else { done(new Error("No hay complementos instalados compatibles con " + resourceType + ".")); }
+      return;
+    }
     pending = eligible.length;
     eligible.forEach(function (addon) {
       var mediaId = resourceType === "series" ? imdbId + ":" + (season || 1) + ":" + (episode || 1) : imdbId;
@@ -171,6 +179,8 @@
     if (button) { button.addEventListener("click", function () { add(); }); }
     var nuvio = d.getElementById("stremio-nuvio-install");
     if (nuvio) { nuvio.addEventListener("click", function () { add("https://catalog.nuvio.tv/%7B%22language%22%3A%22es-ES%22%2C%22region%22%3A%22ES%22%7D/manifest.json"); }); }
+    var streailer = d.getElementById("stremio-streailer-install");
+    if (streailer) { streailer.addEventListener("click", function () { add("https://streailer.elfhosted.com/%7B%22language%22%3A%22en-US%22%2C%22externalLink%22%3Afalse%2C%22showRecap%22%3Atrue%2C%22onlyRecaps%22%3Afalse%7D/manifest.json"); }); }
     render();
   }
   function getCatalogs() {
