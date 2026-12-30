@@ -533,3 +533,31 @@ button:focus{filter:brightness(1.16)}
   min-height:48px!important;margin:0 12px 12px 0!important;padding:0 18px!important;
 }
 #view-detail .detail-trailer-frame{display:none!important}
+
+
+/* 0.36.27 — remove the frame from Stremio detail views as well as the standalone detail view.
+   Stremio catalogue details are rendered inside #stremio-catalog-results / #catalog-results,
+   not inside #view-detail. */
+#stremio-catalog-results .catalog-detail-layout,
+#stremio-catalog-results .catalog-detail,
+#stremio-catalog-results .detail-hero,
+#catalog-results .catalog-detail-layout,
+#catalog-results .catalog-detail,
+#catalog-results .detail-hero,
+#view-search #stremio-catalog-results .catalog-detail-layout,
+#view-search #stremio-catalog-results .catalog-detail,
+#view-search #stremio-catalog-results .detail-hero{
+  border:0!important;
+  outline:0!important;
+  box-shadow:none!important;
+}
+#stremio-catalog-results .catalog-detail:before,
+#catalog-results .catalog-detail:before,
+#view-search #stremio-catalog-results .catalog-detail:before{
+  display:none!important;
+}
+#stremio-catalog-results .detail-hero,
+#catalog-results .detail-hero,
+#view-search #stremio-catalog-results .detail-hero{
+  border-radius:0!important;
+}
