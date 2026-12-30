@@ -171,6 +171,8 @@
     if (button) { button.addEventListener("click", function () { add(); }); }
     var nuvio = d.getElementById("stremio-nuvio-install");
     if (nuvio) { nuvio.addEventListener("click", function () { add("https://catalog.nuvio.tv/%7B%22language%22%3A%22es-ES%22%2C%22region%22%3A%22ES%22%7D/manifest.json"); }); }
+    var streailer = d.getElementById("stremio-streailer-install");
+    if (streailer) { streailer.addEventListener("click", function () { add("https://streailer.elfhosted.com/%7B%22language%22%3A%22en-US%22%2C%22externalLink%22%3Afalse%2C%22showRecap%22%3Atrue%2C%22onlyRecaps%22%3Afalse%7D/manifest.json"); }); }
     render();
   }
   function getCatalogs() {
