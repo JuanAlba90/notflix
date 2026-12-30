@@ -176,7 +176,7 @@
       favoriteButton.onclick = function () { if (w.NotflixFavorites) w.NotflixFavorites.toggle(favoriteMedia); refreshFavoriteButton(); };
     }
     refreshFavoriteButton();
-    card.appendChild(title); card.appendChild(meta); card.appendChild(imdbRatingNode);
+    card.appendChild(back); card.appendChild(title); card.appendChild(meta); card.appendChild(imdbRatingNode);
     if (item.poster_path) {
       var poster = d.createElement("img");
       poster.className = "detail-poster";
@@ -340,7 +340,6 @@
     });
     card.appendChild(streamsButton);
     card.appendChild(streamsOutput);
-    card.appendChild(back);
     layout.appendChild(card);
     layout.appendChild(related);
     node.appendChild(layout);
