@@ -176,7 +176,7 @@
       favoriteButton.onclick = function () { if (w.NotflixFavorites) w.NotflixFavorites.toggle(favoriteMedia); refreshFavoriteButton(); };
     }
     refreshFavoriteButton();
-    card.appendChild(back); card.appendChild(title); card.appendChild(meta); card.appendChild(imdbRatingNode);
+    card.appendChild(title); card.appendChild(meta); card.appendChild(imdbRatingNode);
     if (item.poster_path) {
       var poster = d.createElement("img");
       poster.className = "detail-poster";
@@ -285,28 +285,38 @@
           else if (streamError) streamsOutput.textContent = streamError.message;
           else if (!streams.length) streamsOutput.textContent = "Los complementos no han devuelto fuentes para este episodio.";
           else {
-            var buckets = { "1080p": [], "4k": [] }, activeTab = "1080p";
+            var buckets = { "4k": [], "1080p": [], "720p": [], "other": [], "unknown": [] };
+            var resolutionLabels = { "4k": "4K", "1080p": "1080p", "720p": "720p", "other": "Otras", "unknown": "Sin identificar" };
             streams.forEach(function (stream) {
-              var text = [stream.name, stream.title, stream.description, stream.quality, stream.release, stream.filename,
-                stream.behaviorHints && stream.behaviorHints.filename, stream.behaviorHints && stream.behaviorHints.videoSize].join(" ").toLowerCase();
-              var is4k = /(^|[^a-z0-9])(4k|2160p|2160|uhd|ultra[ -]?hd)([^a-z0-9]|$)/i.test(text);
-              var is1080 = /(^|[^a-z0-9])(1080p|1080i|full[ -]?hd|fhd)([^a-z0-9]|$)/i.test(text);
-              buckets[is4k ? "4k" : "1080p"].push(stream);
-              if (!is4k && !is1080) stream._notflixUnclassified = true;
+              var text = [stream.name, stream.title, stream.description, stream.quality, stream.resolution,
+                stream.release, stream.filename, stream.height,
+                stream.behaviorHints && stream.behaviorHints.filename].join(" ").toLowerCase();
+              var resolution = "unknown";
+              if (/(^|[^a-z0-9])(4k|2160p?|uhd|ultra[ -]?hd)([^a-z0-9]|$)/i.test(text)) resolution = "4k";
+              else if (/(^|[^a-z0-9])(1080p?|1080i|full[ -]?hd|fhd)([^a-z0-9]|$)/i.test(text)) resolution = "1080p";
+              else if (/(^|[^a-z0-9])(720p?|720i|hd)([^a-z0-9]|$)/i.test(text)) resolution = "720p";
+              else if (/(^|[^a-z0-9])(1440p?|576p?|576i|480p?|480i|360p?|240p?|sd|dvd)([^a-z0-9]|$)/i.test(text)) resolution = "other";
+              stream._notflixResolution = resolution;
+              buckets[resolution].push(stream);
             });
+            var activeTab = buckets["1080p"].length ? "1080p" :
+              buckets["4k"].length ? "4k" : buckets["720p"].length ? "720p" :
+              buckets.other.length ? "other" : "unknown";
             var tabs = d.createElement("div"), list = d.createElement("div"), summary = d.createElement("p");
             tabs.className = "source-resolution-tabs"; list.className = "source-resolution-list"; summary.className = "catalog-meta";
             function renderSourceTab() {
               list.innerHTML = "";
               var selected = buckets[activeTab];
-              summary.textContent = selected.length + " fuente(s) en " + (activeTab === "4k" ? "4K" : "1080p") + (episodeLabelText || "") + ".";
-              if (!selected.length) { list.appendChild(d.createElement("p")).textContent = "No se han encontrado fuentes clasificadas en esta resolución."; return; }
+              summary.textContent = selected.length + " fuente(s) · " + resolutionLabels[activeTab] + (episodeLabelText || "") + ".";
+              if (!selected.length) { list.appendChild(d.createElement("p")).textContent = "No se han encontrado fuentes en esta resolución."; return; }
               selected.forEach(function (stream) {
                 var row = d.createElement("div"), label = d.createElement("p"), details = d.createElement("p");
                 row.className = "catalog-stream"; label.className = "catalog-meta";
                 label.textContent = (stream.name || stream._addonName || "Fuente") + (stream.title ? " · " + stream.title : "");
                 details.className = "catalog-overview";
-                details.textContent = [stream.quality, stream._notflixUnclassified ? "Resolución no indicada; agrupada en 1080p" : "", stream.behaviorHints && stream.behaviorHints.notWebReady ? "No preparado para web" : "", stream.infoHash ? "Torrent BitTorrent" : ""].filter(Boolean).join(" · ");
+                details.textContent = [stream.quality, stream._notflixResolution === "unknown" ? "Resolución no indicada" : "",
+                  stream.behaviorHints && stream.behaviorHints.notWebReady ? "No preparado para web" : "",
+                  stream.infoHash ? "Torrent BitTorrent" : ""].filter(Boolean).join(" · ");
                 row.appendChild(label); if (details.textContent) row.appendChild(details);
                 if (stream.url && /^https?:\/\//i.test(stream.url)) {
                   var play = d.createElement("button"); play.className = "catalog-select"; play.textContent = "Reproducir";
@@ -318,14 +328,20 @@
                 list.appendChild(row);
               });
             }
-            ["1080p", "4k"].forEach(function (resolution) {
+            ["4k", "1080p", "720p", "other", "unknown"].forEach(function (resolution) {
               var tab = d.createElement("button"); tab.type = "button"; tab.className = "source-resolution-tab";
-              tab.textContent = resolution === "4k" ? "4K (" + buckets["4k"].length + ")" : "1080p (" + buckets["1080p"].length + ")";
+              tab.textContent = resolutionLabels[resolution] + " (" + buckets[resolution].length + ")";
               tab.addEventListener("click", function () {
                 activeTab = resolution;
                 var all = tabs.querySelectorAll("button"), i;
                 for (i = 0; i < all.length; i++) all[i].className = all[i] === tab ? "source-resolution-tab selected" : "source-resolution-tab";
                 renderSourceTab();
+              });
+              if (resolution === activeTab) tab.className += " selected";
+              tabs.appendChild(tab);
+            });
+            streamsOutput.appendChild(tabs); streamsOutput.appendChild(summary); streamsOutput.appendChild(list);
+            renderSourceTab();
               });
               if (resolution === activeTab) tab.className += " selected";
               tabs.appendChild(tab);
@@ -338,6 +354,10 @@
         });
       });
     });
+    var backBar = d.createElement("div");
+    backBar.className = "catalog-detail-backbar";
+    backBar.appendChild(back);
+    card.appendChild(backBar);
     card.appendChild(streamsButton);
     card.appendChild(streamsOutput);
     layout.appendChild(card);

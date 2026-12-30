@@ -140,3 +140,56 @@ html,body,#app{background:#080808!important;color:#f2f2f2!important}
   flex-basis:230px!important;-webkit-flex-basis:230px!important;width:230px!important;min-width:230px!important;height:345px!important
  }
 }
+
+
+/* 0.36.24 — navegación de ficha, clasificación de fuentes y filas de catálogos. */
+.catalog-detail-backbar{
+  position:sticky!important;top:0!important;z-index:30!important;
+  display:block!important;margin:12px 0 14px!important;padding:8px 0!important;
+  background:rgba(17,17,17,.97)!important;
+}
+.catalog-detail-backbar .catalog-select{margin:0!important}
+.catalog-open-poster{
+  display:flex!important;display:-webkit-flex!important;
+  flex:0 0 150px!important;-webkit-flex:0 0 150px!important;
+  width:150px!important;min-width:150px!important;height:225px!important;
+  box-sizing:border-box!important;align-items:center!important;justify-content:center!important;
+  margin:0 15px 0 0!important;padding:18px!important;
+  border:1px solid #555!important;border-radius:12px!important;
+  background:#181818!important;color:#fff!important;
+  white-space:normal!important;text-align:center!important;
+  font-size:21px!important;font-weight:700!important;line-height:1.25!important;
+}
+.catalog-open-poster:focus{
+  outline:0!important;border:1px solid #fff!important;border-radius:12px!important;
+  box-shadow:0 0 0 2px #fff!important;background:#252525!important;
+}
+#app #view-search .catalog-open-poster{
+  flex-basis:260px!important;-webkit-flex-basis:260px!important;
+  width:260px!important;min-width:260px!important;height:390px!important;
+  margin:0 22px 30px 0!important;border-radius:14px!important;
+}
+#app #view-search .catalog-open-poster:focus{border-radius:14px!important}
+#app #view-search .source-resolution-tabs{
+  display:flex!important;display:-webkit-flex!important;flex-wrap:wrap!important;
+  gap:10px!important;
+}
+#app #view-search .source-resolution-tab{min-width:145px!important;padding:10px 16px!important}
+#app #view-search .catalog-detail-backbar{background:rgba(17,17,17,.97)!important}
+#app #view-search #catalog-results .catalog-poster:focus,
+#app #view-catalog #browse-results .catalog-poster:focus,
+#app #view-catalog .catalog-page-grid .catalog-poster:focus,
+#app #view-home .catalog-rail .catalog-poster:focus,
+#app .home-poster:focus,
+#app .resume-poster:focus{
+  outline:0!important;outline-offset:0!important;border:0!important;
+  border-radius:14px!important;
+  box-shadow:0 0 0 3px #fff,0 10px 28px rgba(0,0,0,.72)!important;
+  transform:scale(1.025)!important;
+}
+@media(max-height:820px){
+  #app #view-search .catalog-open-poster{
+    flex-basis:230px!important;-webkit-flex-basis:230px!important;
+    width:230px!important;min-width:230px!important;height:345px!important;
+  }
+}
