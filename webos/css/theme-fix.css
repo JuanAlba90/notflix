@@ -195,3 +195,40 @@ html,body,#app{background:#080808!important;color:#f2f2f2!important}
     width:230px!important;min-width:230px!important;height:345px!important;
   }
 }
+
+
+/* 0.36.28 — remove the complete Stremio detail card frame in every entry point. */
+#view-detail .catalog-detail,#view-search #catalog-results .catalog-detail,#view-search #stremio-catalog-results .catalog-detail,#view-catalog #browse-results .catalog-detail,#view-catalog #stremio-catalog-results .catalog-detail,#stremio-catalog-results .catalog-detail,#catalog-results .catalog-detail{
+ border:0!important;outline:0!important;box-shadow:none!important;border-radius:0!important;background:transparent!important;
+}
+#view-detail .catalog-detail:before,#view-search #catalog-results .catalog-detail:before,#view-search #stremio-catalog-results .catalog-detail:before,#view-catalog #browse-results .catalog-detail:before,#view-catalog #stremio-catalog-results .catalog-detail:before,#stremio-catalog-results .catalog-detail:before,#catalog-results .catalog-detail:before{display:none!important;content:none!important}
+#view-detail .catalog-detail-layout,#view-search #catalog-results .catalog-detail-layout,#view-search #stremio-catalog-results .catalog-detail-layout,#view-catalog #browse-results .catalog-detail-layout,#view-catalog #stremio-catalog-results .catalog-detail-layout,#stremio-catalog-results .catalog-detail-layout,#catalog-results .catalog-detail-layout,#view-detail #detail-content{
+ border:0!important;outline:0!important;box-shadow:none!important;background:transparent!important;
+}
+#view-detail .detail-hero,#view-search #catalog-results .detail-hero,#view-search #stremio-catalog-results .detail-hero,#view-catalog #browse-results .detail-hero,#view-catalog #stremio-catalog-results .detail-hero,#stremio-catalog-results .detail-hero,#catalog-results .detail-hero{border:0!important;outline:0!important;box-shadow:none!important}
+#view-detail .catalog-detail-backbar,#view-search #catalog-results .catalog-detail-backbar,#view-search #stremio-catalog-results .catalog-detail-backbar,#view-catalog #stremio-catalog-results .catalog-detail-backbar{border:0!important;outline:0!important;box-shadow:none!important}
+/* 0.36.28 — custom language picker, no native operating-system select. */
+#view-player .player-audio-native{display:none!important;visibility:hidden!important;width:0!important;height:0!important}
+#view-player .player-audio-picker{position:relative;display:flex;align-items:center;margin:0 12px;z-index:12}
+#view-player .player-audio-button{display:flex!important;align-items:center;gap:12px;min-width:245px;max-width:360px;min-height:50px;padding:8px 15px!important;border:0!important;border-radius:12px!important;background:rgba(255,255,255,.10)!important;color:#fff!important;text-align:left;box-shadow:none!important;outline:0!important}
+#view-player .player-audio-button:disabled{opacity:.62}
+#view-player .player-audio-caption{font-size:12px;letter-spacing:.7px;text-transform:uppercase;color:#aaa}
+#view-player .player-audio-button strong{font-size:16px;font-weight:700;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#view-player .player-audio-chevron{font-size:19px;color:#ddd}
+#view-player .player-audio-menu{position:absolute;left:0;bottom:calc(100% + 10px);min-width:100%;max-width:390px;max-height:300px;overflow-y:auto;padding:7px;border:0!important;border-radius:14px;background:rgba(18,18,18,.98);box-shadow:0 12px 32px rgba(0,0,0,.65);z-index:30}
+#view-player .player-audio-menu[hidden]{display:none!important}
+#view-player .player-audio-option{display:block!important;width:100%;min-height:46px;margin:2px 0;padding:9px 14px!important;border:0!important;border-radius:9px!important;background:transparent!important;color:#eee!important;text-align:left;font-size:16px;box-shadow:none!important;outline:0!important}
+#view-player .player-audio-option.selected{background:rgba(255,255,255,.16)!important;color:#fff!important}
+#view-player .player-audio-option:focus{background:#fff!important;color:#000!important;outline:0!important;box-shadow:none!important}
+#view-player .player-topbar{justify-content:flex-start!important}
+#view-player #player-status{position:absolute!important;left:calc(4vw + 70px)!important;right:4vw!important;width:auto!important;max-width:none!important;margin:0!important;padding:0 10px!important;text-align:center!important;line-height:1.35!important}
+#view-player .player-controls,#view-player .player-topbar{border:0!important;outline:0!important;box-shadow:none!important}
+#view-player .player-control,#view-player .player-back,#view-player .player-control:focus,#view-player .player-back:focus,#view-player .player-control:active,#view-player .player-back:active{border:0!important;outline:0!important;outline-offset:0!important;box-shadow:none!important}
+#view-player .player-control:focus,#view-player .player-back:focus{filter:brightness(1.22)!important;transform:scale(1.06)!important}
+#view-player .player-play{border:0!important;outline:0!important;box-shadow:none!important}
+#view-player .player-range:focus{outline:0!important;box-shadow:none!important}
+#view-player .player-extra-controls{gap:10px}
+#view-player .player-audio-picker{margin-right:18px}
+#view-player .player-extra-controls select{display:none!important}
+/* Embedded YouTube player: keep its viewport visible on all detail screens. */
+#view-detail .detail-trailer-frame,#view-search .detail-trailer-frame,#view-catalog .detail-trailer-frame{display:block!important;width:100%!important;height:520px!important;border:0!important;background:#000!important}
