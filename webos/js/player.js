@@ -3,7 +3,7 @@
   var video, label, lastView = "home", torrentActive = false, activeMedia = null, lastProgressSave = 0, restoreDone = false;
   var resumeTarget = null, resumeAttempts = 0;
   var statsTimer = null, waitingTimer = null, preparingTorrent = false;
-  var progress, timeLabel, playButton, audioSelect, audioHint;
+  var progress, timeLabel, playButton, audioSelect, audioHint, audioPickerButton, audioPickerCurrent, audioPickerMenu;
   var audioList = null, audioRefreshTimer = null, fitMode = 0;
   var AUDIO_PREF = "notflix.webos.preferredAudioLanguage";
   var AUDIO_INDEX_PREF = "notflix.webos.preferredAudioTrackIndex";
@@ -142,6 +142,48 @@
     if (language === "pt" || language.indexOf("por") === 0 || language.indexOf("portuguese") >= 0) return "Português";
     return name || ("Pista de audio " + (index + 1));
   }
+  function renderAudioPicker() {
+    if (!audioPickerButton || !audioPickerCurrent || !audioPickerMenu) return;
+    var tracks = audioTracks(), count = tracks ? tracks.length : 0, selected = audioSelect ? Number(audioSelect.value) : -1;
+    audioPickerMenu.innerHTML = "";
+    if (!count) {
+      audioPickerCurrent.textContent = "Audio integrado";
+      audioPickerButton.disabled = true;
+      return;
+    }
+    if (selected < 0 || selected >= count) selected = 0;
+    audioPickerCurrent.textContent = displayTrackName(tracks[selected], selected);
+    audioPickerButton.disabled = count < 2;
+    for (var i = 0; i < count; i++) {
+      var option = d.createElement("button");
+      option.type = "button";
+      option.className = "player-audio-option" + (i === selected ? " selected" : "");
+      option.setAttribute("data-audio-index", String(i));
+      option.setAttribute("aria-pressed", i === selected ? "true" : "false");
+      option.textContent = displayTrackName(tracks[i], i);
+      audioPickerMenu.appendChild(option);
+    }
+  }
+  function closeAudioPicker(returnFocus) {
+    if (!audioPickerMenu || !audioPickerButton) return;
+    audioPickerMenu.hidden = true;
+    audioPickerMenu.classList.remove("open");
+    audioPickerButton.setAttribute("aria-expanded", "false");
+    if (returnFocus) audioPickerButton.focus();
+    if (w.NotflixRemote) w.NotflixRemote.refresh();
+  }
+  function toggleAudioPicker() {
+    if (!audioPickerMenu || !audioPickerButton || audioPickerButton.disabled) return;
+    var opening = audioPickerMenu.hidden;
+    audioPickerMenu.hidden = !opening;
+    audioPickerMenu.classList.toggle("open", opening);
+    audioPickerButton.setAttribute("aria-expanded", opening ? "true" : "false");
+    if (opening) {
+      var selected = audioPickerMenu.querySelector(".player-audio-option.selected") || audioPickerMenu.querySelector(".player-audio-option");
+      if (selected) selected.focus();
+    } else audioPickerButton.focus();
+    if (w.NotflixRemote) w.NotflixRemote.refresh();
+  }
   function refreshAudioTracks() {
     var tracks = audioTracks(), i, track, option, selected = -1, count = tracks ? tracks.length : 0;
     if (!audioSelect) return;
@@ -221,6 +263,7 @@
     resetResume(media);
     video.src = url; video.load();
     if (audioSelect) { audioSelect.disabled = true; audioSelect.innerHTML = ""; }
+     closeAudioPicker(false); renderAudioPicker();
     status("Abriendo fuente de vídeo…");
     if (torrentActive) startStats();
     var promise = video.play();
@@ -288,6 +331,24 @@
   function init() {
     video = byId("video-player"); label = byId("player-status"); progress = byId("player-progress");
     timeLabel = byId("player-time"); playButton = byId("player-play"); audioSelect = byId("player-audio"); audioHint = byId("player-audio-hint");
+     audioPickerButton = byId("player-audio-button"); audioPickerCurrent = byId("player-audio-current"); audioPickerMenu = byId("player-audio-menu");
+     if (audioPickerButton) audioPickerButton.addEventListener("click", toggleAudioPicker);
+     if (audioPickerMenu) audioPickerMenu.addEventListener("click", function (event) {
+       var option = event.target && event.target.closest ? event.target.closest("[data-audio-index]") : null;
+       if (!option) return;
+       selectAudioTrack(Number(option.getAttribute("data-audio-index")), true);
+       closeAudioPicker(true);
+     });
+     if (audioPickerMenu) audioPickerMenu.addEventListener("keydown", function (event) {
+       var key = event.keyCode || event.which, options = audioPickerMenu.querySelectorAll(".player-audio-option"), i, active = d.activeElement;
+       if (key === 27 || key === 461 || key === 413) { closeAudioPicker(true); event.preventDefault(); event.stopPropagation(); return; }
+       if (key === 38 || key === 40) {
+         for (i = 0; i < options.length; i++) if (options[i] === active) break;
+         i = Math.max(0, Math.min(options.length - 1, i + (key === 38 ? -1 : 1)));
+         if (options[i]) options[i].focus();
+         event.preventDefault(); event.stopPropagation();
+       }
+     });
     byId("play-url").addEventListener("click", function () { play(byId("media-url").value, "settings"); });
     byId("player-play").addEventListener("click", togglePlay);
     byId("player-rewind").addEventListener("click", function () { video.currentTime = Math.max(0, video.currentTime - 10); updateClock(); });
