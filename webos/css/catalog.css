@@ -489,3 +489,47 @@ button:focus{filter:brightness(1.16)}
   border:1px solid #fff!important;border-radius:10px!important;background:#fff!important;
   color:#111!important;font-size:17px!important;font-weight:700!important;
 }
+
+
+/* 0.36.26 — remove detail frame and provide spacing without flex-gap (webOS 4 / Chromium 53). */
+#view-detail #detail-content,
+#view-detail .catalog-detail,
+#view-detail .catalog-detail-layout{
+  border:0!important;outline:0!important;box-shadow:none!important;
+}
+#view-detail .detail-hero{
+  border:0!important;
+}
+#view-detail .detail-genres,
+#view-detail .detail-actions,
+#view-detail .detail-trailer-buttons,
+#view-detail .source-resolution-tabs,
+#view-detail .detail-episode-selectors{
+  gap:0!important;
+}
+#view-detail .detail-genre{
+  margin:0 9px 9px 0!important;
+}
+#view-detail .detail-actions .catalog-select,
+#view-detail .detail-actions button,
+#view-detail .detail-trailer-buttons .detail-trailer-button,
+#view-detail .source-resolution-tabs .source-resolution-tab,
+#view-detail .detail-episode-selectors select,
+#view-detail .detail-episode-selectors button{
+  margin:0 12px 12px 0!important;
+}
+#view-detail .catalog-detail-backbar .catalog-select,
+#view-detail .detail-source-search{
+  margin:0 14px 18px 0!important;
+}
+#view-detail .catalog-detail>select.catalog-select{
+  margin:8px 14px 18px 0!important;
+}
+#view-detail .detail-trailer-panel{
+  border:0!important;border-radius:0!important;background:transparent!important;
+  padding:12px 0!important;margin:14px 0 24px!important;
+}
+#view-detail .detail-trailer-panel button{
+  min-height:48px!important;margin:0 12px 12px 0!important;padding:0 18px!important;
+}
+#view-detail .detail-trailer-frame{display:none!important}
