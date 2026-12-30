@@ -471,3 +471,21 @@ button:focus{filter:brightness(1.16)}
   #view-detail .detail-hero-info h2{font-size:36px!important}
   #view-detail .detail-trailer-frame{height:400px!important}
 }
+
+#view-detail .detail-episode-selectors{
+  display:flex!important;display:-webkit-flex!important;align-items:center!important;
+  flex-wrap:wrap!important;gap:12px!important;margin:0 0 20px!important;
+  padding:18px 0!important;border-top:1px solid rgba(255,255,255,.12)!important;
+}
+#view-detail .detail-episode-selectors .catalog-meta{margin:0!important;color:#ddd!important;font-size:17px!important}
+#view-detail .detail-episode-selectors select{
+  min-width:190px!important;min-height:48px!important;padding:0 14px!important;
+  border:1px solid #555!important;border-radius:9px!important;background:#191919!important;color:#fff!important;
+}
+#view-detail .catalog-detail-layout>.catalog-detail{min-width:0!important}
+#view-detail .catalog-detail-layout>.catalog-related{min-width:0!important}
+#view-detail .detail-source-search{
+  min-height:50px!important;margin:0 0 18px!important;padding:0 22px!important;
+  border:1px solid #fff!important;border-radius:10px!important;background:#fff!important;
+  color:#111!important;font-size:17px!important;font-weight:700!important;
+}
