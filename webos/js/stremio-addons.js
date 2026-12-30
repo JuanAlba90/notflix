@@ -137,13 +137,16 @@
     var query = addon.url.indexOf("?") >= 0 ? addon.url.substring(addon.url.indexOf("?")) : "";
     return base + "/stream/" + type + "/" + encodePath(id) + ".json" + query;
   }
-  function getStreams(type, imdbId, season, episode, done) {
+  function getStreams(type, imdbId, season, episode, done, filter) {
     var addons = read(), eligible = [], i, pending, results = [], errors = [];
     var resourceType = type === "tv" ? "series" : "movie";
+    filter = filter || {};
     for (i = 0; i < addons.length; i += 1) {
+      if (filter.only && addons[i].id !== filter.only) { continue; }
+      if (filter.exclude && filter.exclude.indexOf(addons[i].id) >= 0) { continue; }
       if (supports(addons[i], "stream", resourceType, imdbId)) { eligible.push(addons[i]); }
     }
-    if (!eligible.length) { done(new Error("No hay complementos instalados compatibles con " + resourceType + ".")); return; }
+    if (!eligible.length) { done(null, [], []); return; }
     pending = eligible.length;
     eligible.forEach(function (addon) {
       var mediaId = resourceType === "series" ? imdbId + ":" + (season || 1) + ":" + (episode || 1) : imdbId;
