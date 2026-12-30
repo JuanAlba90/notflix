@@ -402,25 +402,33 @@
           else if(!streams.length)sourceBox.textContent="Los complementos no han devuelto fuentes para este episodio.";
           else{
             var regular=[], trailers=[];
+            var trailerWarnings=[];
             function getYoutubeId(stream){
               var id=stream&&(stream.ytId||stream.yt_id||stream.youtubeId||stream.youtube_id), url=stream&&stream.url, match;
               if(!id&&url&&/(youtube\.com\/(?:watch\?v=|embed\/)|youtu\.be\/)/i.test(url)){
-                match=url.match(/(?:[?&]v=|youtu\.be\/|youtube\.com\/embed\/)([A-Za-z0-9_-]{6,})/i);
+                match=url.match(/(?:[?&]v=|youtu\.be\/|youtube\.com\/embed\/)([A-Za-z0-9_-]{11})(?:[^A-Za-z0-9_-]|$)/i);
                 if(match)id=match[1];
               }
-              return id?String(id).replace(/[^A-Za-z0-9_-]/g,""):"";
+              if(!id)return "";
+              id=String(id).replace(/^\s+|\s+$/g,"");
+              return /^[A-Za-z0-9_-]{11}$/.test(id)?id:"";
             }
-            streams.forEach(function(stream){var id=getYoutubeId(stream);if(id){stream._notflixYoutubeId=id;trailers.push(stream);}else regular.push(stream);});
+            streams.forEach(function(stream){
+              var rawId=stream&&(stream.ytId||stream.yt_id||stream.youtubeId||stream.youtube_id), id=getYoutubeId(stream);
+              if(id){stream._notflixYoutubeId=id;trailers.push(stream);}
+              else if(rawId){trailerWarnings.push("Streailer devolvió un ID de YouTube no válido ("+String(rawId)+") en "+(stream._addonName||"un complemento")+".");}
+              else regular.push(stream);
+            });
             if(trailers.length){
               sourceBox.appendChild(node("h3","detail-section-title",current.catalog.type==="series"?"Tráilers y resúmenes":"Tráiler"));
               var trailerButtons=node("div","detail-trailer-buttons"), trailerPanel=node("div","detail-trailer-panel");
               trailerPanel.style.display="none";
               trailers.forEach(function(stream,index){
-                var button=node("button","catalog-select detail-trailer-button",stream.title||stream.name||(current.catalog.type==="series"?"Tráiler / resumen "+(index+1):"Ver tráiler"));
+                var button=node("button","catalog-select detail-trailer-button",(stream.title||stream.name||(current.catalog.type==="series"?"Tráiler / resumen "+(index+1):"Ver tráiler"))+" · "+(stream._addonName||"Streailer"));
                 button.addEventListener("click",function(){
                   trailerPanel.innerHTML="";
                   trailerPanel.style.display="block";
-                  var message=node("p","catalog-meta","Abriendo el tráiler en la aplicación YouTube del televisor…");
+                  var message=node("p","catalog-meta","Enviando el vídeo "+stream._notflixYoutubeId+" a YouTube…");
                   var close=node("button","catalog-select detail-trailer-close","Cerrar");
                   close.addEventListener("click",function(){trailerPanel.style.display="none";trailerPanel.innerHTML="";});
                   trailerPanel.appendChild(message);
@@ -428,7 +436,7 @@
                   if(w.webOS&&w.webOS.service&&typeof w.webOS.service.request==="function"){
                     w.webOS.service.request("luna://com.webos.applicationManager/launch",{
                       parameters:{id:"youtube.leanback.v4",params:{contentTarget:"v="+stream._notflixYoutubeId}},
-                      onSuccess:function(){},
+                      onSuccess:function(){message.textContent="Solicitud enviada a YouTube (ID "+stream._notflixYoutubeId+"). webOS no confirma que el vídeo exista ni que pueda reproducirse.";},
                       onFailure:function(error){
                         message.textContent="No se ha podido abrir YouTube. Comprueba que la aplicación oficial está instalada en el televisor.";
                         if(error&&error.errorText)message.textContent+=" "+error.errorText;
@@ -489,6 +497,7 @@
               if(key===active)tab.className+=" selected";tabs.appendChild(tab);
             });
             sourceBox.appendChild(tabs);sourceBox.appendChild(summary);sourceBox.appendChild(list);renderTab();
+            if(trailerWarnings.length)warnings=(warnings||[]).concat(trailerWarnings);
             if(warnings&&warnings.length)sourceBox.appendChild(node("p","catalog-overview","Avisos: "+warnings.join(" | ")));
           }
           sources.disabled=false; if(w.NotflixRemote)w.NotflixRemote.refresh();
