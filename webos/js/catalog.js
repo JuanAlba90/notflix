@@ -153,6 +153,9 @@
     node.innerHTML = "";
     node.className = "catalog-detail-mode";
     card.className = "catalog-detail";
+    var hero = d.createElement("section"), heroInfo = d.createElement("div"), actions = d.createElement("div");
+    hero.className = "detail-hero"; heroInfo.className = "detail-hero-info"; actions.className = "detail-actions";
+    if (item.backdrop_path) hero.style.backgroundImage = "linear-gradient(90deg,rgba(8,10,14,.98) 0%,rgba(8,10,14,.86) 54%,rgba(8,10,14,.25) 100%),linear-gradient(0deg,rgba(8,10,14,.96),rgba(8,10,14,.08)),url(https://image.tmdb.org/t/p/w1280" + item.backdrop_path + ")";
     title.textContent = item.title || item.name || "Sin título";
     meta.className = "catalog-meta";
     meta.textContent = (detailType === "movie" ? "Película" : "Serie") +
@@ -176,15 +179,19 @@
       favoriteButton.onclick = function () { if (w.NotflixFavorites) w.NotflixFavorites.toggle(favoriteMedia); refreshFavoriteButton(); };
     }
     refreshFavoriteButton();
-    card.appendChild(title); card.appendChild(meta); card.appendChild(imdbRatingNode);
+    heroInfo.appendChild(title); heroInfo.appendChild(meta); heroInfo.appendChild(imdbRatingNode); heroInfo.appendChild(overview);
     if (item.poster_path) {
       var poster = d.createElement("img");
       poster.className = "detail-poster";
       poster.src = "https://image.tmdb.org/t/p/w500" + item.poster_path;
       poster.alt = "";
-      card.appendChild(poster);
+      hero.appendChild(poster);
     }
-    card.appendChild(overview); card.appendChild(favoriteButton);
+    var genreList = d.createElement("div"); genreList.className = "detail-genres";
+    (item.genres || []).forEach(function (genre) { var chip = d.createElement("span"); chip.className = "detail-genre"; chip.textContent = genre.name || genre; genreList.appendChild(chip); });
+    heroInfo.appendChild(genreList); hero.appendChild(heroInfo);
+    actions.appendChild(favoriteButton);
+    var trailerPanel = d.createElement("div"); trailerPanel.className = "detail-trailer-panel"; trailerPanel.style.display = "none";
     if (detailType !== "tv" && w.NotflixWatchProgress) {
       var progressMedia = { provider:"tmdb", type:detailType, id:String(item.id), tmdbId:String(item.id), title:item.title || item.name || "Sin título", poster:item.poster_path ? "https://image.tmdb.org/t/p/w342" + item.poster_path : "" };
       if (w.NotflixWatchProgress.get(progressMedia)) {
@@ -197,7 +204,7 @@
           removeResumeButton.textContent = "Quitada de Seguir viendo";
           removeResumeButton.disabled = true;
         });
-        card.appendChild(removeResumeButton);
+        actions.appendChild(removeResumeButton);
       }
     }
     var streamsButton = d.createElement("button");
@@ -286,8 +293,20 @@
           else if (!streams.length) streamsOutput.textContent = "Los complementos no han devuelto fuentes para este episodio.";
           else {
             var buckets = { "4k": [], "1080p": [], "720p": [], "other": [], "unknown": [] };
+            var trailers = [];
             var resolutionLabels = { "4k": "4K", "1080p": "1080p", "720p": "720p", "other": "Otras", "unknown": "Sin identificar" };
+            function youtubeId(stream) {
+              var id = stream && (stream.ytId || stream.yt_id || stream.youtubeId || stream.youtube_id);
+              var url = stream && stream.url;
+              if (!id && url && /(?:youtube\.com\/(?:watch\?v=|embed\/)|youtu\.be\/)/i.test(url)) {
+                var match = url.match(/(?:[?&]v=|youtu\.be\/|youtube\.com\/embed\/)([A-Za-z0-9_-]{6,})/i);
+                if (match) id = match[1];
+              }
+              return id ? String(id).replace(/[^A-Za-z0-9_-]/g, "") : "";
+            }
             streams.forEach(function (stream) {
+              var videoId = youtubeId(stream);
+              if (videoId) { stream._notflixYoutubeId = videoId; trailers.push(stream); return; }
               var text = [stream.name, stream.title, stream.description, stream.quality, stream.resolution,
                 stream.release, stream.filename, stream.height,
                 stream.behaviorHints && stream.behaviorHints.filename].join(" ").toLowerCase();
@@ -304,6 +323,30 @@
               buckets.other.length ? "other" : "unknown";
             var tabs = d.createElement("div"), list = d.createElement("div"), summary = d.createElement("p");
             tabs.className = "source-resolution-tabs"; list.className = "source-resolution-list"; summary.className = "catalog-meta";
+            if (trailers.length) {
+              var trailerHeading = d.createElement("h3"); trailerHeading.className = "detail-section-title";
+              trailerHeading.textContent = detailType === "tv" ? "Tráilers y resúmenes" : "Tráiler";
+              var trailerButtons = d.createElement("div"); trailerButtons.className = "detail-trailer-buttons";
+              trailers.forEach(function (stream, index) {
+                var trailerButton = d.createElement("button");
+                trailerButton.className = "catalog-select detail-trailer-button";
+                trailerButton.textContent = stream.title || stream.name || (detailType === "tv" ? "Tráiler / resumen " + (index + 1) : "Ver tráiler");
+                trailerButton.addEventListener("click", function () {
+                  trailerPanel.innerHTML = "";
+                  var close = d.createElement("button"); close.className = "catalog-select"; close.textContent = "Cerrar tráiler";
+                  close.addEventListener("click", function () { trailerPanel.style.display = "none"; trailerPanel.innerHTML = ""; });
+                  var frame = d.createElement("iframe"); frame.className = "detail-trailer-frame";
+                  frame.setAttribute("allowfullscreen", "allowfullscreen");
+                  frame.setAttribute("allow", "autoplay; encrypted-media; picture-in-picture");
+                  frame.setAttribute("title", "Reproductor de tráiler");
+                  frame.src = "https://www.youtube.com/embed/" + encodeURIComponent(stream._notflixYoutubeId) + "?autoplay=1&playsinline=1&rel=0";
+                  trailerPanel.appendChild(close); trailerPanel.appendChild(frame); trailerPanel.style.display = "block";
+                  w.NotflixRemote.refresh();
+                });
+                trailerButtons.appendChild(trailerButton);
+              });
+              streamsOutput.appendChild(trailerHeading); streamsOutput.appendChild(trailerButtons); streamsOutput.appendChild(trailerPanel);
+            }
             function renderSourceTab() {
               list.innerHTML = "";
               var selected = buckets[activeTab];
@@ -352,6 +395,8 @@
     backBar.className = "catalog-detail-backbar";
     backBar.appendChild(back);
     card.appendChild(backBar);
+    card.appendChild(hero);
+    card.appendChild(actions);
     card.appendChild(streamsButton);
     card.appendChild(streamsOutput);
     layout.appendChild(card);
