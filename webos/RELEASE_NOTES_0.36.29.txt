@@ -1,0 +1,8 @@
+Notflix webOS 0.36.29
+
+- Replaced the unsupported audio picker chevron glyph that appeared as a square on webOS Chromium.
+- Moved each "Ver catálogo" action next to its shelf heading and aligned it to the TV interface.
+- Restyled season and episode selectors with custom dark surfaces and CSS chevrons.
+- Added recommendations from installed Stremio catalogs that support genre filtering, without requiring a TMDB API key.
+- Kept recommendations in a dedicated right-hand column, independent of the number of sources.
+- Refined shelf spacing, poster focus, detail typography and source surfaces for a more native TV-app presentation.
