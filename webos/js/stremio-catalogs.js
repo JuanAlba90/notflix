@@ -64,6 +64,7 @@
       open.type = "button";
       shelf.appendChild(heading);
       heading.appendChild(title);
+      heading.appendChild(open);
       shelf.appendChild(rail);
       root.appendChild(shelf);
       open.addEventListener("click", function () {
@@ -75,7 +76,6 @@
       w.NotflixStremio.getCatalog(catalogEntry, {}, function (error, metas) {
         if (error) {
           rail.appendChild(node("p", "muted", "No se pudo cargar este catálogo: " + error.message));
-          rail.appendChild(open);
           return;
         }
         var count = 0;
@@ -85,7 +85,6 @@
           count++;
         });
         if (!count) rail.appendChild(node("p", "muted", "Este catálogo no tiene carátulas disponibles."));
-        rail.appendChild(open);
         if (w.NotflixRemote) w.NotflixRemote.refresh();
       }, !!force);
     });
@@ -275,6 +274,71 @@
   }
   function isTorrent(stream) {
     return !!(stream.infoHash || stream.info_hash || stream.infohash || (stream.url && /^magnet:/i.test(stream.url)));
+  }
+  function loadRelatedFromCatalogs(meta, related) {
+    var originalEntry = current, originalMeta = meta;
+    var mediaType = originalEntry && originalEntry.catalog ? originalEntry.catalog.type : "movie";
+    var genres = meta && meta.genres || [], entries = w.NotflixStremio && w.NotflixStremio.getCatalogs ? w.NotflixStremio.getCatalogs() : [];
+    var candidates = [], i, j, extras, supportsGenre, genre = genres.length ? String(genres[0]) : "";
+    var pending, collected = [], finished = false, seen = {};
+    related.innerHTML = "";
+    related.appendChild(node("h3", "catalog-related-title", "También te puede interesar"));
+    if (!genre) {
+      related.appendChild(node("p", "catalog-related-empty", "Este catálogo no ha facilitado géneros para encontrar títulos similares."));
+      return;
+    }
+    for (i = 0; i < entries.length; i++) {
+      if (!entries[i].catalog || entries[i].catalog.type !== mediaType) continue;
+      extras = entries[i].catalog.extra || [];
+      supportsGenre = false;
+      for (j = 0; j < extras.length; j++) if (extras[j] && extras[j].name === "genre") { supportsGenre = true; break; }
+      if (supportsGenre) candidates.push(entries[i]);
+    }
+    if (!candidates.length) {
+      related.appendChild(node("p", "catalog-related-empty", "Ninguno de los complementos instalados ofrece búsquedas por género para generar recomendaciones."));
+      return;
+    }
+    pending = candidates.length;
+    function finishOne(entry, error, metas) {
+      var list = metas || [], k, item, id, ownId = String(originalMeta.imdb_id || originalMeta.id || "");
+      if (!error) for (k = 0; k < list.length; k++) {
+        item = list[k];
+        if (!item || !item.poster) continue;
+        id = String(item.imdb_id || item.id || "");
+        if (id && ownId && id === ownId) continue;
+        var title = clean(item.name || item.title).toLowerCase();
+        if (title && title === clean(originalMeta.name || originalMeta.title).toLowerCase()) continue;
+        var uniqueKey = id || title;
+        if (!uniqueKey || seen[uniqueKey]) continue;
+        seen[uniqueKey] = true;
+        collected.push({meta:item,entry:entry});
+      }
+      pending--;
+      if (pending || finished) return;
+      finished = true;
+      related.innerHTML = "";
+      related.appendChild(node("h3", "catalog-related-title", "También te puede interesar"));
+      if (!collected.length) {
+        related.appendChild(node("p", "catalog-related-empty", "No se han encontrado títulos similares en los catálogos instalados."));
+        return;
+      }
+      for (var n = 0; n < collected.length && n < 8; n++) {
+        (function (candidate) {
+          var back = function () {
+            current = originalEntry;
+            if (w.NotflixApp) w.NotflixApp.showView("detail", true);
+            showMeta(originalMeta);
+          };
+          related.appendChild(posterButton(candidate.meta, candidate.entry, back));
+        }(collected[n]));
+      }
+      if (w.NotflixRemote) w.NotflixRemote.refresh();
+    }
+    for (i = 0; i < candidates.length; i++) {
+      (function (entry) {
+        w.NotflixStremio.getCatalog(entry, {genre:genre}, function (error, metas) { finishOne(entry, error, metas); });
+      }(candidates[i]));
+    }
   }
   function showMeta(meta) {
     var root = byId("detail-content"), layout = node("div", "catalog-detail-layout"), related = node("aside", "catalog-related"), card = node("div", "catalog-detail");
@@ -534,12 +598,7 @@
     if (episodeSelectors) card.appendChild(episodeSelectors);
     card.appendChild(sourceBox);
     layout.appendChild(card); layout.appendChild(related); root.appendChild(layout);
-    if (w.NotflixCatalog && w.NotflixCatalog.loadRelatedByImdb) {
-      resolveImdb(meta, function (relatedError, relatedImdb) {
-        if (!relatedError) w.NotflixCatalog.loadRelatedByImdb(relatedImdb, current.catalog.type === "series" ? "tv" : "movie", related);
-        else { related.innerHTML = ""; related.appendChild(node("p", "", "No hay recomendaciones disponibles para este título.")); }
-      });
-    }
+    loadRelatedFromCatalogs(meta, related);
     status("Ficha del catálogo. Buscando fuentes automáticamente…");
     w.NotflixRemote.refresh();
     w.setTimeout(function () { var activeView = byId("view-detail"); if (activeView && activeView.classList.contains("active") && current.catalog.type !== "series") sources.click(); }, 1200);
